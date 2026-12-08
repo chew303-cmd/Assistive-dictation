@@ -1409,7 +1409,11 @@ class ConnectionHandler:
                 else:
                     self.tts.tts_one_sentence(self, ContentType.TEXT, content_detail=text)
                     self.tts.store_tts_text(self.sentence_id, text)
-                self.dialogue.put(Message(role="assistant", content=text))
+                visible = text
+                if tool_call_data.get("name") == "dictation" and text:
+                    from core.dictation import dialogue_text_for_tool
+                    visible = dialogue_text_for_tool("dictation", text)
+                self.dialogue.put(Message(role="assistant", content=visible))
             elif result.action == Action.REQLLM:
                 need_llm_tools.append((result, tool_call_data))
             elif result.action == Action.RECORD:

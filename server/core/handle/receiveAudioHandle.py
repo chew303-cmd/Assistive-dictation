@@ -11,6 +11,7 @@ from core.handle.intentHandler import handle_user_intent
 from core.utils.output_counter import check_device_output_limit
 from core.handle.sendAudioHandle import send_stt_message, SentenceType
 from core.device_dictation.runtime import handle_dictation_turn
+from core.dictation_gate import handle_dictation_gate
 
 TAG = __name__
 
@@ -90,6 +91,10 @@ async def startToChat(conn: "ConnectionHandler", text):
 
     # 听写状态机优先于闲聊。没在听写、也不是「开始听写」时，原样交给后面的对话。
     if await handle_dictation_turn(conn, actual_text):
+        return
+
+    # 现行方案：会话活跃时先走服务端状态机。拿不准就留在听写里，不交给大模型报词。
+    if await handle_dictation_gate(conn, actual_text):
         return
 
     # 首先进行意图分析，使用实际文本内容
