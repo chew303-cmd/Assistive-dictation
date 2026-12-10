@@ -365,6 +365,122 @@ def test_round_syncs_without_changing_speech():
         _restore_env("ASSISTIVE_DEVICE_TOKEN", previous_token)
 
 
+def test_remedial_follows_three_causes_and_keeps_normal_speech():
+    """错因来自后端时，结束句后面才进入补练。补练词用后端返回的，不改前面的判定。"""
+    from tests.core.test_dictation_sync import BackendStub
+
+    def answer_item(body):
+        word = body.get("word") or ""
+        answer = body.get("answer") or ""
+        known = {
+            ("make", ""): ("CANNOT_READ", "blank", "silent_e", "这次没有写出字母。"),
+            ("make", "mak"): ("UNSTABLE", "silent_e_missing_e", "silent_e", "检查词尾是否漏写 e。"),
+            ("fish", "fich"): ("CONFUSED", "sh_as_ch", "sh", "这个词里是 sh，不是 ch。"),
+            ("tree", "12"): ("CANNOT_READ", "not_a_word", "ee", "这次没有说出完整的英文字母。"),
+            ("tree", "zzzz"): ("CANNOT_READ", "unrelated", "ee", "写出的词和目标差得比较远。"),
+        }
+        if (word, answer) in known:
+            cause, rule, knowledge, hint = known[(word, answer)]
+            return {
+                "correct": False,
+                "errorCause": cause,
+                "errorRule": rule,
+                "knowledgeCode": knowledge,
+                "suggestion": hint,
+                "expectedSpelling": word,
+                "source": "DEVICE",
+            }
+        return {
+            "correct": answer == word,
+            "errorCause": None,
+            "expectedSpelling": word,
+            "source": "DEVICE",
+        }
+
+    def plan(body):
+        plans = {
+            "make": ("game", "游戏", "同一个规则，再听一个：游戏", "same_rule"),
+            "fish": ("chair", "椅子", "这个词里是 sh，不是 ch。对比一下，听：椅子", "contrast"),
+            "tree": ("tree", "树", "这个词慢一点。中间是两个 e。再听一遍：树", "slow_replay"),
+        }
+        word, zh, prompt, strategy = plans[body.get("word")]
+        return {
+            "strategy": strategy,
+            "cause": body.get("cause"),
+            "word": word,
+            "zh": zh,
+            "knowledgeCode": body.get("knowledgeCode") or "",
+            "replayOriginal": word == body.get("word"),
+            "prompt": prompt,
+        }
+
+    stub = BackendStub(answer_item=answer_item, plan=plan)
+    previous_url = os.environ.get("ASSISTIVE_BACKEND_URL")
+    previous_token = os.environ.get("ASSISTIVE_DEVICE_TOKEN")
+    os.environ["ASSISTIVE_BACKEND_URL"] = stub.url
+    os.environ["ASSISTIVE_DEVICE_TOKEN"] = "test-device-token"
+    try:
+        with tempfile.TemporaryDirectory() as log_dir:
+            words = Path(log_dir) / "words.json"
+            words.write_text(json.dumps({"words": [
+                {"word": "make", "zh": "制作"},
+                {"word": "fish", "zh": "鱼"},
+                {"word": "tree", "zh": "树"},
+            ]}, ensure_ascii=False), encoding="utf-8")
+            conn = Conn(log_dir, device_id="remedial-device")
+            conn.config["dictation"]["word_list_path"] = str(words)
+
+            handled, speech = _say(conn, "开始听写")
+            assert handled and speech == "好，开始听写！第 1 个单词：制作"
+            handled, speech = _say(conn, "嗯")
+            assert handled and speech == HOLD_TEXT
+            assert conn._dictation_session.index == 0
+            handled, speech = _say(conn, "mak")
+            assert handled and speech == "不对哦，再听一遍：制作"
+            handled, speech = _say(conn, "mak")
+            assert handled and "正确答案是 make" in speech and "第 2 个单词：鱼" in speech
+            handled, speech = _say(conn, "fich")
+            assert speech == "不对哦，再听一遍：鱼"
+            handled, speech = _say(conn, "fich")
+            assert "正确答案是 fish" in speech and "第 3 个单词：树" in speech
+            handled, speech = _say(conn, "12")
+            assert speech == "不对哦，再听一遍：树"
+            handled, speech = _say(conn, "zzzz")
+            assert "正确答案是 tree" in speech
+            assert "答对 0 个，共 3 个" in speech
+            assert "下面补练 3 个。" in speech
+            assert "同一个规则，再听一个：游戏" in speech
+            assert "蛋糕" not in speech
+            assert conn._dictation_session is not None and conn._dictation_session.phase == "remedial"
+
+            handled, speech = _say(conn, "game")
+            assert handled and speech.startswith("答对啦！")
+            assert "对比一下，听：椅子" in speech
+            handled, speech = _say(conn, "chair")
+            assert "这个词慢一点。中间是两个 e。再听一遍：树" in speech
+            handled, speech = _say(conn, "tree")
+            assert "答对啦！" in speech and "补练结束" in speech
+            assert conn._dictation_session is None
+
+            rows = _logs(log_dir)
+            assert any(row["event"] == "remedial_start" and row.get("phase") == "remedial" for row in rows)
+            remedial_answers = [row for row in rows if row["event"] == "answer" and row.get("phase") == "remedial"]
+            assert [row["answer"] for row in remedial_answers] == ["game", "chair", "tree"]
+            assert all(row["correct"] for row in remedial_answers)
+        posted = [call[2] for call in stub.calls if call[0].endswith("/answers")]
+        assert "" in [item.get("answer") for item in posted]
+        assert "12" in [item.get("answer") for item in posted]
+        opens = [call for call in stub.calls if call[0] == "/api/device/dictation/sessions"]
+        assert opens[0][2].get("remedial") is not True
+        assert opens[1][2].get("remedial") is True
+        assert opens[1][2].get("sourceSessionId") == "42"
+        assert stub.calls[-1][0].endswith("/finish")
+    finally:
+        stub.stop()
+        _restore_env("ASSISTIVE_BACKEND_URL", previous_url)
+        _restore_env("ASSISTIVE_DEVICE_TOKEN", previous_token)
+
+
 def test_spaced_letters_count_as_the_current_word():
     with tempfile.TemporaryDirectory() as log_dir:
         conn = Conn(log_dir)
@@ -386,6 +502,7 @@ def run_all():
         test_tool_stop_without_session_does_not_announce_end,
         test_backend_down_still_speaks_and_writes_jsonl,
         test_round_syncs_without_changing_speech,
+        test_remedial_follows_three_causes_and_keeps_normal_speech,
         test_spaced_letters_count_as_the_current_word,
     ]
     for test in tests:

@@ -45,7 +45,7 @@ export const RecordsPage = () => {
                 className={`w-full text-left px-5 py-4 border-b border-[#E5E1D8] ${current?.itemId === item.itemId ? 'bg-[#F5F5F7]' : ''}`}>
                 <strong>{item.spelling}</strong>
                 <span className="ml-2 text-[13px] text-[#6E6E73]">{item.correct ? '正确' : `写成 ${item.answer}`}</span>
-                <span className="block text-[12px] text-[#86868B] mt-1">{item.unitName} · {item.source === 'DEVICE' ? '设备' : '网页'} · {dateLabel(item.answeredAt)}</span>
+                <span className="block text-[12px] text-[#86868B] mt-1">{item.unitName}{item.remedial ? ' · 补练' : ''} · {item.source === 'DEVICE' ? '设备' : '网页'} · {dateLabel(item.answeredAt)}</span>
               </button>
             ))}
           </div>

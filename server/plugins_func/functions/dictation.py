@@ -64,7 +64,7 @@ def begin_session(conn):
     """每次开始都新建会话，避免多轮听写共用一个 session。"""
     previous = getattr(conn, "_dictation_session", None)
     if previous is not None and getattr(previous, "active", False):
-        previous.stop()
+        previous.stop(abandon=True)
     cfg = _get_cfg(conn)
     words = get_word_list_provider(cfg).load()
     session = DictationSession(words, cfg, device_id=get_device_id(conn))

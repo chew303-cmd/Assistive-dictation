@@ -73,7 +73,7 @@ export const HomeHero = () => {
           </div>
           <div className="hidden md:flex items-center gap-10">
             <span>词表、作答和报告来自数据库</span>
-            <span>错因诊断已写入报告 · 自动补救：待开发</span>
+            <span>错因诊断和补救推荐来自最近作答</span>
           </div>
         </div>
       </div>

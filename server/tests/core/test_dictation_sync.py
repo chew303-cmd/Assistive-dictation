@@ -8,10 +8,13 @@ from core.dictation_sync import DictationSync, credentials
 
 
 class BackendStub(ThreadingHTTPServer):
-    def __init__(self, token="test-device-token", status_code=200):
+    def __init__(self, token="test-device-token", status_code=200, answer_item=None, plan=None):
         self.calls = []
         self.token = token
         self.status_code = status_code
+        self.answer_item = answer_item
+        self.plan = plan
+        self._next_session = 42
         super().__init__(("127.0.0.1", 0), _Handler)
         self.thread = threading.Thread(target=self.serve_forever, daemon=True)
         self.thread.start()
@@ -39,10 +42,17 @@ class _Handler(BaseHTTPRequestHandler):
         if self.server.status_code == 401 or token != self.server.token:
             self._send(401, {"code": 401, "message": "设备令牌无效", "data": None})
             return
+        if self.path.endswith("/remedial-words") and self.server.plan:
+            self._send(200, {"code": 200, "data": self.server.plan(body)})
+            return
         if self.path.endswith("/answers"):
-            correct = (body.get("answer") or "") == (body.get("word") or "")
+            if self.server.answer_item:
+                item = self.server.answer_item(body)
+            else:
+                correct = (body.get("answer") or "") == (body.get("word") or "")
+                item = {"correct": correct, "source": "DEVICE"}
             self._send(200, {"code": 200, "message": "success", "data": {
-                "item": {"correct": correct, "source": "DEVICE"},
+                "item": item,
                 "status": "IN_PROGRESS",
             }})
             return
@@ -53,8 +63,11 @@ class _Handler(BaseHTTPRequestHandler):
             self._send(200, {"code": 200, "data": {"saved": len(body.get("events") or [])}})
             return
         if self.path == "/api/device/dictation/sessions":
+            session_id = str(self.server._next_session)
+            self.server._next_session += 1
+            unit = "设备补练" if body.get("remedial") else "设备听写"
             self._send(200, {"code": 200, "data": {
-                "sessionId": "42", "unitName": "设备听写", "status": "IN_PROGRESS",
+                "sessionId": session_id, "unitName": unit, "status": "IN_PROGRESS",
             }})
             return
         self._send(404, {"code": 404, "message": "没有这个接口", "data": None})

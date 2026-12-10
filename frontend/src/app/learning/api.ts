@@ -135,6 +135,26 @@ export type Attempt = {
   hint: string | null;
   rule: string | null;
   nearMiss: number;
+  remedial?: boolean;
+};
+export type RemedialSuggestion = {
+  itemId: string;
+  cause: ErrorCause;
+  causeLabel: string;
+  knowledgeCode: string;
+  knowledgeName: string;
+  spelling: string;
+  answer: string;
+  hint: string | null;
+  strategy: string;
+  strategyLabel: string;
+  practiceWord: string;
+  practiceMeaning: string;
+  prompt: string;
+};
+export type Remediation = {
+  suggestions: RemedialSuggestion[];
+  note: string;
 };
 export type ProcessEvent = {
   id: string;

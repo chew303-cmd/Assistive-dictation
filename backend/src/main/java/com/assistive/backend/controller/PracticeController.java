@@ -4,6 +4,8 @@ import com.assistive.backend.common.Result;
 import com.assistive.backend.practice.PracticeService;
 import com.assistive.backend.practice.ProcessInput;
 import com.assistive.backend.practice.PracticeService.AnswerResult;
+import com.assistive.backend.practice.PracticeQueryService;
+import com.assistive.backend.practice.PracticeQueryService.RemediationView;
 import com.assistive.backend.practice.PracticeService.Overview;
 import com.assistive.backend.practice.PracticeService.SessionPage;
 import com.assistive.backend.practice.PracticeService.SessionView;
@@ -27,9 +29,11 @@ import java.util.List;
 @RequestMapping("/api")
 public class PracticeController {
     private final PracticeService practice;
+    private final PracticeQueryService queries;
 
-    public PracticeController(PracticeService practice) {
+    public PracticeController(PracticeService practice, PracticeQueryService queries) {
         this.practice = practice;
+        this.queries = queries;
     }
 
     @GetMapping("/vocabulary/units")
@@ -70,6 +74,11 @@ public class PracticeController {
     @GetMapping("/practice/overview")
     public Result<Overview> overview(@AuthenticationPrincipal Long userId) {
         return Result.success(practice.overview(userId));
+    }
+
+    @GetMapping("/practice/remediation")
+    public Result<RemediationView> remediation(@AuthenticationPrincipal Long userId) {
+        return Result.success(queries.remediation(userId));
     }
 
     @PostMapping("/practice/sessions/{sessionId}/transfer")

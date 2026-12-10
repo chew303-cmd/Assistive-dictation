@@ -42,6 +42,7 @@ public final class ErrorDiagnosis {
     private static final String HINT_OA_MISSING = "oa 要 o 和 a 都写上，这里漏了一个。";
     private static final String HINT_OA_AS_OW = "这个词是 oa，不是 ow。";
     private static final String HINT_BLANK = "这次没有写出字母。可以再听一遍，然后按听到的音一个字母一个字母写。";
+    private static final String HINT_NOT_LETTERS = "这次没有说出完整的英文字母。可以再听一遍，然后一个字母一个字母说。";
     private static final String HINT_UNRELATED = "写出的词和目标差得比较远。先确认读音，再整词重写。";
     private static final String HINT_REPEATED = "重听了好几次，写出的词仍然和目标差得比较远，更像是还不会读。";
     private static final String HINT_RUSHED = "几乎没停顿就写出了不太像的词，更像是还不会读。";
@@ -67,7 +68,9 @@ public final class ErrorDiagnosis {
                                   Integer repeatCount, Long pauseMs, Long responseMs) {
         String expected = letters(expectedRaw);
         String answer = letters(answerRaw);
-        if (!expected.isEmpty() && expected.equals(answer)) {
+        String raw = answerRaw == null ? "" : answerRaw.strip().toLowerCase(Locale.ROOT);
+        boolean spellable = raw.matches("[a-z]{1,64}");
+        if (!expected.isEmpty() && expected.equals(answer) && spellable) {
             return new Result(null, null, null, null, 1);
         }
         double near = nearMiss(expected, answer);
@@ -80,7 +83,14 @@ public final class ErrorDiagnosis {
         if (confused != null) {
             return finish(CONFUSED, confused, near);
         }
+        if (!spellable && !answer.isEmpty() && answer.equals(expected)) {
+            return finish(CANNOT_READ, new Hit("not_a_word", HINT_NOT_LETTERS), near);
+        }
         if (answer.isEmpty()) {
+            boolean digits = raw.chars().anyMatch(ch -> ch >= '0' && ch <= '9');
+            if (digits) {
+                return finish(CANNOT_READ, new Hit("not_a_word", HINT_NOT_LETTERS), 0);
+            }
             return finish(CANNOT_READ, new Hit("blank", HINT_BLANK), 0);
         }
         Hit slip = slip(code, expected, answer);

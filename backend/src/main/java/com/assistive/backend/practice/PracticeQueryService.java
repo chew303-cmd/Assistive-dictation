@@ -17,8 +17,10 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 @Transactional
@@ -71,7 +73,8 @@ public class PracticeQueryService {
         return jdbc.sql("""
                 SELECT i.id, s.id AS session_id, s.unit_name, i.expected_spelling, i.submitted_answer, i.correct,
                        i.elapsed_ms, i.response_ms, i.repeat_count, i.pause_ms, i.asr_text, i.source,
-                       i.knowledge_code, COALESCE(k.name, i.knowledge_code) AS knowledge_name, i.answered_at
+                       i.knowledge_code, COALESCE(k.name, i.knowledge_code) AS knowledge_name, i.answered_at,
+                       CASE WHEN s.source_session_id IS NULL THEN 0 ELSE 1 END AS remedial
                 FROM practice_item i
                 JOIN practice_session s ON s.id = i.session_id
                 LEFT JOIN practice_knowledge k ON k.code = i.knowledge_code
@@ -86,7 +89,7 @@ public class PracticeQueryService {
                             row.repeatCount() == null ? 0 : row.repeatCount(), row.pauseMs(), row.asrText(),
                             row.source() == null ? "WEB" : row.source(), row.knowledgeCode(), row.knowledgeName(),
                             instant(row.answeredAt()), diagnosis.cause(), diagnosis.causeLabel(), diagnosis.hint(),
-                            diagnosis.rule(), diagnosis.nearMiss());
+                            diagnosis.rule(), diagnosis.nearMiss(), row.remedial());
                 })
                 .toList();
     }
@@ -116,7 +119,8 @@ public class PracticeQueryService {
         List<AttemptRow> rows = jdbc.sql("""
                 SELECT i.id, s.id AS session_id, s.unit_name, i.expected_spelling, i.submitted_answer, i.correct,
                        i.elapsed_ms, i.response_ms, i.repeat_count, i.pause_ms, i.asr_text, i.source,
-                       i.knowledge_code, COALESCE(k.name, i.knowledge_code) AS knowledge_name, i.answered_at
+                       i.knowledge_code, COALESCE(k.name, i.knowledge_code) AS knowledge_name, i.answered_at,
+                       CASE WHEN s.source_session_id IS NULL THEN 0 ELSE 1 END AS remedial
                 FROM practice_item i
                 JOIN practice_session s ON s.id = i.session_id
                 LEFT JOIN practice_knowledge k ON k.code = i.knowledge_code
@@ -209,6 +213,55 @@ public class PracticeQueryService {
                 "这里显示最近一次设备作答和今天的设备作答数，不代表设备此刻在线。今天按北京时间计算。");
     }
 
+    @Transactional(readOnly = true)
+    public RemediationView remediation(long userId) {
+        List<WrongRow> wrongs = jdbc.sql("""
+                SELECT i.id, i.expected_spelling, i.submitted_answer, i.knowledge_code,
+                       COALESCE(k.name, i.knowledge_code) AS knowledge_name,
+                       i.repeat_count, i.pause_ms, i.response_ms
+                FROM practice_item i
+                JOIN practice_session s ON s.id = i.session_id
+                LEFT JOIN practice_knowledge k ON k.code = i.knowledge_code
+                WHERE s.user_id = :userId AND i.answered_at IS NOT NULL AND i.correct = FALSE
+                ORDER BY i.answered_at DESC, i.id DESC
+                LIMIT 30
+                """).param("userId", userId).query(WrongRow.class).list();
+        List<RemedialPlanner.Word> catalog = jdbc.sql("""
+                SELECT spelling, meaning, knowledge_code
+                FROM practice_word WHERE enabled = TRUE
+                ORDER BY unit_id, sort_order, id
+                """).query(RemedialPlanner.Word.class).list();
+        List<Suggestion> suggestions = new ArrayList<>();
+        Set<String> seen = new LinkedHashSet<>();
+        for (WrongRow row : wrongs) {
+            if (suggestions.size() >= 8) {
+                break;
+            }
+            ErrorDiagnosis.Result diagnosis = ErrorDiagnosis.diagnose(row.knowledgeCode(), row.expectedSpelling(),
+                    row.submittedAnswer(), row.repeatCount(), row.pauseMs(), row.responseMs());
+            if (diagnosis.cause() == null || !seen.add(diagnosis.cause() + ":" + row.expectedSpelling())) {
+                continue;
+            }
+            String zh = catalog.stream()
+                    .filter(word -> word.spelling() != null && word.spelling().equalsIgnoreCase(row.expectedSpelling()))
+                    .map(RemedialPlanner.Word::meaning)
+                    .findFirst()
+                    .orElse(row.expectedSpelling());
+            RemedialPlanner.Plan plan = RemedialPlanner.plan(diagnosis.cause(), diagnosis.rule(), row.knowledgeCode(),
+                    row.expectedSpelling(), zh, diagnosis.hint(), catalog);
+            if (plan == null) {
+                continue;
+            }
+            suggestions.add(new Suggestion(id(row.id()), diagnosis.cause(), diagnosis.causeLabel(),
+                    row.knowledgeCode(), row.knowledgeName(), row.expectedSpelling(),
+                    row.submittedAnswer() == null ? "" : row.submittedAnswer(), diagnosis.hint(),
+                    plan.strategy(), plan.strategyLabel(), plan.word(), plan.zh(), plan.prompt()));
+        }
+        return new RemediationView(suggestions,
+                "推荐来自最近答错的题，按错因使用固定规则。语音补练在一轮听写结束后用同一套规则出题。"
+                        + "这里还不会自动安排多天的课，也不会改词表。");
+    }
+
     private static String text(JsonNode event, String... names) {
         for (String name : names) {
             JsonNode value = event.get(name);
@@ -288,7 +341,15 @@ public class PracticeQueryService {
                                boolean correct, Long elapsedMs, Long responseMs, int repeatCount, Long pauseMs,
                                String asrText, String source, String knowledgeCode, String knowledgeName,
                                Instant answeredAt, String errorCause, String errorCauseLabel, String hint,
-                               String rule, double nearMiss) {
+                               String rule, double nearMiss, boolean remedial) {
+    }
+
+    public record Suggestion(String itemId, String cause, String causeLabel, String knowledgeCode,
+                             String knowledgeName, String spelling, String answer, String hint, String strategy,
+                             String strategyLabel, String practiceWord, String practiceMeaning, String prompt) {
+    }
+
+    public record RemediationView(List<Suggestion> suggestions, String note) {
     }
 
     public record EventView(String id, String sessionKey, String eventType, Instant occurredAt, String source,
@@ -318,7 +379,11 @@ public class PracticeQueryService {
     private record AttemptRow(long id, long sessionId, String unitName, String expectedSpelling, String submittedAnswer,
                                Boolean correct, Long elapsedMs, Long responseMs, Integer repeatCount, Long pauseMs,
                                String asrText, String source, String knowledgeCode, String knowledgeName,
-                               LocalDateTime answeredAt) {
+                               LocalDateTime answeredAt, boolean remedial) {
+    }
+
+    private record WrongRow(long id, String expectedSpelling, String submittedAnswer, String knowledgeCode,
+                            String knowledgeName, Integer repeatCount, Long pauseMs, Long responseMs) {
     }
 
     private record EventRow(long id, String sessionKey, String eventType, LocalDateTime occurredAt, String source,

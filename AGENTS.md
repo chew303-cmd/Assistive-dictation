@@ -27,6 +27,8 @@
 - `POST /api/device/dictation/sessions`，开一轮，不按网页的三个词一组抽题
 - `POST /api/device/dictation/sessions/{sessionId}/answers`，正文有 `word`、`zh`、`answer`、`asrText`，以及可选的 `repeatCount`、`pauseMs`、`responseMs`。对错和错因由 `PracticeService` 写入
 - `POST /api/device/dictation/sessions/{sessionId}/finish`，这一轮结束
+- `POST /api/device/dictation/remedial-words`，按已经判定的错因挑补练词和一句播报。不会读重听原词，掌握不扎实换同知识点的词，知识点混淆练对比词
+- `POST /api/device/dictation/sessions` 可以带 `remedial: true` 和 `sourceSessionId`，补练另开一轮，单元名是「设备补练」
 - `POST /api/device/events`，正文 `{ "events": [ { "type": "word_played", "sessionId": "...", ...任意字段 } ] }`。已知字段取出类型、会话和时间，整段 JSON 原样存进 `practice_event.payload`。一次最多 100 条
 
 单题入口仍留给预留方案，现行同步不走它：
@@ -39,6 +41,7 @@
 - `GET/POST/PUT/DELETE /api/knowledge/{code}`
 - `GET /api/practice/attempts`、`GET /api/practice/events?sessionKey=`
 - `GET /api/practice/report`
+- `GET /api/practice/remediation`（按最近错因给出补救推荐。不会自动排多天的课，也不会改词表）
 - `GET /api/practice/device-activity`（最近一次设备作答和今天的设备题数，不表示设备在线。今天按北京时间）
 
 已有数据库启动时会补列，不会清空账号和练习。词表页、知识点页、作答记录、学习报告和工作台上的设备状态读这些接口。错因由 `ErrorDiagnosis` 根据题目的知识点、答案和过程信号得出。词表里已有的单词沿用原来的知识点；对不上的单词记在「未归类」，诊断仍会给出结果。
@@ -125,6 +128,8 @@ python scripts\sync_dictation_round.py
 ```
 
 脚本用识别文本走「开始听写、答对、答错、重听、再错、结束」，再查作答记录和学习报告。`--offline` 会把后端指到一个没人听的端口，确认播报和 JSONL 仍在。
+
+补练用 `python scripts/remedial_round.py`。它走一轮包含三类错因的短词表，结束后核对补练播报、作答记录和学习报告。`--offline` 确认后端不可达时听写仍能结束，并且不进入补练。
 
 预留方案仍用 `enable_text_inject` 为 `true` 时的 `python scripts\e2e_dictation.py`。现行同步不要靠那个脚本。
 

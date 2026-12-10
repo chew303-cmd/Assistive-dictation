@@ -3,11 +3,12 @@ import type { FormEvent } from 'react';
 import { Database, Play, Plus } from 'lucide-react';
 import { Link } from 'react-router';
 import { errorText, post, put, remove, useResource } from '../../learning/api';
-import type { KnowledgePoint } from '../../learning/api';
+import type { KnowledgePoint, Remediation } from '../../learning/api';
 import { Issue, Loading } from '../../learning/Shared';
 
 export const KnowledgePage = () => {
   const points = useResource<KnowledgePoint[]>('/api/knowledge');
+  const remediation = useResource<Remediation>('/api/practice/remediation');
   const [query, setQuery] = useState('');
   const [selectedCode, setSelectedCode] = useState('');
   const [editing, setEditing] = useState(false);
@@ -63,7 +64,7 @@ export const KnowledgePage = () => {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <h1 className="text-[28px] font-bold text-[#1D1D1F] mb-2">知识点</h1>
-          <p className="text-[14px] text-[#6E6E73] max-w-2xl">规则和关联单词来自数据库。按错因自动生成补救策略还没做，标为待开发。</p>
+          <p className="text-[14px] text-[#6E6E73] max-w-2xl">规则和关联单词来自数据库。补救按错因使用固定规则：不会读就慢速重听原词，掌握不扎实就练同知识点的词，知识点混淆就先区分再练对比词。</p>
         </div>
         <div className="flex gap-3">
           <Link to="/app/vocabulary" className="px-5 py-2.5 bg-white border border-[#E5E1D8] rounded-[8px] text-[13px] font-bold flex items-center gap-2"><Database className="w-4 h-4" /> 词表</Link>
@@ -119,7 +120,7 @@ export const KnowledgePage = () => {
               <p className="text-[14px]">{selected.description || '还没有说明。'}</p>
               <p className="text-[14px]">常见错误：{selected.errorNotes || '还没有记录。'}</p>
               <p className="text-[14px]">关联单词：{selected.words.length ? selected.words.join('、') : '还没有'}</p>
-              <p className="text-[13px] text-[#6E6E73]">补救策略生成：待开发。现在仍可从错题进入已有的同知识点补练。</p>
+              <RemedialNote code={selected.code} remediation={remediation.data} loading={remediation.loading} />
               <div className="flex gap-2">
                 <button type="button" className="px-4 py-2 bg-[#1D1D1F] text-white rounded-[8px] text-[13px] font-bold" onClick={() => {
                   setCreating(false);
@@ -135,3 +136,17 @@ export const KnowledgePage = () => {
     </div>
   );
 };
+
+function RemedialNote({ code, remediation, loading }: { code: string; remediation?: Remediation; loading: boolean }) {
+  const items = (remediation?.suggestions || []).filter(item => item.knowledgeCode === code);
+  return (
+    <div className="text-[13px] text-[#6E6E73] space-y-2">
+      <p>不会读：慢速、分音节后再听原词。掌握不扎实：同知识点换一个词，没有就再听原词。知识点混淆：先说清差别，再练对比词。</p>
+      {loading && <p>正在读取这个知识点最近的推荐。</p>}
+      {!loading && items.length === 0 && <p>这个知识点最近没有错题，所以没有推荐词。还不会在这里改词表或排课。</p>}
+      {items.map(item => (
+        <p key={item.itemId}>最近错题 {item.spelling}：{item.strategyLabel}。下一题 {item.practiceWord}。</p>
+      ))}
+    </div>
+  );
+}
