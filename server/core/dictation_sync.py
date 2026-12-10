@@ -79,16 +79,8 @@ class DictationSync:
                 raise
             except Exception as exc:
                 logger.bind(tag=TAG).warning(f"听写作答没有写入后端: {exc}")
-        elif event == "hold" and record.get("word") and self.backend_session_id:
-            blank = dict(record)
-            blank["answer"] = ""
-            blank["repeatCount"] = self.repeats
-            try:
-                self._submit_answer(blank)
-            except SyncStopped:
-                raise
-            except Exception as exc:
-                logger.bind(tag=TAG).warning(f"没有字母的作答没有写入后端: {exc}")
+        # hold 和 continue 只上报过程事件。路由里没有「正在作答但没有字母」这一支：
+        # 抽不出英文字母或数字的话（「嗯」、含糊的话）都是 hold，不写 practice_item。
         self._submit_event(record)
         if event in {"stop", "summary", "remedial_summary"} and self.backend_session_id:
             self._finish()

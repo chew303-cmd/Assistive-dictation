@@ -468,13 +468,79 @@ def test_remedial_follows_three_causes_and_keeps_normal_speech():
             assert [row["answer"] for row in remedial_answers] == ["game", "chair", "tree"]
             assert all(row["correct"] for row in remedial_answers)
         posted = [call[2] for call in stub.calls if call[0].endswith("/answers")]
-        assert "" in [item.get("answer") for item in posted]
+        assert "" not in [item.get("answer") for item in posted]
         assert "12" in [item.get("answer") for item in posted]
         opens = [call for call in stub.calls if call[0] == "/api/device/dictation/sessions"]
         assert opens[0][2].get("remedial") is not True
         assert opens[1][2].get("remedial") is True
         assert opens[1][2].get("sourceSessionId") == "42"
         assert stub.calls[-1][0].endswith("/finish")
+    finally:
+        stub.stop()
+        _restore_env("ASSISTIVE_BACKEND_URL", previous_url)
+        _restore_env("ASSISTIVE_DEVICE_TOKEN", previous_token)
+
+
+def test_hold_does_not_score_or_start_remedial():
+    """「嗯」和「继续听写呀」只留过程事件。答对之后不因这些话进入补练。"""
+    from tests.core.test_dictation_sync import BackendStub
+
+    def answer_item(body):
+        word = body.get("word") or ""
+        answer = body.get("answer") or ""
+        if not answer:
+            return {
+                "correct": False,
+                "errorCause": "CANNOT_READ",
+                "errorRule": "blank",
+                "knowledgeCode": "unclassified",
+                "suggestion": "这次没有写出字母。",
+                "expectedSpelling": word,
+                "source": "DEVICE",
+            }
+        return {
+            "correct": answer == word,
+            "errorCause": None,
+            "expectedSpelling": word,
+            "source": "DEVICE",
+        }
+
+    stub = BackendStub(answer_item=answer_item)
+    previous_url = os.environ.get("ASSISTIVE_BACKEND_URL")
+    previous_token = os.environ.get("ASSISTIVE_DEVICE_TOKEN")
+    os.environ["ASSISTIVE_BACKEND_URL"] = stub.url
+    os.environ["ASSISTIVE_DEVICE_TOKEN"] = "test-device-token"
+    try:
+        with tempfile.TemporaryDirectory() as log_dir:
+            conn = Conn(log_dir, device_id="hold-device")
+            handled, speech = _say(conn, "开始听写")
+            assert handled and "第 1 个单词：苹果" in speech
+            before = [call for call in stub.calls if call[0].endswith("/answers")]
+            handled, speech = _say(conn, "嗯")
+            assert handled and speech == HOLD_TEXT
+            assert conn._dictation_session.index == 0
+            handled, speech = _say(conn, "继续听写呀")
+            assert handled and speech == "继续听写。第 1 个单词：苹果"
+            assert conn._dictation_session.index == 0
+            after_chat = [call for call in stub.calls if call[0].endswith("/answers")]
+            assert after_chat == before
+            handled, speech = _say(conn, "apple")
+            assert handled and "答对啦" in speech and "第 2 个单词：猫" in speech
+            handled, speech = _say(conn, "结束")
+            assert handled and speech == "听写结束。答对 1 个，共 12 个。"
+            assert "补练" not in speech
+            assert conn._dictation_session is None
+            rows = [row for row in _logs(log_dir) if row.get("session")]
+            assert "hold" in [row["event"] for row in rows]
+            assert "continue" in [row["event"] for row in rows]
+        posted = [call[2].get("answer") for call in stub.calls if call[0].endswith("/answers")]
+        assert posted == ["apple"]
+        kinds = []
+        for call in stub.calls:
+            if call[0].endswith("/events"):
+                kinds.extend(event["type"] for event in call[2]["events"])
+        assert "hold" in kinds and "continue" in kinds
+        assert kinds.count("answer") == 1
     finally:
         stub.stop()
         _restore_env("ASSISTIVE_BACKEND_URL", previous_url)
@@ -503,6 +569,7 @@ def run_all():
         test_backend_down_still_speaks_and_writes_jsonl,
         test_round_syncs_without_changing_speech,
         test_remedial_follows_three_causes_and_keeps_normal_speech,
+        test_hold_does_not_score_or_start_remedial,
         test_spaced_letters_count_as_the_current_word,
     ]
     for test in tests:

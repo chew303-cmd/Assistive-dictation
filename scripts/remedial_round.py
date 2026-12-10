@@ -167,13 +167,14 @@ def check_backend():
     by_answer = {}
     for row in rows:
         by_answer.setdefault(row.get("answer"), row)
-    blank = by_answer.get("")
     digits = by_answer.get("12")
     mak = by_answer.get("mak")
     fich = by_answer.get("fich")
     problems = []
-    if not blank or blank.get("correct") or blank.get("errorCause") != "CANNOT_READ" or blank.get("remedial"):
-        problems.append("空答案应记成不会读，并且不是补练")
+    if mak:
+        same_round = [row for row in rows if row.get("sessionId") == mak.get("sessionId")]
+        if any(not (row.get("answer") or "").strip() for row in same_round):
+            problems.append("「嗯」这种 hold 不应写入这轮作答")
     if not digits or digits.get("correct") or digits.get("errorCause") != "CANNOT_READ":
         problems.append("带数字的答案应记成不会读")
     if not mak or mak.get("errorCause") != "UNSTABLE":
