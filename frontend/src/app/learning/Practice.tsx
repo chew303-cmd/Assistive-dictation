@@ -59,6 +59,7 @@ function AnswerFeedback({ item }: { item: ItemResult }) {
   return <div className={`ml-feedback ${item.correct ? 'is-correct' : 'is-wrong'}`} aria-live="polite">
     <p><Icon size={20} /><strong>{item.correct ? '回答正确' : '拼写有误'}</strong></p>
     <p>你的答案 <b lang="en">{item.submittedAnswer}</b><span>标准拼写 <b lang="en">{item.expectedSpelling}</b></span></p>
+    {!item.correct && item.errorCauseLabel && <p>错因：{item.errorCauseLabel}</p>}
     {item.suggestion && <p className="ml-suggestion"><Lightbulb size={17} />{item.suggestion}</p>}
   </div>;
 }

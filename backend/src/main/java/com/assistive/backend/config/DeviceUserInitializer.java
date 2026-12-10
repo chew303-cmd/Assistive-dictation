@@ -47,6 +47,10 @@ public class DeviceUserInitializer implements ApplicationRunner {
         ensureColumn("ALTER TABLE practice_item ADD COLUMN repeat_count INT NOT NULL DEFAULT 0");
         ensureColumn("ALTER TABLE practice_item ADD COLUMN pause_ms BIGINT NULL");
         ensureColumn("ALTER TABLE practice_item ADD COLUMN response_ms BIGINT NULL");
+        ensureColumn("ALTER TABLE practice_item ADD COLUMN error_cause VARCHAR(32) NULL");
+        ensureColumn("ALTER TABLE practice_item ADD COLUMN error_rule VARCHAR(40) NULL");
+        ensureColumn("ALTER TABLE practice_item ADD COLUMN error_hint VARCHAR(255) NULL");
+        ensureColumn("ALTER TABLE practice_item ADD COLUMN near_miss DOUBLE NULL");
         if (device.getToken() == null || device.getToken().isBlank()) {
             return;
         }

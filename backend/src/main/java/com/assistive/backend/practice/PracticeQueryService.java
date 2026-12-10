@@ -15,6 +15,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -78,11 +79,15 @@ public class PracticeQueryService {
                 ORDER BY i.answered_at DESC, i.id DESC
                 LIMIT 100
                 """).param("userId", userId).query(AttemptRow.class).list().stream()
-                .map(row -> new AttemptView(id(row.id()), id(row.sessionId()), row.unitName(), row.expectedSpelling(),
-                        row.submittedAnswer(), Boolean.TRUE.equals(row.correct()), row.elapsedMs(), row.responseMs(),
-                        row.repeatCount() == null ? 0 : row.repeatCount(), row.pauseMs(), row.asrText(),
-                        row.source() == null ? "WEB" : row.source(), row.knowledgeCode(), row.knowledgeName(),
-                        instant(row.answeredAt())))
+                .map(row -> {
+                    ErrorDiagnosis.Result diagnosis = diagnosis(row);
+                    return new AttemptView(id(row.id()), id(row.sessionId()), row.unitName(), row.expectedSpelling(),
+                            row.submittedAnswer(), Boolean.TRUE.equals(row.correct()), row.elapsedMs(), row.responseMs(),
+                            row.repeatCount() == null ? 0 : row.repeatCount(), row.pauseMs(), row.asrText(),
+                            row.source() == null ? "WEB" : row.source(), row.knowledgeCode(), row.knowledgeName(),
+                            instant(row.answeredAt()), diagnosis.cause(), diagnosis.causeLabel(), diagnosis.hint(),
+                            diagnosis.rule(), diagnosis.nearMiss());
+                })
                 .toList();
     }
 
@@ -122,15 +127,41 @@ public class PracticeQueryService {
         int elapsedCount = 0;
         int repeats = 0;
         int correct = 0;
+        int cannotRead = 0;
+        int unstable = 0;
+        int confused = 0;
         for (AttemptRow row : rows) {
             MutableConcept concept = concepts.computeIfAbsent(row.knowledgeCode(),
                     code -> new MutableConcept(code, row.knowledgeName()));
             concept.answered++;
+            ErrorDiagnosis.Result diagnosis = diagnosis(row);
             if (Boolean.TRUE.equals(row.correct())) {
                 concept.correct++;
                 correct++;
             } else if (row.expectedSpelling() != null && !concept.wrongWords.contains(row.expectedSpelling())) {
                 concept.wrongWords.add(row.expectedSpelling());
+            }
+            if (diagnosis.cause() != null) {
+                concept.mistakes.add(new MistakeView(id(row.id()), row.expectedSpelling(), row.submittedAnswer(),
+                        diagnosis.cause(), diagnosis.causeLabel(), diagnosis.hint(), diagnosis.rule(),
+                        diagnosis.nearMiss(), row.repeatCount() == null ? 0 : row.repeatCount(),
+                        row.pauseMs(), row.responseMs()));
+                switch (diagnosis.cause()) {
+                    case ErrorDiagnosis.CANNOT_READ -> {
+                        concept.cannotRead++;
+                        cannotRead++;
+                    }
+                    case ErrorDiagnosis.UNSTABLE -> {
+                        concept.unstable++;
+                        unstable++;
+                    }
+                    case ErrorDiagnosis.CONFUSED -> {
+                        concept.confused++;
+                        confused++;
+                    }
+                    default -> {
+                    }
+                }
             }
             if (row.elapsedMs() != null) {
                 concept.elapsedSum += row.elapsedMs();
@@ -142,15 +173,19 @@ public class PracticeQueryService {
             concept.repeats += repeat;
             repeats += repeat;
         }
-        List<ConceptReport> conceptReports = concepts.values().stream()
+        List<ConceptReport> conceptReports = new ArrayList<>(concepts.values().stream()
                 .map(concept -> new ConceptReport(concept.code, concept.name, concept.answered, concept.correct,
                         rate(concept.correct, concept.answered),
                         concept.elapsedCount == 0 ? null : concept.elapsedSum / concept.elapsedCount,
                         concept.answered == 0 ? 0 : (double) concept.repeats / concept.answered,
-                        List.copyOf(concept.wrongWords)))
-                .toList();
+                        List.copyOf(concept.wrongWords),
+                        causeCounts(concept.cannotRead, concept.unstable, concept.confused),
+                        List.copyOf(concept.mistakes)))
+                .toList());
+        conceptReports.sort(Comparator.comparingInt(concept -> knowledgeOrder(concept.code())));
         return new ReportView(rows.size(), correct, rate(correct, rows.size()),
-                elapsedCount == 0 ? null : elapsedSum / elapsedCount, repeats, conceptReports);
+                elapsedCount == 0 ? null : elapsedSum / elapsedCount, repeats,
+                causeCounts(cannotRead, unstable, confused), conceptReports);
     }
 
     @Transactional(readOnly = true)
@@ -220,6 +255,23 @@ public class PracticeQueryService {
         }).single();
     }
 
+    private static ErrorDiagnosis.Result diagnosis(AttemptRow row) {
+        return ErrorDiagnosis.diagnose(row.knowledgeCode(), row.expectedSpelling(), row.submittedAnswer(),
+                row.repeatCount(), row.pauseMs(), row.responseMs());
+    }
+
+    private static List<CauseCount> causeCounts(int cannotRead, int unstable, int confused) {
+        return List.of(
+                new CauseCount(ErrorDiagnosis.CANNOT_READ, ErrorDiagnosis.label(ErrorDiagnosis.CANNOT_READ), cannotRead),
+                new CauseCount(ErrorDiagnosis.UNSTABLE, ErrorDiagnosis.label(ErrorDiagnosis.UNSTABLE), unstable),
+                new CauseCount(ErrorDiagnosis.CONFUSED, ErrorDiagnosis.label(ErrorDiagnosis.CONFUSED), confused));
+    }
+
+    private static int knowledgeOrder(String code) {
+        int index = List.of("silent_e", "sh", "ch", "double_consonant", "ee", "oa").indexOf(code);
+        return index < 0 ? Integer.MAX_VALUE : index;
+    }
+
     private static double rate(int correct, int total) {
         return total == 0 ? 0 : Math.round(1000.0 * correct / total) / 10.0;
     }
@@ -235,19 +287,29 @@ public class PracticeQueryService {
     public record AttemptView(String itemId, String sessionId, String unitName, String spelling, String answer,
                                boolean correct, Long elapsedMs, Long responseMs, int repeatCount, Long pauseMs,
                                String asrText, String source, String knowledgeCode, String knowledgeName,
-                               Instant answeredAt) {
+                               Instant answeredAt, String errorCause, String errorCauseLabel, String hint,
+                               String rule, double nearMiss) {
     }
 
     public record EventView(String id, String sessionKey, String eventType, Instant occurredAt, String source,
                              String payload) {
     }
 
+    public record CauseCount(String code, String label, int count) {
+    }
+
+    public record MistakeView(String itemId, String spelling, String answer, String errorCause,
+                               String errorCauseLabel, String hint, String rule, double nearMiss,
+                               int repeatCount, Long pauseMs, Long responseMs) {
+    }
+
     public record ConceptReport(String code, String name, int answered, int correct, double accuracy,
-                                 Long avgElapsedMs, double avgRepeats, List<String> wrongWords) {
+                                 Long avgElapsedMs, double avgRepeats, List<String> wrongWords,
+                                 List<CauseCount> causes, List<MistakeView> mistakes) {
     }
 
     public record ReportView(int answered, int correct, double accuracy, Long avgElapsedMs, int totalRepeats,
-                              List<ConceptReport> concepts) {
+                              List<CauseCount> causes, List<ConceptReport> concepts) {
     }
 
     public record DeviceActivity(Instant lastDeviceAnswerAt, int deviceAnswersToday, Instant lastEventAt, String note) {
@@ -271,7 +333,11 @@ public class PracticeQueryService {
         private long elapsedSum;
         private int elapsedCount;
         private int repeats;
+        private int cannotRead;
+        private int unstable;
+        private int confused;
         private final List<String> wrongWords = new ArrayList<>();
+        private final List<MistakeView> mistakes = new ArrayList<>();
 
         private MutableConcept(String code, String name) {
             this.code = code;
