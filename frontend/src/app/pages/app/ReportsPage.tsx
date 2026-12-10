@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useResource } from '../../learning/api';
-import type { CauseCount, ErrorCause, LearningReport, MistakeReport } from '../../learning/api';
+import type { CauseCount, ErrorCause, LearningReport, MistakeReport, Remediation } from '../../learning/api';
 import { Issue, Loading } from '../../learning/Shared';
 
 const causeTone: Record<ErrorCause, string> = {
@@ -11,6 +11,7 @@ const causeTone: Record<ErrorCause, string> = {
 
 export const ReportsPage = () => {
   const report = useResource<LearningReport>('/api/practice/report');
+  const remediation = useResource<Remediation>('/api/practice/remediation');
   const data = report.data;
   const wrong = data ? data.answered - data.correct : 0;
   return (
@@ -44,6 +45,31 @@ export const ReportsPage = () => {
             </ul>
           )}
         </section>
+        <section className="bg-white border border-[#E5E1D8] rounded-[16px] p-6 mb-8">
+          <h2 className="text-[18px] font-bold mb-1">补救推荐</h2>
+          <p className="text-[13px] text-[#6E6E73] mb-4">{remediation.data?.note || '按最近的错因，用固定规则推荐下一题。'}</p>
+          {remediation.loading && <Loading />}
+          {remediation.error && <Issue message={remediation.error} retry={remediation.reload} />}
+          {remediation.data && remediation.data.suggestions.length === 0 && (
+            <p className="text-[14px]">最近没有需要补练的错题。</p>
+          )}
+          {remediation.data && remediation.data.suggestions.length > 0 && (
+            <ul className="space-y-3">
+              {remediation.data.suggestions.map(item => (
+                <li key={`${item.cause}-${item.spelling}-${item.itemId}`} className="border border-[#E5E1D8] rounded-[12px] p-4">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className={`text-[12px] font-bold px-2 py-1 rounded-md ${causeTone[item.cause]}`}>{item.causeLabel}</span>
+                    <strong lang="en">{item.spelling}</strong>
+                    <span className="text-[13px] text-[#6E6E73]">写成 <span lang="en">{item.answer || '（空）'}</span></span>
+                  </div>
+                  <p className="text-[14px] font-bold mb-1">{item.strategyLabel}</p>
+                  <p className="text-[14px] mb-1">下一题：<span lang="en">{item.practiceWord}</span>（{item.practiceMeaning}）</p>
+                  <p className="text-[14px] text-[#6E6E73]">{item.prompt}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
         <div className="space-y-4">
           {data.concepts.map(concept => (
             <article key={concept.code} className="bg-white border border-[#E5E1D8] rounded-[16px] p-6">
@@ -61,7 +87,7 @@ export const ReportsPage = () => {
             </article>
           ))}
         </div>
-        <p className="mt-6 text-[13px] text-[#86868B]">按错因自动出补救题还没做。漏写 e 的同知识点补练仍可在练习结果页进入。</p>
+        <p className="mt-6 text-[13px] text-[#86868B]">语音补练会在一轮设备听写结束后按上面的规则出题。网页练习结果里，漏写 e 仍可进入原来的同知识点补练。</p>
       </>}
     </div>
   );

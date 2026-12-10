@@ -14,7 +14,7 @@ export const AppDashboard = () => {
     { name: "文字作答", status: "ready" },
     { name: "过程采集", status: "ready" },
     { name: "错因诊断", status: "ready" },
-    { name: "补救推荐 · 待开发", status: "pending" },
+    { name: "补救推荐", status: "ready" },
     { name: "学习报告", status: "ready" },
   ];
 
@@ -45,7 +45,7 @@ export const AppDashboard = () => {
     },
     {
       title: "诊断报告",
-      desc: "按知识点查看正确率、错因分布、错词和提示。自动补救还没做。",
+      desc: "按知识点查看正确率、错因分布，并按错因给出补救推荐。",
       icon: <FileBarChart className="w-5 h-5" />,
       path: "/app/reports"
     }

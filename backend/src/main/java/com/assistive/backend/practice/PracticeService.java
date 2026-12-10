@@ -23,6 +23,7 @@ public class PracticeService {
     private static final String COMPLETED = "COMPLETED";
     private static final String SILENT_E = "silent_e";
     static final String DEVICE_UNIT = "设备听写";
+    static final String REMEDIAL_UNIT = "设备补练";
     private static final String UNCLASSIFIED = "unclassified";
     private static final int WORDS_PER_ROUND = 3;
     private static final String SESSION_LIST = """
@@ -47,10 +48,11 @@ public class PracticeService {
         return jdbc.sql("""
                 SELECT u.id, u.name, u.description, COUNT(w.id) AS word_count
                 FROM practice_unit u LEFT JOIN practice_word w ON w.unit_id = u.id AND w.enabled = TRUE
-                WHERE u.name <> :hiddenUnit
+                WHERE u.name <> :hiddenUnit AND u.name <> :remedialUnit
                 GROUP BY u.id, u.name, u.description, u.sort_order
                 ORDER BY u.sort_order, u.id
-                """).param("hiddenUnit", DEVICE_UNIT).query(UnitRow.class).list().stream()
+                """).param("hiddenUnit", DEVICE_UNIT).param("remedialUnit", REMEDIAL_UNIT)
+                .query(UnitRow.class).list().stream()
                 .map(unit -> new UnitView(id(unit.id()), unit.name(), unit.description(), unit.wordCount()))
                 .toList();
     }
@@ -99,7 +101,7 @@ public class PracticeService {
 
     public AnswerResult answer(long userId, long sessionId, long itemId, String submitted, String asrText,
                                 ProcessInput process) {
-        return grade(userId, sessionId, itemId, submitted, asrText, process, true);
+        return grade(userId, sessionId, itemId, submitted, asrText, process, true, true);
     }
 
     /**
@@ -107,20 +109,27 @@ public class PracticeService {
      * 会话保持进行中，直到语音服务调用结束。
      */
     public DeviceRound openDeviceRound(long userId) {
+        return openDeviceRound(userId, false, null);
+    }
+
+    public DeviceRound openDeviceRound(long userId, boolean remedial, String sourceSessionId) {
         long unitId = deviceUnitId();
+        Long source = remedial ? ownedSource(userId, sourceSessionId) : null;
+        String unitName = remedial ? REMEDIAL_UNIT : DEVICE_UNIT;
         LocalDateTime created = now();
         GeneratedKeyHolder key = new GeneratedKeyHolder();
         jdbc.sql("""
                 INSERT INTO practice_session (user_id, unit_id, unit_name, created_at, source_session_id)
-                VALUES (:userId, :unitId, :unitName, :created, NULL)
-                """).param("userId", userId).param("unitId", unitId).param("unitName", DEVICE_UNIT)
-                .param("created", created).update(key, "id");
-        return new DeviceRound(id(key.getKey().longValue()), DEVICE_UNIT, IN_PROGRESS);
+                VALUES (:userId, :unitId, :unitName, :created, :sourceId)
+                """).param("userId", userId).param("unitId", unitId).param("unitName", unitName)
+                .param("created", created).param("sourceId", source).update(key, "id");
+        return new DeviceRound(id(key.getKey().longValue()), unitName, IN_PROGRESS);
     }
 
     public AnswerResult recordDeviceAnswer(long userId, long sessionId, String word, String meaning,
                                             String submitted, String asrText, ProcessInput process) {
-        if (submitted == null || submitted.length() > 128 || !normalize(submitted).matches("[a-z]{1,64}")) {
+        String stored = submitted == null ? "" : submitted.strip();
+        if (stored.length() > 128) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "请输入一个英文单词");
         }
         SessionRow session = ownedSession(userId, sessionId);
@@ -148,7 +157,30 @@ public class PracticeService {
                 """).param("sessionId", sessionId).param("wordId", target.id()).param("position", position)
                 .param("prompt", prompt).param("spelling", target.spelling()).param("knowledge", target.knowledgeCode())
                 .param("opened", opened).update(key, "id");
-        return grade(userId, sessionId, key.getKey().longValue(), submitted, asrText, signals, false);
+        return grade(userId, sessionId, key.getKey().longValue(), stored, asrText, signals, false, false);
+    }
+
+    public RemedialPlanner.Plan planDeviceRemedial(String knowledge, String cause, String rule, String word,
+                                                   String zh, String hint) {
+        String spelling = ErrorDiagnosis.letters(word);
+        if (spelling.isEmpty() || cause == null || cause.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "缺少错因或单词");
+        }
+        String spoken = zh == null || zh.isBlank() ? spelling : zh.strip();
+        RemedialPlanner.Plan plan = RemedialPlanner.plan(cause.strip(), rule, knowledge, spelling, spoken, hint,
+                remedialCatalog());
+        if (plan == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "这个错因没有补练规则");
+        }
+        return plan;
+    }
+
+    public List<RemedialPlanner.Word> remedialCatalog() {
+        return jdbc.sql("""
+                SELECT spelling, meaning, knowledge_code
+                FROM practice_word WHERE enabled = TRUE
+                ORDER BY unit_id, sort_order, id
+                """).query(RemedialPlanner.Word.class).list();
     }
 
     public DeviceRound finishDeviceRound(long userId, long sessionId) {
@@ -164,8 +196,10 @@ public class PracticeService {
     }
 
     private AnswerResult grade(long userId, long sessionId, long itemId, String submitted, String asrText,
-                               ProcessInput process, boolean finishIfLast) {
-        if (submitted == null || submitted.length() > 128 || !normalize(submitted).matches("[a-z]{1,64}")) {
+                               ProcessInput process, boolean finishIfLast, boolean requireSpellable) {
+        String stored = submitted == null ? "" : submitted.strip();
+        boolean spellable = normalize(stored).matches("[a-z]{1,64}");
+        if (stored.length() > 128 || (requireSpellable && !spellable)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "请输入一个英文单词");
         }
         String heard = asrText == null ? null : asrText.strip();
@@ -188,11 +222,11 @@ public class PracticeService {
         }
         LocalDateTime now = now();
         long elapsed = Duration.between(item.openedAt(), now).toMillis();
-        boolean correct = item.expectedSpelling().equals(normalize(submitted));
+        boolean correct = spellable && item.expectedSpelling().equals(ErrorDiagnosis.letters(stored));
         ProcessInput signals = process == null ? ProcessInput.web(null, null, null) : process;
         Long response = signals.responseMs() == null ? elapsed : signals.responseMs();
         ErrorDiagnosis.Result diagnosis = ErrorDiagnosis.diagnose(item.knowledgeCode(), item.expectedSpelling(),
-                submitted, signals.repeatCount(), signals.pauseMs(), response);
+                stored, signals.repeatCount(), signals.pauseMs(), response);
         jdbc.sql("""
                 UPDATE practice_item
                 SET submitted_answer = :answer, asr_text = :asr, correct = :correct, answered_at = :now,
@@ -200,7 +234,7 @@ public class PracticeService {
                     pause_ms = :pause, response_ms = :response, error_cause = :errorCause,
                     error_rule = :errorRule, error_hint = :errorHint, near_miss = :nearMiss
                 WHERE id = :itemId
-                """).param("answer", submitted).param("asr", heard).param("correct", correct).param("now", now)
+                """).param("answer", stored).param("asr", heard).param("correct", correct).param("now", now)
                 .param("elapsed", elapsed).param("source", signals.source()).param("repeats", signals.repeatCount())
                 .param("pause", signals.pauseMs()).param("response", response).param("errorCause", diagnosis.cause())
                 .param("errorRule", diagnosis.rule()).param("errorHint", diagnosis.hint())
@@ -212,10 +246,11 @@ public class PracticeService {
                     UPDATE practice_session SET status = 'COMPLETED', completed_at = :now WHERE id = :sessionId
                     """).param("now", now).param("sessionId", sessionId).update();
         }
-        ItemResult result = new ItemResult(id(item.id()), item.position(), item.prompt(), submitted,
+        ItemResult result = new ItemResult(id(item.id()), item.position(), item.prompt(), stored,
                 item.expectedSpelling(), correct, elapsed, diagnosis.hint(), heard,
                 signals.source(), signals.repeatCount(), signals.pauseMs(), response,
-                diagnosis.cause(), diagnosis.causeLabel(), diagnosis.rule(), diagnosis.nearMiss());
+                diagnosis.cause(), diagnosis.causeLabel(), diagnosis.rule(), diagnosis.nearMiss(),
+                item.knowledgeCode());
         return new AnswerResult(result, finished ? COMPLETED : IN_PROGRESS);
     }
 
@@ -439,11 +474,21 @@ public class PracticeService {
                 item.expectedSpelling(), item.correct(), item.elapsedMs(), diagnosis.hint(),
                 item.asrText(), item.source(), item.repeatCount() == null ? 0 : item.repeatCount(),
                 item.pauseMs(), item.responseMs(), diagnosis.cause(), diagnosis.causeLabel(),
-                diagnosis.rule(), diagnosis.nearMiss());
+                diagnosis.rule(), diagnosis.nearMiss(), item.knowledgeCode());
+    }
+
+    private Long ownedSource(long userId, String sourceSessionId) {
+        if (sourceSessionId == null || !sourceSessionId.matches("\\d+")) {
+            return null;
+        }
+        return jdbc.sql("""
+                SELECT id FROM practice_session WHERE id = :sessionId AND user_id = :userId
+                """).param("sessionId", Long.parseLong(sourceSessionId)).param("userId", userId)
+                .query(Long.class).optional().orElse(null);
     }
 
     private static String normalize(String answer) {
-        return answer.strip().toLowerCase(Locale.ROOT);
+        return answer == null ? "" : answer.strip().toLowerCase(Locale.ROOT);
     }
 
     private static LocalDateTime now() {
@@ -470,7 +515,8 @@ public class PracticeService {
     public record ItemResult(String itemId, int position, String prompt, String submittedAnswer,
                              String expectedSpelling, boolean correct, long elapsedMs, String suggestion,
                              String asrText, String source, int repeatCount, Long pauseMs, Long responseMs,
-                             String errorCause, String errorCauseLabel, String errorRule, double nearMiss) {
+                             String errorCause, String errorCauseLabel, String errorRule, double nearMiss,
+                             String knowledgeCode) {
     }
 
     public record AnswerResult(ItemResult item, String status) {

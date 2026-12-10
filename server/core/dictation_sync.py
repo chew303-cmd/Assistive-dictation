@@ -2,11 +2,16 @@
 
 判分仍由后端 PracticeService 写入 practice_item。这里不改本地播报。
 后端没启动、超时或令牌不对时只记日志，并停下这一轮后续的网络调用。
+
+HTTP 是同步的。听写入口（dictation_gate 和 dictation 工具）会把它放到线程里，
+避免堵住语音服务的事件循环。
 """
 import os
 
 import httpx
 from loguru import logger
+
+from core.dictation_remedial import plan_from_payload
 
 TAG = __name__
 CONNECT_TIMEOUT = 0.3
@@ -44,6 +49,8 @@ class DictationSync:
         self.backend_session_id = None
         self.repeats = 0
         self._stopped = False
+        self._remedial = False
+        self._outcomes = {}
 
     def publish(self, record):
         if not self.base_url or self._stopped:
@@ -72,12 +79,70 @@ class DictationSync:
                 raise
             except Exception as exc:
                 logger.bind(tag=TAG).warning(f"听写作答没有写入后端: {exc}")
+        # hold 和 continue 只上报过程事件。路由里没有「正在作答但没有字母」这一支：
+        # 抽不出英文字母或数字的话（「嗯」、含糊的话）都是 hold，不写 practice_item。
         self._submit_event(record)
-        if event in {"stop", "summary"} and self.backend_session_id:
+        if event in {"stop", "summary", "remedial_summary"} and self.backend_session_id:
             self._finish()
 
+    def mistakes(self):
+        """本轮最后一次作答仍错、且后端给出了三类错因之一的词。答对的不再补。"""
+        found = []
+        for entry in self._outcomes.values():
+            if entry.get("correct"):
+                continue
+            if entry.get("errorCause") in {"CANNOT_READ", "UNSTABLE", "CONFUSED"}:
+                found.append(entry)
+        return found
+
+    def fetch_plan(self, mistake):
+        if not self.base_url or self._stopped:
+            raise RuntimeError("后端不可用")
+        data = self._request("/api/device/dictation/remedial-words", {
+            "knowledgeCode": mistake.get("knowledgeCode") or "",
+            "cause": mistake.get("errorCause") or "",
+            "rule": mistake.get("errorRule") or "",
+            "word": mistake.get("word") or "",
+            "zh": mistake.get("zh") or "",
+            "hint": mistake.get("errorHint") or "",
+        })
+        plan = plan_from_payload(data if isinstance(data, dict) else None)
+        if not plan:
+            raise RuntimeError("后端没有返回补练词")
+        return plan
+
+    def begin_remedial_round(self):
+        """结束原轮次之后另开一轮补练。失败时只保留本地日志。"""
+        source = self.backend_session_id
+        self.backend_session_id = None
+        self.repeats = 0
+        self._remedial = True
+        if not self.base_url or self._stopped or not source:
+            return False
+        try:
+            data = self._request("/api/device/dictation/sessions", {
+                "clientSessionId": (self.client_session_id or "dictation") + "-r",
+                "deviceId": self.device_id,
+                "remedial": True,
+                "sourceSessionId": source,
+            })
+        except SyncStopped as exc:
+            self._stopped = True
+            logger.bind(tag=TAG).warning(f"补练会话没有打开: {exc}")
+            return False
+        except Exception as exc:
+            logger.bind(tag=TAG).warning(f"补练会话没有打开，改走本地: {exc}")
+            return False
+        session_id = ""
+        if isinstance(data, dict):
+            session_id = str(data.get("sessionId") or "")
+        if not session_id:
+            return False
+        self.backend_session_id = session_id
+        return True
+
     def _ensure_session(self):
-        if self.backend_session_id:
+        if self.backend_session_id or self._remedial:
             return
         data = self._request("/api/device/dictation/sessions", {
             "clientSessionId": self.client_session_id,
@@ -114,6 +179,27 @@ class DictationSync:
                 f"听写判定和后端不一致: 本地 {local}，后端 {remote}，"
                 f"单词 {record.get('word')}，答案 {record.get('answer')}"
             )
+        self._remember(record, data.get("item") if isinstance(data, dict) else None)
+
+    def _remember(self, record, item):
+        if not isinstance(item, dict):
+            return
+        word = (record.get("word") or "").strip()
+        if not word:
+            return
+        correct = item.get("correct")
+        cause = item.get("errorCause") or ""
+        if correct is None and not cause:
+            return
+        self._outcomes[word.lower()] = {
+            "word": item.get("expectedSpelling") or word,
+            "zh": record.get("zh") or "",
+            "correct": bool(correct),
+            "errorCause": cause,
+            "errorRule": item.get("errorRule") or "",
+            "errorHint": item.get("errorHint") or item.get("suggestion") or "",
+            "knowledgeCode": item.get("knowledgeCode") or "",
+        }
 
     def _submit_event(self, record):
         event = dict(record)

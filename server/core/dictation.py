@@ -22,6 +22,7 @@ from datetime import datetime
 
 from config.config_loader import get_project_dir
 from config.logger import setup_logging
+from core.dictation_remedial import build_plans
 from core.dictation_sync import DictationSync
 
 TAG = __name__
@@ -314,6 +315,11 @@ class DictationSession:
         self.correct_count = 0
         self.wrong_count = 0
         self.active = True
+        self.phase = "dictation"
+        self.remedial_items = []
+        self.remedial_index = 0
+        self.remedial_correct = 0
+        self.remedial_wrong = 0
         self.last_played_ts = None  # 上次报词时间，用于计算作答时延
         self._backend = DictationSync(cfg, self.device_id, self.session_id)
         self._ensure_log_dir()
@@ -328,8 +334,10 @@ class DictationSession:
             "session": self.session_id,
             "device": self.device_id,
             "event": event,
-            "word_index": self.index,
+            "word_index": self.remedial_index if self.phase == "remedial" else self.index,
         }
+        if self.phase == "remedial":
+            record["phase"] = "remedial"
         record.update(extra)
         write_process_log(self.log_dir, record)
         self._backend.publish(record)
@@ -436,6 +444,8 @@ class DictationSession:
         return HOLD_TEXT
 
     def handle_route(self, route, raw_text):
+        if self.phase == "remedial":
+            return self._handle_remedial(route, raw_text)
         if route.kind == "repeat":
             return self.repeat()
         if route.kind == "continue":
@@ -449,8 +459,14 @@ class DictationSession:
             return self.hold(raw_text)
         return HOLD_TEXT
 
-    def stop(self):
-        """主动结束。播报分数并写结束事件，然后会话不再活跃。"""
+    def stop(self, abandon=False):
+        """主动结束。播报分数并写结束事件。
+
+        有错因时接着补练，结束句本身不变，补练接在后面。
+        abandon 用于孩子直接新开一轮：只收尾，不再补练。
+        """
+        if self.phase == "remedial":
+            return self._close_remedial("补练结束。")
         w = self.current()
         total = len(self.words)
         extra = {
@@ -462,8 +478,15 @@ class DictationSession:
             extra["word"] = w["word"]
             extra["zh"] = w["zh"]
         self._log("stop", **extra)
+        sentence = score_sentence(self.correct_count, total)
+        if abandon:
+            self.active = False
+            return sentence
+        extra_speech = self._start_remedial()
+        if extra_speech:
+            return sentence + extra_speech
         self.active = False
-        return score_sentence(self.correct_count, total)
+        return sentence
 
     def _advance(self):
         self.index += 1
@@ -472,5 +495,117 @@ class DictationSession:
         total = len(self.words)
         self._log("summary", total=total,
                   correct=self.correct_count, wrong=self.wrong_count)
+        sentence = score_sentence(self.correct_count, total)
+        extra_speech = self._start_remedial()
+        if extra_speech:
+            return sentence + extra_speech
         self.active = False
-        return score_sentence(self.correct_count, total) + "要再来一轮吗？"
+        return sentence + "要再来一轮吗？"
+
+    def _start_remedial(self):
+        plans = build_plans(self._backend.mistakes(), self._backend.fetch_plan)
+        if not plans:
+            return ""
+        self.phase = "remedial"
+        self.remedial_items = plans
+        self.remedial_index = 0
+        self.attempt = 0
+        self._backend.begin_remedial_round()
+        first = plans[0]
+        self._log("remedial_start", total=len(plans), cause=first.get("cause"),
+                  strategy=first.get("strategy"), word=first.get("word"), zh=first.get("zh"))
+        return f"下面补练 {len(plans)} 个。" + self._play_remedial()
+
+    def _current_plan(self):
+        if 0 <= self.remedial_index < len(self.remedial_items):
+            return self.remedial_items[self.remedial_index]
+        return None
+
+    def _play_remedial(self):
+        plan = self._current_plan()
+        if plan is None:
+            return self._close_remedial("补练结束。要再来一轮吗？")
+        self.attempt = 0
+        self.last_played_ts = time.time()
+        self._log("word_played", word=plan["word"], zh=plan["zh"],
+                  cause=plan.get("cause"), strategy=plan.get("strategy"))
+        return plan["prompt"]
+
+    def _handle_remedial(self, route, raw_text):
+        if route.kind == "end":
+            return self._close_remedial("补练结束。")
+        if route.kind in {"repeat", "continue"}:
+            return self._repeat_remedial()
+        if route.kind == "answer":
+            return self._answer_remedial(raw_text)
+        if route.kind == "hold":
+            return self.hold(raw_text)
+        return HOLD_TEXT
+
+    def _repeat_remedial(self):
+        plan = self._current_plan()
+        if plan is None:
+            return self._close_remedial("补练结束。")
+        self.last_played_ts = time.time()
+        self._log("repeat", word=plan["word"], zh=plan["zh"], cause=plan.get("cause"))
+        return f"再听一遍：{plan['zh']}"
+
+    def _answer_remedial(self, raw):
+        plan = self._current_plan()
+        if plan is None:
+            return self._close_remedial("补练结束。")
+        extracted = extract_answer(raw)
+        if not extracted:
+            self.hold(raw)
+            return HOLD_TEXT
+        self.attempt += 1
+        latency = None
+        if self.last_played_ts:
+            latency = round(time.time() - self.last_played_ts, 2)
+        target = extract_answer(plan["word"]) or "".join(
+            ch for ch in plan["word"].lower() if ch.isalpha()
+        )
+        near = round(difflib.SequenceMatcher(None, extracted, target).ratio(), 2)
+        correct = bool(extracted and extracted == target)
+        fields = {
+            "word": plan["word"],
+            "zh": plan["zh"],
+            "answer": extracted,
+            "asr": raw or "",
+            "correct": correct,
+            "attempt": self.attempt,
+            "near_miss": near,
+            "latency": latency,
+            "cause": plan.get("cause"),
+            "strategy": plan.get("strategy"),
+        }
+        if correct:
+            self.remedial_correct += 1
+            self._log("answer", **fields)
+            return self._advance_remedial("答对啦！")
+        self.remedial_wrong += 1
+        self._log("answer", **fields)
+        if self.attempt < self.max_attempts:
+            self.last_played_ts = time.time()
+            return f"不对哦，再听一遍：{plan['zh']}"
+        self._log("reveal", word=plan["word"], zh=plan["zh"], answer=extracted,
+                  asr=raw or "", attempt=self.attempt, near_miss=near,
+                  cause=plan.get("cause"))
+        return self._advance_remedial(f"正确答案是 {plan['word']}。")
+
+    def _advance_remedial(self, prefix):
+        self.remedial_index += 1
+        self.attempt = 0
+        if self.remedial_index >= len(self.remedial_items):
+            return prefix + self._close_remedial("补练结束。要再来一轮吗？")
+        return prefix + self._play_remedial()
+
+    def _close_remedial(self, speech):
+        if self.phase == "closed":
+            self.active = False
+            return speech
+        self._log("remedial_summary", total=len(self.remedial_items),
+                  correct=self.remedial_correct, wrong=self.remedial_wrong)
+        self.phase = "closed"
+        self.active = False
+        return speech

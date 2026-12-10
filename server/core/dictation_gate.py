@@ -3,9 +3,11 @@
 听写会话活跃时，先匹配答案、重听、继续、结束。
 只有明确不是听写的话才返回 False，交给后面的大模型。
 报词文本会播放，但不会把词表或当前题目写进大模型的对话历史。
+状态机里的后端同步是同步 HTTP。这里把它放到线程里，避免堵住事件循环。
 
 这里不读取、也不打开方案 B 的 dictation.enabled。
 """
+import asyncio
 import uuid
 
 from config.logger import setup_logging
@@ -60,7 +62,7 @@ def remember_dictation_turn(conn):
 
 async def handle_dictation_gate(conn, text) -> bool:
     try:
-        handled, speech = apply_dictation_asr(conn, text)
+        handled, speech = await asyncio.to_thread(apply_dictation_asr, conn, text)
     except Exception as exc:
         logger.bind(tag=TAG).error(f"听写状态机出错: {exc}")
         remember_dictation_turn(conn)

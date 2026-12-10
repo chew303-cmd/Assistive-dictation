@@ -136,6 +136,62 @@ class DeviceDictationSyncTests {
         HttpResult history = get("/api/practice/sessions?status=COMPLETED&page=1&pageSize=12", auth());
         assertEquals(sessionId, history.body().path("data").path("sessions").get(0).path("sessionId").asText());
         assertEquals("设备听写", history.body().path("data").path("sessions").get(0).path("unitName").asText());
+        assertFalse(fishAttempt.path("remedial").asBoolean());
+    }
+
+    @Test
+    void blankDigitAnswersAndRemedialRoundStaySeparate() throws Exception {
+        HttpResult opened = post("/api/device/dictation/sessions",
+                "{\"clientSessionId\":\"blank1\",\"deviceId\":\"sync-test\"}",
+                Map.of("X-Device-Token", TOKEN));
+        assertEquals(200, opened.status(), opened.body().toString());
+        String sessionId = opened.body().path("data").path("sessionId").asText();
+
+        JsonNode blank = answer(sessionId, "make", "制作", "", "嗯", 0, 900);
+        assertFalse(blank.path("item").path("correct").asBoolean());
+        assertEquals(ErrorDiagnosis.CANNOT_READ, blank.path("item").path("errorCause").asText());
+        assertEquals("blank", blank.path("item").path("errorRule").asText());
+        assertEquals("silent_e", blank.path("item").path("knowledgeCode").asText());
+
+        JsonNode digits = answer(sessionId, "make", "制作", "12", "十二", 0, 900);
+        assertFalse(digits.path("item").path("correct").asBoolean());
+        assertEquals(ErrorDiagnosis.CANNOT_READ, digits.path("item").path("errorCause").asText());
+        assertEquals("not_a_word", digits.path("item").path("errorRule").asText());
+        assertEquals("12", digits.path("item").path("submittedAnswer").asText());
+
+        JsonNode slip = answer(sessionId, "make", "制作", "mak3", "mak3", 0, 900);
+        assertFalse(slip.path("item").path("correct").asBoolean());
+        assertEquals(ErrorDiagnosis.UNSTABLE, slip.path("item").path("errorCause").asText());
+        assertEquals("silent_e_missing_e", slip.path("item").path("errorRule").asText());
+
+        HttpResult plan = post("/api/device/dictation/remedial-words", """
+                {"knowledgeCode":"sh","cause":"CONFUSED","rule":"sh_as_ch","word":"fish","zh":"鱼","hint":"这个词里是 sh，不是 ch。"}
+                """, Map.of("X-Device-Token", TOKEN));
+        assertEquals(200, plan.status(), plan.body().toString());
+        assertEquals("chair", plan.body().path("data").path("word").asText());
+        assertEquals("contrast", plan.body().path("data").path("strategy").asText());
+        assertTrue(plan.body().path("data").path("prompt").asText().contains("对比一下，听：椅子"));
+
+        HttpResult remedial = post("/api/device/dictation/sessions",
+                "{\"clientSessionId\":\"blank1-r\",\"deviceId\":\"sync-test\",\"remedial\":true,\"sourceSessionId\":\""
+                        + sessionId + "\"}",
+                Map.of("X-Device-Token", TOKEN));
+        assertEquals(200, remedial.status(), remedial.body().toString());
+        assertEquals("设备补练", remedial.body().path("data").path("unitName").asText());
+        String remedialId = remedial.body().path("data").path("sessionId").asText();
+        JsonNode practiced = answer(remedialId, "chair", "椅子", "chair", "chair", 0, 400);
+        assertTrue(practiced.path("item").path("correct").asBoolean());
+
+        HttpResult attempts = get("/api/practice/attempts", auth());
+        JsonNode chair = find(attempts.body().path("data"), "chair");
+        assertTrue(chair.path("remedial").asBoolean());
+        assertEquals("设备补练", chair.path("unitName").asText());
+        assertEquals(remedialId, chair.path("sessionId").asText());
+
+        HttpResult page = get("/api/practice/remediation", auth());
+        assertEquals(200, page.status(), page.body().toString());
+        assertTrue(page.body().path("data").path("suggestions").size() >= 1);
+        assertTrue(page.body().path("data").path("note").asText().contains("还不会自动安排多天的课"));
     }
 
     private JsonNode answer(String sessionId, String word, String zh, String spelling, String asr,

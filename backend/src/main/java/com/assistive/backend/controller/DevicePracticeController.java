@@ -9,6 +9,7 @@ import tools.jackson.databind.JsonNode;
 import com.assistive.backend.practice.PracticeService.AnswerResult;
 import com.assistive.backend.practice.PracticeService.DeviceRound;
 import com.assistive.backend.practice.PracticeService.SessionView;
+import com.assistive.backend.practice.RemedialPlanner;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -60,7 +61,17 @@ public class DevicePracticeController {
         if (request != null && request.clientSessionId() != null && request.clientSessionId().length() > 80) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "会话编号过长");
         }
-        return Result.success(practice.openDeviceRound(userId));
+        boolean remedial = request != null && Boolean.TRUE.equals(request.remedial());
+        String source = request == null ? null : request.sourceSessionId();
+        return Result.success(practice.openDeviceRound(userId, remedial, source));
+    }
+
+    @PostMapping("/dictation/remedial-words")
+    public Result<RemedialPlanner.Plan> remedialWords(@RequestBody(required = false) RemedialWordRequest request) {
+        RemedialWordRequest body = request == null
+                ? new RemedialWordRequest(null, null, null, null, null, null) : request;
+        return Result.success(practice.planDeviceRemedial(body.knowledgeCode(), body.cause(), body.rule(),
+                body.word(), body.zh(), body.hint()));
     }
 
     @PostMapping("/dictation/sessions/{sessionId}/answers")
@@ -84,7 +95,11 @@ public class DevicePracticeController {
     public record AnswerRequest(String answer, String asrText, Integer repeatCount, Long pauseMs, Long responseMs) {
     }
 
-    public record OpenRoundRequest(String clientSessionId, String deviceId) {
+    public record OpenRoundRequest(String clientSessionId, String deviceId, Boolean remedial, String sourceSessionId) {
+    }
+
+    public record RemedialWordRequest(String knowledgeCode, String cause, String rule, String word, String zh,
+                                       String hint) {
     }
 
     public record DeviceAnswerRequest(String word, String zh, String answer, String asrText,

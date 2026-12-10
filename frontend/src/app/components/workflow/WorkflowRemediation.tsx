@@ -18,6 +18,7 @@ export const WorkflowRemediation = () => {
           <br />
           回到知识点重新生长。
         </h2>
+        <p className="text-[14px] text-[#6E6E73] -mt-10 mb-10">这是产品示意，不是某个孩子的作答。登录后的诊断报告才按真实错因给出补救推荐。</p>
       </motion.div>
 
       {/* Carousel Container */}

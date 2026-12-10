@@ -116,4 +116,23 @@ class ErrorDiagnosisTest {
         assertEquals("oa_as_ow", ow.rule());
         assertTrue(ow.hint().contains("ow"));
     }
+
+    @Test
+    void emptyOrDigitAnswersAreCannotRead() {
+        ErrorDiagnosis.Result blank = ErrorDiagnosis.diagnose("silent_e", "make", "", null, null, null);
+        assertEquals(ErrorDiagnosis.CANNOT_READ, blank.cause());
+        assertEquals("blank", blank.rule());
+
+        ErrorDiagnosis.Result digits = ErrorDiagnosis.diagnose("silent_e", "make", "12", null, null, null);
+        assertEquals(ErrorDiagnosis.CANNOT_READ, digits.cause());
+        assertEquals("not_a_word", digits.rule());
+
+        ErrorDiagnosis.Result noisy = ErrorDiagnosis.diagnose("silent_e", "make", "make2", null, null, null);
+        assertEquals(ErrorDiagnosis.CANNOT_READ, noisy.cause());
+        assertEquals("not_a_word", noisy.rule());
+
+        ErrorDiagnosis.Result slip = ErrorDiagnosis.diagnose("silent_e", "make", "mak3", null, null, null);
+        assertEquals(ErrorDiagnosis.UNSTABLE, slip.cause());
+        assertEquals("silent_e_missing_e", slip.rule());
+    }
 }
