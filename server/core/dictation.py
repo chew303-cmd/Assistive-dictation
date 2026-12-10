@@ -9,6 +9,7 @@
   只有明确不是听写的话才交给大模型。报词句子只从这里生成。
 - 过程信号（报词时间、作答内容、对错、尝试次数、近似度、作答时延）实时写入 JSONL
   日志，供后续"感-诊-迁-策"功能使用。状态机经手的每一步都要落一条。
+- 同一条记录会再尝试同步到网页后端。后端不可用时只记日志，不改变播报和判定。
 """
 import difflib
 import json
@@ -21,6 +22,7 @@ from datetime import datetime
 
 from config.config_loader import get_project_dir
 from config.logger import setup_logging
+from core.dictation_sync import DictationSync
 
 TAG = __name__
 logger = setup_logging()
@@ -224,14 +226,16 @@ def log_idle_stop(conn):
     config = getattr(conn, "config", None) or {}
     if isinstance(config, dict):
         cfg = config.get("dictation") or {}
-    write_process_log(cfg.get("log_dir", "data/dictation_logs"), {
+    record = {
         "ts": datetime.now().isoformat(timespec="milliseconds"),
         "session": "",
         "device": get_device_id(conn),
         "event": "idle_stop",
         "word_index": None,
         "asr": utterance_text(getattr(conn, "_dictation_last_text", "")),
-    })
+    }
+    write_process_log(cfg.get("log_dir", "data/dictation_logs"), record)
+    DictationSync(cfg, record["device"], "").publish(record)
 
 
 class WordListProvider:
@@ -311,6 +315,7 @@ class DictationSession:
         self.wrong_count = 0
         self.active = True
         self.last_played_ts = None  # 上次报词时间，用于计算作答时延
+        self._backend = DictationSync(cfg, self.device_id, self.session_id)
         self._ensure_log_dir()
 
     # ---------- 日志 ----------
@@ -327,6 +332,7 @@ class DictationSession:
         }
         record.update(extra)
         write_process_log(self.log_dir, record)
+        self._backend.publish(record)
 
     # ---------- 流程 ----------
     def current(self):

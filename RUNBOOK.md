@@ -78,7 +78,9 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy -u al
 | 现行（真机已验证） | function call 工具：`plugins_func/functions/dictation.py` + `core/dictation.py`，`Intent: function_call`，本地词表 `data/wordlist.json`，过程日志 `data/dictation_logs/*.jsonl` | **生效中** |
 | 方案 B（PR#1） | `core/device_dictation/` 包 + `receiveAudioHandle` 钩子，判分走网页后端（X-Device-Token） | 预留未启用（需 `dictation.enabled=true` + `Intent: nointent` 才接管；未启用时 runtime 直接放行） |
 
-改听写逻辑改**现行方案**；方案 B 的配置模板段已注释保留在两个 example yaml 里。
+改听写逻辑改**现行方案**；方案 B 的配置模板段已注释保留在两个 example yaml 里。不要把 `dictation.enabled` 设为 `true`。
+
+现行方案会把报词、作答、重听、结束同步到网页后端（`POST /api/device/dictation/sessions` 和 `/answers`、`/finish`，过程事件走原来的 `/api/device/events`）。地址和令牌写在 `dictation.backend_url`、`dictation.device_token`，或环境变量 `ASSISTIVE_BACKEND_URL`、`ASSISTIVE_DEVICE_TOKEN`。示例配置只有占位符。没配、后端没开、超时或令牌不对时，听写照常播报，JSONL 照常写。设备作答记在令牌对应的用户上，默认 `device-demo`。网页作答记录里来源是「设备」。同步运行副本时不要覆盖 `data/.config.yaml`。
 
 ## 5. 已知问题（当前卡点，详见 docs/项目进度汇报.md）
 

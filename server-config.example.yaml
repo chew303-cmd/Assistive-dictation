@@ -45,6 +45,11 @@ dictation:
   max_attempts: 2
   # 过程信号日志目录（每天一个 JSONL 文件，供"感-诊-迁-策"使用）
   log_dir: data/dictation_logs
+  # 把报词、作答、重听、结束同步到网页后端。占位符或留空时只写上面的 JSONL。
+  # 环境变量 ASSISTIVE_BACKEND_URL、ASSISTIVE_DEVICE_TOKEN 会覆盖下面两项。
+  # 不要把 enabled 设为 true，那是另一套未启用的方案。
+  backend_url: "<网页后端地址>"
+  device_token: "<你的设备服务令牌>"
 
 # ─────────────────────────────────────────────────────────────
 # 方案 B（PR#1 core/dictation 状态机，暂未启用）：

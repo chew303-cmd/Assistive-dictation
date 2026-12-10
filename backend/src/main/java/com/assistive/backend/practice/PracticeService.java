@@ -1,5 +1,6 @@
 package com.assistive.backend.practice;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -21,6 +22,8 @@ public class PracticeService {
     private static final String IN_PROGRESS = "IN_PROGRESS";
     private static final String COMPLETED = "COMPLETED";
     private static final String SILENT_E = "silent_e";
+    static final String DEVICE_UNIT = "设备听写";
+    private static final String UNCLASSIFIED = "unclassified";
     private static final int WORDS_PER_ROUND = 3;
     private static final String SESSION_LIST = """
             SELECT s.id, s.unit_name, s.status, s.created_at, s.completed_at, s.source_session_id,
@@ -44,9 +47,10 @@ public class PracticeService {
         return jdbc.sql("""
                 SELECT u.id, u.name, u.description, COUNT(w.id) AS word_count
                 FROM practice_unit u LEFT JOIN practice_word w ON w.unit_id = u.id AND w.enabled = TRUE
+                WHERE u.name <> :hiddenUnit
                 GROUP BY u.id, u.name, u.description, u.sort_order
                 ORDER BY u.sort_order, u.id
-                """).query(UnitRow.class).list().stream()
+                """).param("hiddenUnit", DEVICE_UNIT).query(UnitRow.class).list().stream()
                 .map(unit -> new UnitView(id(unit.id()), unit.name(), unit.description(), unit.wordCount()))
                 .toList();
     }
@@ -95,6 +99,72 @@ public class PracticeService {
 
     public AnswerResult answer(long userId, long sessionId, long itemId, String submitted, String asrText,
                                 ProcessInput process) {
+        return grade(userId, sessionId, itemId, submitted, asrText, process, true);
+    }
+
+    /**
+     * 现行听写的一轮。题目不按网页的三个一组来抽，每次作答单独记一条，由这里判分。
+     * 会话保持进行中，直到语音服务调用结束。
+     */
+    public DeviceRound openDeviceRound(long userId) {
+        long unitId = deviceUnitId();
+        LocalDateTime created = now();
+        GeneratedKeyHolder key = new GeneratedKeyHolder();
+        jdbc.sql("""
+                INSERT INTO practice_session (user_id, unit_id, unit_name, created_at, source_session_id)
+                VALUES (:userId, :unitId, :unitName, :created, NULL)
+                """).param("userId", userId).param("unitId", unitId).param("unitName", DEVICE_UNIT)
+                .param("created", created).update(key, "id");
+        return new DeviceRound(id(key.getKey().longValue()), DEVICE_UNIT, IN_PROGRESS);
+    }
+
+    public AnswerResult recordDeviceAnswer(long userId, long sessionId, String word, String meaning,
+                                            String submitted, String asrText, ProcessInput process) {
+        if (submitted == null || submitted.length() > 128 || !normalize(submitted).matches("[a-z]{1,64}")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "请输入一个英文单词");
+        }
+        SessionRow session = ownedSession(userId, sessionId);
+        if (!IN_PROGRESS.equals(session.status())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "这轮听写已经结束");
+        }
+        WordRow target = resolveDictationWord(word, meaning);
+        ProcessInput signals = process == null ? ProcessInput.device(null, null, null) : process;
+        LocalDateTime opened = now();
+        if (signals.responseMs() != null) {
+            opened = opened.minusNanos(Math.min(signals.responseMs(), 86_400_000L) * 1_000_000L);
+        }
+        int position = jdbc.sql("""
+                SELECT COALESCE(MAX(position), 0) + 1 FROM practice_item WHERE session_id = :sessionId
+                """).param("sessionId", sessionId).query(Long.class).single().intValue();
+        GeneratedKeyHolder key = new GeneratedKeyHolder();
+        String prompt = target.meaning() + "\n" + target.prompt();
+        if (prompt.length() > 420) {
+            prompt = prompt.substring(0, 420);
+        }
+        jdbc.sql("""
+                INSERT INTO practice_item
+                    (session_id, word_id, position, prompt, expected_spelling, knowledge_code, opened_at)
+                VALUES (:sessionId, :wordId, :position, :prompt, :spelling, :knowledge, :opened)
+                """).param("sessionId", sessionId).param("wordId", target.id()).param("position", position)
+                .param("prompt", prompt).param("spelling", target.spelling()).param("knowledge", target.knowledgeCode())
+                .param("opened", opened).update(key, "id");
+        return grade(userId, sessionId, key.getKey().longValue(), submitted, asrText, signals, false);
+    }
+
+    public DeviceRound finishDeviceRound(long userId, long sessionId) {
+        SessionRow session = ownedSession(userId, sessionId);
+        if (!IN_PROGRESS.equals(session.status())) {
+            return new DeviceRound(id(session.id()), session.unitName(), session.status());
+        }
+        LocalDateTime completed = now();
+        jdbc.sql("""
+                UPDATE practice_session SET status = 'COMPLETED', completed_at = :now WHERE id = :sessionId
+                """).param("now", completed).param("sessionId", sessionId).update();
+        return new DeviceRound(id(session.id()), session.unitName(), COMPLETED);
+    }
+
+    private AnswerResult grade(long userId, long sessionId, long itemId, String submitted, String asrText,
+                               ProcessInput process, boolean finishIfLast) {
         if (submitted == null || submitted.length() > 128 || !normalize(submitted).matches("[a-z]{1,64}")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "请输入一个英文单词");
         }
@@ -136,7 +206,7 @@ public class PracticeService {
                 .param("errorRule", diagnosis.rule()).param("errorHint", diagnosis.hint())
                 .param("nearMiss", diagnosis.nearMiss()).param("itemId", itemId).update();
 
-        boolean finished = items.stream().filter(row -> row.answeredAt() == null).count() == 1;
+        boolean finished = finishIfLast && items.stream().filter(row -> row.answeredAt() == null).count() == 1;
         if (finished) {
             jdbc.sql("""
                     UPDATE practice_session SET status = 'COMPLETED', completed_at = :now WHERE id = :sessionId
@@ -186,6 +256,72 @@ public class PracticeService {
         WordRow word = transferWord(source.unitId(), items(sessionId))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT, "目前没有可用的同知识点补练题"));
         return view(create(userId, source.unitId(), source.unitName(), List.of(word), sessionId));
+    }
+
+    private WordRow resolveDictationWord(String rawWord, String meaning) {
+        String spelling = normalize(rawWord == null ? "" : rawWord);
+        if (!spelling.matches("[a-z]{1,64}")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "听写单词无法记入练习");
+        }
+        Optional<WordRow> existing = jdbc.sql("""
+                SELECT id, spelling, meaning, prompt, knowledge_code
+                FROM practice_word
+                WHERE LOWER(spelling) = :spelling
+                ORDER BY enabled DESC, CASE WHEN knowledge_code = :unclassified THEN 1 ELSE 0 END,
+                         unit_id, sort_order, id
+                LIMIT 1
+                """).param("spelling", spelling).param("unclassified", UNCLASSIFIED).query(WordRow.class).optional();
+        if (existing.isPresent()) {
+            return existing.get();
+        }
+        long unitId = deviceUnitId();
+        ensureUnclassified();
+        String zh = meaning == null ? "" : meaning.strip();
+        if (zh.length() > 160) {
+            zh = zh.substring(0, 160);
+        }
+        if (zh.isEmpty()) {
+            zh = spelling;
+        }
+        GeneratedKeyHolder key = new GeneratedKeyHolder();
+        try {
+            jdbc.sql("""
+                    INSERT INTO practice_word
+                        (unit_id, spelling, meaning, prompt, knowledge_code, sort_order, enabled)
+                    VALUES (:unitId, :spelling, :meaning, :prompt, :knowledge, 0, FALSE)
+                    """).param("unitId", unitId).param("spelling", spelling).param("meaning", zh)
+                    .param("prompt", zh).param("knowledge", UNCLASSIFIED).update(key, "id");
+        } catch (DataIntegrityViolationException ex) {
+            return jdbc.sql("""
+                    SELECT id, spelling, meaning, prompt, knowledge_code
+                    FROM practice_word WHERE unit_id = :unitId AND LOWER(spelling) = :spelling
+                    """).param("unitId", unitId).param("spelling", spelling).query(WordRow.class).single();
+        }
+        return new WordRow(key.getKey().longValue(), spelling, zh, zh, UNCLASSIFIED);
+    }
+
+    private long deviceUnitId() {
+        List<Long> ids = jdbc.sql("""
+                SELECT id FROM practice_unit WHERE name = :name ORDER BY id LIMIT 1
+                """).param("name", DEVICE_UNIT).query(Long.class).list();
+        if (!ids.isEmpty()) {
+            return ids.get(0);
+        }
+        GeneratedKeyHolder key = new GeneratedKeyHolder();
+        jdbc.sql("""
+                INSERT INTO practice_unit (name, description, sort_order)
+                VALUES (:name, :description, 100)
+                """).param("name", DEVICE_UNIT)
+                .param("description", "设备听写同步过来的单词，不进入网页练习轮次。")
+                .update(key, "id");
+        return key.getKey().longValue();
+    }
+
+    private void ensureUnclassified() {
+        jdbc.sql("""
+                INSERT IGNORE INTO practice_knowledge (code, name, description, error_notes, enabled)
+                VALUES ('unclassified', '未归类', '设备听写里对不上六个知识点的单词。', '', TRUE)
+                """).update();
     }
 
     private String unitName(long unitId) {
@@ -338,6 +474,9 @@ public class PracticeService {
     }
 
     public record AnswerResult(ItemResult item, String status) {
+    }
+
+    public record DeviceRound(String sessionId, String unitName, String status) {
     }
 
     public record SessionView(String sessionId, String unitName, String status, Instant createdAt, Instant completedAt,

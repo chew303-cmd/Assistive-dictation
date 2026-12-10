@@ -289,6 +289,82 @@ def test_tool_stop_without_session_does_not_announce_end():
         assert "听写结束" not in second.response
 
 
+def _restore_env(name, previous):
+    if previous is None:
+        os.environ.pop(name, None)
+    else:
+        os.environ[name] = previous
+
+
+def test_backend_down_still_speaks_and_writes_jsonl():
+    previous_url = os.environ.get("ASSISTIVE_BACKEND_URL")
+    previous_token = os.environ.get("ASSISTIVE_DEVICE_TOKEN")
+    os.environ["ASSISTIVE_BACKEND_URL"] = "http://127.0.0.1:9"
+    os.environ["ASSISTIVE_DEVICE_TOKEN"] = "test-device-token"
+    try:
+        with tempfile.TemporaryDirectory() as log_dir:
+            conn = Conn(log_dir, device_id="offline-device")
+            handled, speech = _say(conn, "开始听写")
+            assert handled and "第 1 个单词：苹果" in speech
+            handled, speech = _say(conn, "apple")
+            assert handled and "答对啦" in speech and "第 2 个单词：猫" in speech
+            handled, speech = _say(conn, "结束")
+            assert handled and speech == "听写结束。答对 1 个，共 12 个。"
+            rows = _logs(log_dir)
+            assert [row["event"] for row in rows] == ["word_played", "answer", "word_played", "stop"]
+            assert rows[1]["answer"] == "apple" and rows[1]["correct"] is True
+    finally:
+        _restore_env("ASSISTIVE_BACKEND_URL", previous_url)
+        _restore_env("ASSISTIVE_DEVICE_TOKEN", previous_token)
+
+
+def test_round_syncs_without_changing_speech():
+    from tests.core.test_dictation_sync import BackendStub
+
+    stub = BackendStub()
+    previous_url = os.environ.get("ASSISTIVE_BACKEND_URL")
+    previous_token = os.environ.get("ASSISTIVE_DEVICE_TOKEN")
+    os.environ["ASSISTIVE_BACKEND_URL"] = stub.url
+    os.environ["ASSISTIVE_DEVICE_TOKEN"] = "test-device-token"
+    try:
+        with tempfile.TemporaryDirectory() as log_dir:
+            conn = Conn(log_dir, device_id="sync-device")
+            handled, speech = _say(conn, "开始听写")
+            assert handled and speech == "好，开始听写！第 1 个单词：苹果"
+            handled, speech = _say(conn, "Apple!")
+            assert handled and "答对啦！第 2 个单词：猫" in speech
+            handled, speech = _say(conn, "dog")
+            assert handled and speech == "不对哦，再听一遍：猫"
+            handled, speech = _say(conn, "再听一遍")
+            assert handled and speech == "再听一遍：猫"
+            handled, speech = _say(conn, "kat")
+            assert handled and "正确答案是 cat" in speech and "第 3 个单词：狗" in speech
+            handled, speech = _say(conn, "结束")
+            assert handled and speech == "听写结束。答对 1 个，共 12 个。"
+            rows = _logs(log_dir)
+            answers_logged = [row for row in rows if row["event"] == "answer"]
+            assert answers_logged[0]["correct"] is True
+            assert "书" not in json.dumps(rows, ensure_ascii=False)
+        answers = [call[2] for call in stub.calls if call[0].endswith("/answers")]
+        assert [item["answer"] for item in answers] == ["apple", "dog", "kat"]
+        assert answers[1]["repeatCount"] == 0
+        assert answers[2]["repeatCount"] == 1 and answers[2]["word"] == "cat"
+        assert answers[0]["asrText"] == "Apple!"
+        events = []
+        for call in stub.calls:
+            if call[0].endswith("/events"):
+                events.extend(call[2]["events"])
+        kinds = [event["type"] for event in events]
+        assert kinds[0] == "word_played"
+        assert "repeat" in kinds and "stop" in kinds and "answer" in kinds
+        assert stub.calls[-1][0].endswith("/finish")
+        assert all(call[1] == "test-device-token" for call in stub.calls)
+    finally:
+        stub.stop()
+        _restore_env("ASSISTIVE_BACKEND_URL", previous_url)
+        _restore_env("ASSISTIVE_DEVICE_TOKEN", previous_token)
+
+
 def test_spaced_letters_count_as_the_current_word():
     with tempfile.TemporaryDirectory() as log_dir:
         conn = Conn(log_dir)
@@ -308,6 +384,8 @@ def run_all():
         test_reveal_repeat_stop_and_new_session,
         test_replay_session_4e600656,
         test_tool_stop_without_session_does_not_announce_end,
+        test_backend_down_still_speaks_and_writes_jsonl,
+        test_round_syncs_without_changing_speech,
         test_spaced_letters_count_as_the_current_word,
     ]
     for test in tests:
