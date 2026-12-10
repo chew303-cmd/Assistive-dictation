@@ -88,6 +88,10 @@ export type ItemResult = CurrentItem & {
   repeatCount?: number;
   pauseMs?: number | null;
   responseMs?: number | null;
+  errorCause?: ErrorCause | null;
+  errorCauseLabel?: string | null;
+  errorRule?: string | null;
+  nearMiss?: number | null;
 };
 export type CatalogWord = {
   id: number;
@@ -126,6 +130,11 @@ export type Attempt = {
   knowledgeCode: string;
   knowledgeName: string;
   answeredAt: string;
+  errorCause: ErrorCause | null;
+  errorCauseLabel: string | null;
+  hint: string | null;
+  rule: string | null;
+  nearMiss: number;
 };
 export type ProcessEvent = {
   id: string;
@@ -134,6 +143,21 @@ export type ProcessEvent = {
   occurredAt: string | null;
   source: string;
   payload: string;
+};
+export type ErrorCause = 'CANNOT_READ' | 'UNSTABLE' | 'CONFUSED';
+export type CauseCount = { code: ErrorCause; label: string; count: number };
+export type MistakeReport = {
+  itemId: string;
+  spelling: string;
+  answer: string;
+  errorCause: ErrorCause;
+  errorCauseLabel: string;
+  hint: string | null;
+  rule: string;
+  nearMiss: number;
+  repeatCount: number;
+  pauseMs: number | null;
+  responseMs: number | null;
 };
 export type ConceptReport = {
   code: string;
@@ -144,6 +168,8 @@ export type ConceptReport = {
   avgElapsedMs: number | null;
   avgRepeats: number;
   wrongWords: string[];
+  causes: CauseCount[];
+  mistakes: MistakeReport[];
 };
 export type LearningReport = {
   answered: number;
@@ -151,6 +177,7 @@ export type LearningReport = {
   accuracy: number;
   avgElapsedMs: number | null;
   totalRepeats: number;
+  causes: CauseCount[];
   concepts: ConceptReport[];
 };
 export type DeviceActivity = {

@@ -116,6 +116,7 @@ function ActivePractice({ sessionId }: { sessionId: string }) {
                 </p>
                 <p className="text-[16px] mb-2">你的答案 <b>{feedback.item.submittedAnswer}</b></p>
                 <p className="text-[16px]">标准拼写 <b>{feedback.item.expectedSpelling}</b></p>
+                {!feedback.item.correct && feedback.item.errorCauseLabel && <p className="text-[14px] text-white/80 mt-3">错因：{feedback.item.errorCauseLabel}</p>}
                 {feedback.item.suggestion && <p className="text-[14px] text-[#FFE0AE] mt-3">{feedback.item.suggestion}</p>}
                 <button type="button" onClick={next} className="mt-5 px-6 py-3 bg-white text-[#1D1D1F] rounded-xl font-bold">
                   {feedback.status === 'COMPLETED' ? '查看本轮结果' : '下一题'}

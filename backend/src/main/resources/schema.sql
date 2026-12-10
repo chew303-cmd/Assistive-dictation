@@ -81,6 +81,10 @@ CREATE TABLE IF NOT EXISTS practice_item (
     repeat_count INT NOT NULL DEFAULT 0,
     pause_ms BIGINT,
     response_ms BIGINT,
+    error_cause VARCHAR(32),
+    error_rule VARCHAR(40),
+    error_hint VARCHAR(255),
+    near_miss DOUBLE,
     UNIQUE KEY uk_session_position (session_id, position),
     FOREIGN KEY (session_id) REFERENCES practice_session(id),
     FOREIGN KEY (word_id) REFERENCES practice_word(id)

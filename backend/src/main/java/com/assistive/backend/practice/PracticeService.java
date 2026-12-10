@@ -121,15 +121,20 @@ public class PracticeService {
         boolean correct = item.expectedSpelling().equals(normalize(submitted));
         ProcessInput signals = process == null ? ProcessInput.web(null, null, null) : process;
         Long response = signals.responseMs() == null ? elapsed : signals.responseMs();
+        ErrorDiagnosis.Result diagnosis = ErrorDiagnosis.diagnose(item.knowledgeCode(), item.expectedSpelling(),
+                submitted, signals.repeatCount(), signals.pauseMs(), response);
         jdbc.sql("""
                 UPDATE practice_item
                 SET submitted_answer = :answer, asr_text = :asr, correct = :correct, answered_at = :now,
                     elapsed_ms = :elapsed, source = :source, repeat_count = :repeats,
-                    pause_ms = :pause, response_ms = :response
+                    pause_ms = :pause, response_ms = :response, error_cause = :errorCause,
+                    error_rule = :errorRule, error_hint = :errorHint, near_miss = :nearMiss
                 WHERE id = :itemId
                 """).param("answer", submitted).param("asr", heard).param("correct", correct).param("now", now)
                 .param("elapsed", elapsed).param("source", signals.source()).param("repeats", signals.repeatCount())
-                .param("pause", signals.pauseMs()).param("response", response).param("itemId", itemId).update();
+                .param("pause", signals.pauseMs()).param("response", response).param("errorCause", diagnosis.cause())
+                .param("errorRule", diagnosis.rule()).param("errorHint", diagnosis.hint())
+                .param("nearMiss", diagnosis.nearMiss()).param("itemId", itemId).update();
 
         boolean finished = items.stream().filter(row -> row.answeredAt() == null).count() == 1;
         if (finished) {
@@ -138,9 +143,9 @@ public class PracticeService {
                     """).param("now", now).param("sessionId", sessionId).update();
         }
         ItemResult result = new ItemResult(id(item.id()), item.position(), item.prompt(), submitted,
-                item.expectedSpelling(), correct, elapsed,
-                suggestion(item.knowledgeCode(), item.expectedSpelling(), submitted), heard,
-                signals.source(), signals.repeatCount(), signals.pauseMs(), response);
+                item.expectedSpelling(), correct, elapsed, diagnosis.hint(), heard,
+                signals.source(), signals.repeatCount(), signals.pauseMs(), response,
+                diagnosis.cause(), diagnosis.causeLabel(), diagnosis.rule(), diagnosis.nearMiss());
         return new AnswerResult(result, finished ? COMPLETED : IN_PROGRESS);
     }
 
@@ -266,8 +271,9 @@ public class PracticeService {
     }
 
     private Optional<WordRow> transferWord(long unitId, List<ItemRow> items) {
-        boolean hasSuggestion = items.stream().anyMatch(item -> suggestion(
-                item.knowledgeCode(), item.expectedSpelling(), item.submittedAnswer()) != null);
+        boolean hasSuggestion = items.stream().anyMatch(item -> "silent_e_missing_e".equals(ErrorDiagnosis.diagnose(
+                item.knowledgeCode(), item.expectedSpelling(), item.submittedAnswer(),
+                item.repeatCount(), item.pauseMs(), item.responseMs()).rule()));
         if (!hasSuggestion) {
             return Optional.empty();
         }
@@ -291,18 +297,13 @@ public class PracticeService {
     }
 
     private static ItemResult feedback(ItemRow item) {
+        ErrorDiagnosis.Result diagnosis = ErrorDiagnosis.diagnose(item.knowledgeCode(), item.expectedSpelling(),
+                item.submittedAnswer(), item.repeatCount(), item.pauseMs(), item.responseMs());
         return new ItemResult(id(item.id()), item.position(), item.prompt(), item.submittedAnswer(),
-                item.expectedSpelling(), item.correct(), item.elapsedMs(),
-                suggestion(item.knowledgeCode(), item.expectedSpelling(), item.submittedAnswer()),
+                item.expectedSpelling(), item.correct(), item.elapsedMs(), diagnosis.hint(),
                 item.asrText(), item.source(), item.repeatCount() == null ? 0 : item.repeatCount(),
-                item.pauseMs(), item.responseMs());
-    }
-
-    private static String suggestion(String knowledge, String spelling, String answer) {
-        if (answer != null && SILENT_E.equals(knowledge) && spelling.equals(normalize(answer) + "e")) {
-            return "检查词尾是否漏写 e。词尾的 e 通常不发音，但仍要写出来。";
-        }
-        return null;
+                item.pauseMs(), item.responseMs(), diagnosis.cause(), diagnosis.causeLabel(),
+                diagnosis.rule(), diagnosis.nearMiss());
     }
 
     private static String normalize(String answer) {
@@ -332,7 +333,8 @@ public class PracticeService {
 
     public record ItemResult(String itemId, int position, String prompt, String submittedAnswer,
                              String expectedSpelling, boolean correct, long elapsedMs, String suggestion,
-                             String asrText, String source, int repeatCount, Long pauseMs, Long responseMs) {
+                             String asrText, String source, int repeatCount, Long pauseMs, Long responseMs,
+                             String errorCause, String errorCauseLabel, String errorRule, double nearMiss) {
     }
 
     public record AnswerResult(ItemResult item, String status) {
