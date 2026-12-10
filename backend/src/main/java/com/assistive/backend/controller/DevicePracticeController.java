@@ -7,9 +7,12 @@ import com.assistive.backend.practice.PracticeService;
 import com.assistive.backend.practice.ProcessInput;
 import tools.jackson.databind.JsonNode;
 import com.assistive.backend.practice.PracticeService.AnswerResult;
+import com.assistive.backend.practice.PracticeService.DeviceRound;
 import com.assistive.backend.practice.PracticeService.SessionView;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -51,9 +54,40 @@ public class DevicePracticeController {
         return Result.success(java.util.Map.of("saved", queries.saveEvents(userId, body)));
     }
 
+    @PostMapping("/dictation/sessions")
+    public Result<DeviceRound> openRound(@AuthenticationPrincipal Long userId,
+                                          @RequestBody(required = false) OpenRoundRequest request) {
+        if (request != null && request.clientSessionId() != null && request.clientSessionId().length() > 80) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "会话编号过长");
+        }
+        return Result.success(practice.openDeviceRound(userId));
+    }
+
+    @PostMapping("/dictation/sessions/{sessionId}/answers")
+    public Result<AnswerResult> recordAnswer(@AuthenticationPrincipal Long userId, @PathVariable long sessionId,
+                                              @RequestBody(required = false) DeviceAnswerRequest request) {
+        DeviceAnswerRequest body = request == null
+                ? new DeviceAnswerRequest(null, null, null, null, null, null, null) : request;
+        return Result.success(practice.recordDeviceAnswer(userId, sessionId, body.word(), body.zh(),
+                body.answer(), body.asrText(),
+                ProcessInput.device(body.repeatCount(), body.pauseMs(), body.responseMs())));
+    }
+
+    @PostMapping("/dictation/sessions/{sessionId}/finish")
+    public Result<DeviceRound> finishRound(@AuthenticationPrincipal Long userId, @PathVariable long sessionId) {
+        return Result.success(practice.finishDeviceRound(userId, sessionId));
+    }
+
     public record StartRequest(Long unitId) {
     }
 
     public record AnswerRequest(String answer, String asrText, Integer repeatCount, Long pauseMs, Long responseMs) {
+    }
+
+    public record OpenRoundRequest(String clientSessionId, String deviceId) {
+    }
+
+    public record DeviceAnswerRequest(String word, String zh, String answer, String asrText,
+                                       Integer repeatCount, Long pauseMs, Long responseMs) {
     }
 }

@@ -14,16 +14,24 @@
 
 设备跑的是小智官方固件，源码不在本仓库。配网后把自定义 OTA 指到 `http://<电脑IP>:8003/xiaozhi/ota/`，设备会来连 `ws://<电脑IP>:8000/xiaozhi/v1/`。
 
-听写流程：孩子说「开始听写」→ 语音服务向后端要一题 → 用 TTS 播中文意思 → 下一句识别结果抽成英文字母，原文另存 → 后端判分并写入 `practice_item` → 终端播对错。意图配置保持 `nointent`，不靠大模型打分。
+听写流程：孩子说「开始听写」→ 现行状态机按本地词表播中文意思，并在本机判定对错、决定下一句。判定之后把这一轮同步到后端：新建会话，每次作答交给 `PracticeService` 写入 `practice_item`（来源 `DEVICE`），报词、重听、结束写入 `practice_event`。后端没开、超时或令牌不对时只记日志，本地 JSONL 照常写，播报不变。意图仍是 `function_call`。`dictation.enabled` 保持关闭，那是预留的另一套方案。
 
 ## 过程数据
 
 判分仍只在 `PracticeService`。过程信号写在同一题上：`source`（`WEB` 或 `DEVICE`）、`repeat_count`、`pause_ms`、`response_ms`（从播报到作答）、`asr_text`、`elapsed_ms`。网页提交答案时可以带这些可选字段；不带时来源记为 `WEB`。
 
-设备用 `X-Device-Token` 调用：
+设备用 `X-Device-Token` 调用。令牌对应的用户沿用 `DeviceUserInitializer`：默认是 `device-demo`（可用 `ASSISTIVE_DEVICE_USERNAME` 改名）。
+
+现行听写同步用：
+
+- `POST /api/device/dictation/sessions`，开一轮，不按网页的三个词一组抽题
+- `POST /api/device/dictation/sessions/{sessionId}/answers`，正文有 `word`、`zh`、`answer`、`asrText`，以及可选的 `repeatCount`、`pauseMs`、`responseMs`。对错和错因由 `PracticeService` 写入
+- `POST /api/device/dictation/sessions/{sessionId}/finish`，这一轮结束
+- `POST /api/device/events`，正文 `{ "events": [ { "type": "word_played", "sessionId": "...", ...任意字段 } ] }`。已知字段取出类型、会话和时间，整段 JSON 原样存进 `practice_event.payload`。一次最多 100 条
+
+单题入口仍留给预留方案，现行同步不走它：
 
 - `POST /api/device/sessions/{sessionId}/items/{itemId}/answer`，正文可加 `repeatCount`、`pauseMs`、`responseMs`
-- `POST /api/device/events`，正文 `{ "events": [ { "type": "word_played", "sessionId": "...", ...任意字段 } ] }`。已知字段取出类型、会话和时间，整段 JSON 原样存进 `practice_event.payload`。一次最多 100 条。
 
 登录后查看：
 
@@ -33,7 +41,7 @@
 - `GET /api/practice/report`
 - `GET /api/practice/device-activity`（最近一次设备作答和今天的设备题数，不表示设备在线。今天按北京时间）
 
-已有数据库启动时会补列，不会清空账号和练习。词表页、知识点页、作答记录、学习报告和工作台上的设备状态读这些接口。错因诊断和自动补救策略还没做。
+已有数据库启动时会补列，不会清空账号和练习。词表页、知识点页、作答记录、学习报告和工作台上的设备状态读这些接口。错因由 `ErrorDiagnosis` 根据题目的知识点、答案和过程信号得出。词表里已有的单词沿用原来的知识点；对不上的单词记在「未归类」，诊断仍会给出结果。
 
 ## 本地启动
 
@@ -80,9 +88,9 @@ copy data\.config.example.yaml data\.config.yaml
 
 - `server.websocket`：电脑的局域网 IP，例如 `ws://192.168.1.20:8000/xiaozhi/v1/`
 - `LLM.openai.api_key`：DeepSeek 密钥。只闲聊时需要。听写判分不需要它
-- `dictation.device_token`：和后端 `ASSISTIVE_DEVICE_TOKEN` 写成同一个
-- `dictation.backend_url`：后端地址，本机是 `http://127.0.0.1:8081`
-- `dictation.enable_text_inject`：用脚本喂文字时设为 `true`。真机测试时改回 `false`
+- `dictation.device_token`：和后端 `ASSISTIVE_DEVICE_TOKEN` 写成同一个。示例里只留占位符
+- `dictation.backend_url`：后端地址，本机是 `http://127.0.0.1:8081`。这两项也可以用环境变量 `ASSISTIVE_BACKEND_URL`、`ASSISTIVE_DEVICE_TOKEN` 覆盖
+- `dictation.enable_text_inject`：只给预留方案用脚本喂文字。现行同步不要打开 `dictation.enabled`
 
 `python models\download_models.py` 会下载语音识别模型，并把 Silero 人声检测模型放到代码要读的路径。服务启动不会自动下载 Silero。
 
@@ -107,15 +115,18 @@ npm run dev
 
 ### 不接麦克风的初测
 
-后端和语音服务都启动，且 `enable_text_inject` 为 `true`：
+现行听写（不打开 `dictation.enabled`）在后端已经起来之后：
 
 ```powershell
-$env:ASSISTIVE_DEVICE_TOKEN = '和配置文件里相同的令牌'
+$env:ASSISTIVE_DEVICE_TOKEN = '和后端相同的令牌'
 $env:ASSISTIVE_DEVICE_USER_PASSWORD = '演示账号密码'
-python scripts\e2e_dictation.py
+$env:ASSISTIVE_BACKEND_URL = 'http://127.0.0.1:8081'
+python scripts\sync_dictation_round.py
 ```
 
-脚本会依次发送「开始听写」和「mak」，并检查登录后的历史接口。
+脚本用识别文本走「开始听写、答对、答错、重听、再错、结束」，再查作答记录和学习报告。`--offline` 会把后端指到一个没人听的端口，确认播报和 JSONL 仍在。
+
+预留方案仍用 `enable_text_inject` 为 `true` 时的 `python scripts\e2e_dictation.py`。现行同步不要靠那个脚本。
 
 ## 测试
 
@@ -147,4 +158,4 @@ python -m pytest tests -q
 - 对错、用时、是否写入 `practice_item`，只由后端 `PracticeService` 决定。
 - 设备凭证是请求头 `X-Device-Token`，和网页 `Authorization: Bearer <JWT>` 分开。不要把设备令牌塞进 JWT 过滤器。
 - 听写状态在 `server/core/dictation/`。改播报话术时保持短句，给孩子听。
-- 一个里程碑一个 PR，基于 `main`。错因诊断规则留到下一个里程碑，不要塞进过程数据这一版。
+- 一个里程碑一个 PR，基于 `main`。错因规则已经在后端，不要在语音服务里再写一套。
