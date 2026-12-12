@@ -7,6 +7,10 @@
 
     ASSISTIVE_DEVICE_TOKEN=... ASSISTIVE_DEVICE_USER_PASSWORD=... python scripts/sync_dictation_round.py
 
+核对某个已绑定的孩子账号时，把设备 ID 和该账号传进来：
+
+    python scripts/sync_dictation_round.py --device-id aa:bb:cc:dd:ee:ff --username 孩子账号 --password 密码
+
 后端没开时，确认播报和 JSONL 仍在：
 
     python scripts/sync_dictation_round.py --offline
@@ -59,7 +63,7 @@ def http_json(method, url, body=None, headers=None, timeout=10):
         return 0, {"message": f"连不上后端: {exc.reason}"}
 
 
-def play(log_dir):
+def play(log_dir, device_id):
     if not (SERVER / "data" / ".config.yaml").is_file():
         print("缺少 server/data/.config.yaml。请从 data/.config.example.yaml 复制一份，不要提交。")
         return None
@@ -77,7 +81,7 @@ def play(log_dir):
                     "word_list_source": "local",
                 }
             }
-            self.device_id = "sync-script"
+            self.device_id = device_id
             self.headers = {}
             self._dictation_session = None
             self.dialogue = None
@@ -104,8 +108,11 @@ def read_jsonl(log_dir):
     return rows
 
 
-def check_saved(rows):
+def check_saved(rows, device_id):
     kinds = [row["event"] for row in rows]
+    if any(row.get("device") != device_id for row in rows):
+        print("JSONL 里的 device 应是", device_id)
+        return False
     needed = ["word_played", "answer", "repeat", "stop"]
     missing = [kind for kind in needed if kind not in kinds]
     if missing:
@@ -125,9 +132,9 @@ def check_saved(rows):
     return True
 
 
-def check_backend():
+def check_backend(username, password):
     status, login = http_json("POST", BACKEND + "/auth/login",
-                               {"username": USERNAME, "password": PASSWORD})
+                               {"username": username, "password": password})
     token = ((login.get("data") or {}).get("token")) if isinstance(login, dict) else None
     if status != 200 or not token:
         print("演示账号登录失败", status, login)
@@ -199,6 +206,10 @@ def check_backend():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true", help="后端不可达时，只检查播报和 JSONL")
+    parser.add_argument("--device-id", default=os.environ.get("ASSISTIVE_DEVICE_ID", "sync-script"),
+                        help="模拟设备的 device-id，默认 sync-script")
+    parser.add_argument("--username", default=USERNAME, help="核对作答记录时登录的账号，默认 device-demo")
+    parser.add_argument("--password", default=PASSWORD, help="上面这个账号的密码")
     args = parser.parse_args()
     global BACKEND, TOKEN
     if args.offline:
@@ -207,15 +218,16 @@ def main():
     elif not TOKEN or TOKEN.startswith("<") or "你" in TOKEN:
         print("请设置 ASSISTIVE_DEVICE_TOKEN，不要把真实令牌写进仓库。")
         return 1
+    print(f"设备 ID: {args.device_id}，核对账号: {args.username}")
     with tempfile.TemporaryDirectory() as log_dir:
-        spoken = play(log_dir)
+        spoken = play(log_dir, args.device_id)
         rows = read_jsonl(log_dir)
-        if spoken is None or not check_saved(rows):
+        if spoken is None or not check_saved(rows, args.device_id):
             return 1
         if args.offline:
             print("后端不可达时，播报和 JSONL 仍正常。")
             return 0
-    if not check_backend():
+    if not check_backend(args.username, args.password):
         return 1
     print("现行听写已同步到网页后端。")
     return 0

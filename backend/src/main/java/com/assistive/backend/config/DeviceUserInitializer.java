@@ -42,6 +42,7 @@ public class DeviceUserInitializer implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        ensureBindingTable();
         ensureColumn("ALTER TABLE practice_item ADD COLUMN asr_text VARCHAR(255) NULL");
         ensureColumn("ALTER TABLE practice_item ADD COLUMN source VARCHAR(16) NOT NULL DEFAULT 'WEB'");
         ensureColumn("ALTER TABLE practice_item ADD COLUMN repeat_count INT NOT NULL DEFAULT 0");
@@ -82,6 +83,18 @@ public class DeviceUserInitializer implements ApplicationRunner {
         } else {
             log.info("已创建听写演示账号 {}。", username);
         }
+    }
+
+    private void ensureBindingTable() {
+        jdbc.sql("""
+                CREATE TABLE IF NOT EXISTS device_binding (
+                    device_id VARCHAR(128) PRIMARY KEY,
+                    user_id BIGINT NOT NULL,
+                    bound_at DATETIME(3) NOT NULL,
+                    UNIQUE KEY uk_device_binding_user (user_id),
+                    FOREIGN KEY (user_id) REFERENCES sys_user(id)
+                ) CHARACTER SET utf8mb4
+                """).update();
     }
 
     private void ensureColumn(String sql) {

@@ -2,6 +2,7 @@ package com.assistive.backend.controller;
 
 import com.assistive.backend.common.Result;
 import com.assistive.backend.config.DeviceProperties;
+import com.assistive.backend.practice.DeviceBindingService;
 import com.assistive.backend.practice.PracticeQueryService;
 import com.assistive.backend.practice.PracticeService;
 import com.assistive.backend.practice.ProcessInput;
@@ -25,11 +26,14 @@ public class DevicePracticeController {
     private final PracticeService practice;
     private final PracticeQueryService queries;
     private final DeviceProperties device;
+    private final DeviceBindingService bindings;
 
-    public DevicePracticeController(PracticeService practice, PracticeQueryService queries, DeviceProperties device) {
+    public DevicePracticeController(PracticeService practice, PracticeQueryService queries, DeviceProperties device,
+                                    DeviceBindingService bindings) {
         this.practice = practice;
         this.queries = queries;
         this.device = device;
+        this.bindings = bindings;
     }
 
     @PostMapping("/sessions")
@@ -63,7 +67,8 @@ public class DevicePracticeController {
         }
         boolean remedial = request != null && Boolean.TRUE.equals(request.remedial());
         String source = request == null ? null : request.sourceSessionId();
-        return Result.success(practice.openDeviceRound(userId, remedial, source));
+        String deviceId = request == null ? null : request.deviceId();
+        return Result.success(practice.openDeviceRound(owner(userId, deviceId), remedial, source));
     }
 
     @PostMapping("/dictation/remedial-words")
@@ -78,15 +83,24 @@ public class DevicePracticeController {
     public Result<AnswerResult> recordAnswer(@AuthenticationPrincipal Long userId, @PathVariable long sessionId,
                                               @RequestBody(required = false) DeviceAnswerRequest request) {
         DeviceAnswerRequest body = request == null
-                ? new DeviceAnswerRequest(null, null, null, null, null, null, null) : request;
-        return Result.success(practice.recordDeviceAnswer(userId, sessionId, body.word(), body.zh(),
+                ? new DeviceAnswerRequest(null, null, null, null, null, null, null, null) : request;
+        return Result.success(practice.recordDeviceAnswer(owner(userId, body.deviceId()), sessionId, body.word(), body.zh(),
                 body.answer(), body.asrText(),
                 ProcessInput.device(body.repeatCount(), body.pauseMs(), body.responseMs())));
     }
 
     @PostMapping("/dictation/sessions/{sessionId}/finish")
-    public Result<DeviceRound> finishRound(@AuthenticationPrincipal Long userId, @PathVariable long sessionId) {
-        return Result.success(practice.finishDeviceRound(userId, sessionId));
+    public Result<DeviceRound> finishRound(@AuthenticationPrincipal Long userId, @PathVariable long sessionId,
+                                            @RequestBody(required = false) FinishRequest request) {
+        String deviceId = request == null ? null : request.deviceId();
+        return Result.success(practice.finishDeviceRound(owner(userId, deviceId), sessionId));
+    }
+
+    private long owner(Long principal, String deviceId) {
+        if (principal == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "未登录");
+        }
+        return bindings.resolve(deviceId, principal);
     }
 
     public record StartRequest(Long unitId) {
@@ -103,6 +117,9 @@ public class DevicePracticeController {
     }
 
     public record DeviceAnswerRequest(String word, String zh, String answer, String asrText,
-                                       Integer repeatCount, Long pauseMs, Long responseMs) {
+                                       Integer repeatCount, Long pauseMs, Long responseMs, String deviceId) {
+    }
+
+    public record FinishRequest(String deviceId) {
     }
 }

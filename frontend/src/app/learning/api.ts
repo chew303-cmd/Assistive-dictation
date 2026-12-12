@@ -200,6 +200,11 @@ export type LearningReport = {
   causes: CauseCount[];
   concepts: ConceptReport[];
 };
+export type DeviceBinding = {
+  bound: boolean;
+  deviceId: string | null;
+  boundAt: string | null;
+};
 export type DeviceActivity = {
   lastDeviceAnswerAt: string | null;
   deviceAnswersToday: number;

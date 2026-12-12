@@ -35,8 +35,11 @@ export const RecordsPage = () => {
         </div>
         {!rows.length && <div className="bg-white border border-[#E5E1D8] rounded-[16px] p-8 mb-8">
           <p className="text-[15px] font-medium mb-3">还没有作答过程。</p>
-          <p className="text-[14px] text-[#6E6E73] mb-4">完成一轮练习，或等设备上报之后，这里会列出每一题。</p>
-          <Link to="/app/practice" className="px-4 py-2 bg-[#1D1D1F] text-white rounded-[8px] text-[13px] font-bold">开始练习</Link>
+          <p className="text-[14px] text-[#6E6E73] mb-4">完成一轮网页练习，或在设备绑定里填上设备 ID。绑定之后，这台设备的听写会出现在这里。</p>
+          <div className="flex gap-3">
+            <Link to="/app/practice" className="px-4 py-2 bg-[#1D1D1F] text-white rounded-[8px] text-[13px] font-bold">开始练习</Link>
+            <Link to="/app/device" className="px-4 py-2 border border-[#E5E1D8] rounded-[8px] text-[13px] font-bold">绑定设备</Link>
+          </div>
         </div>}
         {!!rows.length && <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
           <div className="bg-white border border-[#E5E1D8] rounded-[16px] overflow-hidden">

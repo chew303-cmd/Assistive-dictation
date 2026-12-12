@@ -30,9 +30,11 @@ public class PracticeQueryService {
     private static final int MAX_PAYLOAD = 8000;
 
     private final JdbcClient jdbc;
+    private final DeviceBindingService bindings;
 
-    public PracticeQueryService(JdbcClient jdbc) {
+    public PracticeQueryService(JdbcClient jdbc, DeviceBindingService bindings) {
         this.jdbc = jdbc;
+        this.bindings = bindings;
     }
 
     public int saveEvents(long userId, JsonNode body) {
@@ -53,10 +55,12 @@ public class PracticeQueryService {
             if (payload.length() > MAX_PAYLOAD) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "单条过程事件过长");
             }
+            String deviceId = text(event, "deviceId", "device_id", "device");
+            long owner = deviceId.isBlank() ? userId : bindings.resolve(deviceId, userId);
             jdbc.sql("""
                     INSERT INTO practice_event (user_id, session_key, event_type, occurred_at, source, payload, created_at)
                     VALUES (:userId, :sessionKey, :eventType, :occurredAt, :source, :payload, :createdAt)
-                    """).param("userId", userId).param("sessionKey", text(event, "sessionId", "session_id", "session"))
+                    """).param("userId", owner).param("sessionKey", text(event, "sessionId", "session_id", "session"))
                     .param("eventType", limit(text(event, "type", "event", "eventType", "event_type"), 40, "unknown"))
                     .param("occurredAt", time(event)).param("source", source(event))
                     .param("payload", payload).param("createdAt", now).update();

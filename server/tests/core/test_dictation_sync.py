@@ -143,9 +143,12 @@ def test_publish_opens_session_answers_and_stops_after_unauthorized(monkeypatch)
         sync.publish({"event": "stop", "session": "abcd1234", "total": 12, "correct": 1, "wrong": 1})
         paths = [call[0] for call in stub.calls]
         assert paths[0] == "/api/device/dictation/sessions"
+        assert stub.calls[0][2]["deviceId"] == "device-1"
         assert any(path.endswith("/answers") for path in paths)
         assert paths[-1].endswith("/finish")
+        assert stub.calls[-1][2]["deviceId"] == "device-1"
         answers = [call[2] for call in stub.calls if call[0].endswith("/answers")]
+        assert answers[0]["deviceId"] == "device-1"
         assert answers[0]["answer"] == "apple" and answers[0]["responseMs"] == 1250
         assert answers[0]["repeatCount"] == 0 and answers[0]["asrText"] == "Apple!"
         assert answers[1]["answer"] == "kat" and answers[1]["repeatCount"] == 1
@@ -154,6 +157,7 @@ def test_publish_opens_session_answers_and_stops_after_unauthorized(monkeypatch)
             if call[0].endswith("/events"):
                 events.extend(call[2]["events"])
         assert [event["type"] for event in events] == ["word_played", "answer", "repeat", "answer", "stop"]
+        assert events[0]["deviceId"] == "device-1"
         assert events[1]["near_miss"] == 1.0
         assert events[1]["sessionId"] == "42"
         assert events[1]["clientSession"] == "abcd1234"

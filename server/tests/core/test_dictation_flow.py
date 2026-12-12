@@ -347,6 +347,9 @@ def test_round_syncs_without_changing_speech():
             assert "书" not in json.dumps(rows, ensure_ascii=False)
         answers = [call[2] for call in stub.calls if call[0].endswith("/answers")]
         assert [item["answer"] for item in answers] == ["apple", "dog", "kat"]
+        assert answers[0]["deviceId"] == "sync-device"
+        opened = [call for call in stub.calls if call[0] == "/api/device/dictation/sessions"]
+        assert opened[0][2]["deviceId"] == "sync-device"
         assert answers[1]["repeatCount"] == 0
         assert answers[2]["repeatCount"] == 1 and answers[2]["word"] == "cat"
         assert answers[0]["asrText"] == "Apple!"
@@ -472,7 +475,9 @@ def test_remedial_follows_three_causes_and_keeps_normal_speech():
         assert "12" in [item.get("answer") for item in posted]
         opens = [call for call in stub.calls if call[0] == "/api/device/dictation/sessions"]
         assert opens[0][2].get("remedial") is not True
+        assert opens[0][2].get("deviceId") == "remedial-device"
         assert opens[1][2].get("remedial") is True
+        assert opens[1][2].get("deviceId") == "remedial-device"
         assert opens[1][2].get("sourceSessionId") == "42"
         assert stub.calls[-1][0].endswith("/finish")
     finally:
