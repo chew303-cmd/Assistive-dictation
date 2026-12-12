@@ -111,3 +111,11 @@ CREATE TABLE IF NOT EXISTS practice_event (
     INDEX idx_event_session (user_id, session_key),
     FOREIGN KEY (user_id) REFERENCES sys_user(id)
 ) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS device_binding (
+    device_id VARCHAR(128) PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    bound_at DATETIME(3) NOT NULL,
+    UNIQUE KEY uk_device_binding_user (user_id),
+    FOREIGN KEY (user_id) REFERENCES sys_user(id)
+) CHARACTER SET utf8mb4;

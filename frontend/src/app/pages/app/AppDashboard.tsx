@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Play, Database, BrainCircuit, Terminal, History, FileBarChart, CheckCircle2, CircleDashed, ArrowRight } from 'lucide-react';
+import { Play, Database, BrainCircuit, Terminal, History, FileBarChart, Smartphone, CheckCircle2, CircleDashed, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { RecentPractice } from '../../learning/RecentPractice';
 import { dateLabel, useResource } from '../../learning/api';
@@ -48,6 +48,12 @@ export const AppDashboard = () => {
       desc: "按知识点查看正确率、错因分布，并按错因给出补救推荐。",
       icon: <FileBarChart className="w-5 h-5" />,
       path: "/app/reports"
+    },
+    {
+      title: "设备绑定",
+      desc: "把一台听写设备绑到当前账号。绑定后，这台设备的作答、过程事件和补练会出现在作答记录和诊断报告里。",
+      icon: <Smartphone className="w-5 h-5" />,
+      path: "/app/device"
     }
   ];
 
@@ -146,7 +152,7 @@ export const AppDashboard = () => {
 
       <RecentPractice />
 
-      {/* 5 Core Entries Grid */}
+      {/* Core entries */}
       <h3 className="text-[16px] font-bold text-[#1D1D1F] mb-6">核心业务入口</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {modules.map((mod, idx) => (

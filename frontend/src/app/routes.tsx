@@ -9,6 +9,7 @@ import { KnowledgePage } from './pages/app/KnowledgePage';
 import { SimulationPage } from './pages/app/SimulationPage';
 import { RecordsPage } from './pages/app/RecordsPage';
 import { ReportsPage } from './pages/app/ReportsPage';
+import { DevicePage } from './pages/app/DevicePage';
 import { Login } from './learning/Account';
 import { RecordDetail } from './learning/Records';
 import './learning/learning.css';
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
       { path: 'records', Component: RecordsPage },
       { path: 'records/:sessionId', Component: RecordDetail },
       { path: 'reports', Component: ReportsPage },
+      { path: 'device', Component: DevicePage },
     ],
   },
   {

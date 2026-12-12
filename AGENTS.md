@@ -20,16 +20,17 @@
 
 判分仍只在 `PracticeService`。过程信号写在同一题上：`source`（`WEB` 或 `DEVICE`）、`repeat_count`、`pause_ms`、`response_ms`（从播报到作答）、`asr_text`、`elapsed_ms`。网页提交答案时可以带这些可选字段；不带时来源记为 `WEB`。
 
-设备用 `X-Device-Token` 调用。令牌对应的用户沿用 `DeviceUserInitializer`：默认是 `device-demo`（可用 `ASSISTIVE_DEVICE_USERNAME` 改名）。
+设备用 `X-Device-Token` 调用。令牌只证明请求来自语音服务，不决定记到哪个孩子。语音服务会带上连接里的设备 ID：小智请求头 `device-id`，记在 `conn.device_id`；没有时再看 `client-id`，再没有就是 `unknown-device`。后端按 `device_binding` 找到绑定的用户，作答、过程事件和补练都记在这个用户下。没有绑定、设备 ID 为空或是 `unknown-device` 时，仍记在 `DeviceUserInitializer` 创建的 `device-demo`（可用 `ASSISTIVE_DEVICE_USERNAME` 改名），听写照常播报。
 
 现行听写同步用：
 
-- `POST /api/device/dictation/sessions`，开一轮，不按网页的三个词一组抽题
-- `POST /api/device/dictation/sessions/{sessionId}/answers`，正文有 `word`、`zh`、`answer`、`asrText`，以及可选的 `repeatCount`、`pauseMs`、`responseMs`。对错和错因由 `PracticeService` 写入
-- `POST /api/device/dictation/sessions/{sessionId}/finish`，这一轮结束
+- `POST /api/device/dictation/sessions`，开一轮，不按网页的三个词一组抽题。正文里的 `deviceId` 用来查找绑定
+- `POST /api/device/dictation/sessions/{sessionId}/answers`，正文有 `word`、`zh`、`answer`、`asrText`、`deviceId`，以及可选的 `repeatCount`、`pauseMs`、`responseMs`。对错和错因由 `PracticeService` 写入
+- `POST /api/device/dictation/sessions/{sessionId}/finish`，这一轮结束。正文可带 `deviceId`
 - `POST /api/device/dictation/remedial-words`，按已经判定的错因挑补练词和一句播报。不会读重听原词，掌握不扎实换同知识点的词，知识点混淆练对比词
 - `POST /api/device/dictation/sessions` 可以带 `remedial: true` 和 `sourceSessionId`，补练另开一轮，单元名是「设备补练」
-- `POST /api/device/events`，正文 `{ "events": [ { "type": "word_played", "sessionId": "...", ...任意字段 } ] }`。已知字段取出类型、会话和时间，整段 JSON 原样存进 `practice_event.payload`。一次最多 100 条
+- `POST /api/device/events`，正文 `{ "events": [ { "type": "word_played", "sessionId": "...", "deviceId": "...", ...任意字段 } ] }`。已知字段取出类型、会话和时间，整段 JSON 原样存进 `practice_event.payload`。事件里的 `deviceId`（或 `device`）决定记到哪个用户。一次最多 100 条
+- `GET /api/account/device`、`PUT /api/account/device`、`DELETE /api/account/device`：登录后查看、绑定、解绑自己的设备。一台设备同一时间只绑定一个账号，一个账号同时只绑一台。同一用户再次绑定同一台设备保持原样；设备已经绑在别的账号上，或自己还绑着另一台时，拒绝这次绑定
 
 单题入口仍留给预留方案，现行同步不走它：
 
@@ -44,7 +45,7 @@
 - `GET /api/practice/remediation`（按最近错因给出补救推荐。不会自动排多天的课，也不会改词表）
 - `GET /api/practice/device-activity`（最近一次设备作答和今天的设备题数，不表示设备在线。今天按北京时间）
 
-已有数据库启动时会补列，不会清空账号和练习。词表页、知识点页、作答记录、学习报告和工作台上的设备状态读这些接口。错因由 `ErrorDiagnosis` 根据题目的知识点、答案和过程信号得出。词表里已有的单词沿用原来的知识点；对不上的单词记在「未归类」，诊断仍会给出结果。
+已有数据库启动时会补列，并补上 `device_binding` 表，不会清空账号和练习。词表页、知识点页、作答记录、学习报告和工作台上的设备状态读这些接口。错因由 `ErrorDiagnosis` 根据题目的知识点、答案和过程信号得出。词表里已有的单词沿用原来的知识点；对不上的单词记在「未归类」，诊断仍会给出结果。
 
 ## 本地启动
 
@@ -70,7 +71,7 @@ cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-`ASSISTIVE_DEVICE_TOKEN` 和 `ASSISTIVE_DEVICE_USER_PASSWORD` 不设的话，网页练习仍可用，设备听写接口会拒绝。设了之后，首次启动会创建用户 `device-demo`（可用 `ASSISTIVE_DEVICE_USERNAME` 改名）。用这个账号登录网页，就能在作答记录里看到设备听写。
+`ASSISTIVE_DEVICE_TOKEN` 和 `ASSISTIVE_DEVICE_USER_PASSWORD` 不设的话，网页练习仍可用，设备听写接口会拒绝。设了之后，首次启动会创建用户 `device-demo`（可用 `ASSISTIVE_DEVICE_USERNAME` 改名）。已经绑定的设备，用孩子自己的账号登录，就能在作答记录、诊断报告和补救推荐里看到这台设备的听写。还没绑定的设备仍记在 `device-demo` 下。
 
 数据库不在本机 `3306` 时，再设 `ASSISTIVE_DB_URL`。后端端口默认 `8081`，可用 `ASSISTIVE_PORT` 修改。
 
@@ -114,7 +115,7 @@ npm ci
 npm run dev
 ```
 
-打开 Vite 给出的地址。设备听写的记录用 `device-demo` 登录后，在作答记录里查看。
+打开 Vite 给出的地址。登录后打开「设备绑定」，填设备 ID。这个值来自语音服务连接日志里的 `device-id`（也就是 `conn.device_id`）、OTA 日志「OTA请求设备ID」，或听写 JSONL 的 `device` 字段。绑定之后用这个账号查看作答记录。还没绑定的设备仍用 `device-demo` 查看。
 
 ### 不接麦克风的初测
 

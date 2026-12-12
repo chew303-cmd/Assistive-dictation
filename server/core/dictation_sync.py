@@ -1,6 +1,8 @@
 """把现行听写的过程记录同步到网页后端。
 
 判分仍由后端 PracticeService 写入 practice_item。这里不改本地播报。
+开会话、作答、结束和过程事件都会带上设备 ID（连接上的 device_id，来自请求头 device-id）。
+后端用它决定记到哪个账号。令牌仍然是 X-Device-Token。
 后端没启动、超时或令牌不对时只记日志，并停下这一轮后续的网络调用。
 
 HTTP 是同步的。听写入口（dictation_gate 和 dictation 工具）会把它放到线程里，
@@ -162,6 +164,7 @@ class DictationSync:
             "answer": record.get("answer") or "",
             "asrText": record.get("asr") or "",
             "repeatCount": self.repeats,
+            "deviceId": self.device_id,
         }
         latency = record.get("latency")
         if isinstance(latency, (int, float)) and not isinstance(latency, bool):
@@ -205,6 +208,9 @@ class DictationSync:
         event = dict(record)
         event["type"] = record.get("event") or "unknown"
         event["source"] = "DEVICE"
+        device_id = self.device_id or record.get("device") or ""
+        if device_id:
+            event["deviceId"] = device_id
         if record.get("ts"):
             event["at"] = record["ts"]
         if self.backend_session_id:
@@ -215,7 +221,10 @@ class DictationSync:
         self._request("/api/device/events", {"events": [event]})
 
     def _finish(self):
-        self._request(f"/api/device/dictation/sessions/{self.backend_session_id}/finish", {})
+        self._request(
+            f"/api/device/dictation/sessions/{self.backend_session_id}/finish",
+            {"deviceId": self.device_id},
+        )
 
     def _request(self, path, body):
         timeout = httpx.Timeout(READ_TIMEOUT, connect=CONNECT_TIMEOUT)
