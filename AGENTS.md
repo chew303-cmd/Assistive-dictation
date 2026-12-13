@@ -44,8 +44,11 @@
 - `GET /api/practice/report`
 - `GET /api/practice/remediation`（按最近错因给出补救推荐。不会自动排多天的课，也不会改词表）
 - `GET /api/practice/device-activity`（最近一次设备作答和今天的设备题数，不表示设备在线。今天按北京时间）
+- `GET /api/practice/error-model`（错因模型分析。读 `analysis/error-cause-model.json`，返回样本数、数据来源、LightGBM 指标和 SHAP。没有结果文件时是空状态。不参与判分）
 
 已有数据库启动时会补列，并补上 `device_binding` 表，不会清空账号和练习。词表页、知识点页、作答记录、学习报告和工作台上的设备状态读这些接口。错因由 `ErrorDiagnosis` 根据题目的知识点、答案和过程信号得出。词表里已有的单词沿用原来的知识点；对不上的单词记在「未归类」，诊断仍会给出结果。
+
+错因模型分析在 `analysis/`，说明见 `docs/错因模型分析.md`。标签仍是规则诊断的三种错因，只用答错记录。训练脚本把指标和 SHAP 写进 `analysis/error-cause-model.json`，后端只读这个文件。真实错题不够时用标明的模拟数据。模型不改听写、补练和设备绑定。
 
 ## 本地启动
 

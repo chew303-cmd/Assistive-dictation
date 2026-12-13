@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useResource } from '../../learning/api';
 import type { CauseCount, ErrorCause, LearningReport, MistakeReport, Remediation } from '../../learning/api';
 import { Issue, Loading } from '../../learning/Shared';
+import { ErrorModelSection } from './ErrorModelSection';
 
 const causeTone: Record<ErrorCause, string> = {
   CANNOT_READ: 'bg-[#F8E8E4] text-[#8C3A32]',
@@ -19,6 +20,7 @@ export const ReportsPage = () => {
       <div className="mb-8">
         <h1 className="text-[32px] font-bold text-[#1D1D1F]">诊断报告</h1>
         <p className="text-[14px] text-[#6E6E73] mt-2 max-w-3xl">按知识点汇总正确率，并为每道错题给出一个错因：不会读、掌握不扎实，或知识点混淆。数字来自已保存的作答，没有练习时这里是空的。</p>
+        <p className="text-[13px] text-[#6E6E73] mt-2"><a href="#error-model" className="font-bold underline">错因模型分析</a>在本页下方，只解释规则错因，不改判分。</p>
       </div>
       {report.loading && <Loading />}
       {report.error && <Issue message={report.error} retry={report.reload} />}
@@ -92,6 +94,7 @@ export const ReportsPage = () => {
         </div>
         <p className="mt-6 text-[13px] text-[#86868B]">语音补练会在一轮设备听写结束后按上面的规则出题。网页练习结果里，漏写 e 仍可进入原来的同知识点补练。</p>
       </>}
+      <ErrorModelSection />
     </div>
   );
 };
