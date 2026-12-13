@@ -1,6 +1,7 @@
 package com.assistive.backend.controller;
 
 import com.assistive.backend.common.Result;
+import com.assistive.backend.practice.ErrorModelAnalysis;
 import com.assistive.backend.practice.PracticeQueryService;
 import com.assistive.backend.practice.PracticeQueryService.AttemptView;
 import com.assistive.backend.practice.PracticeQueryService.DeviceActivity;
@@ -13,14 +14,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/practice")
 public class ProcessController {
     private final PracticeQueryService queries;
+    private final ErrorModelAnalysis errorModel;
 
-    public ProcessController(PracticeQueryService queries) {
+    public ProcessController(PracticeQueryService queries, ErrorModelAnalysis errorModel) {
         this.queries = queries;
+        this.errorModel = errorModel;
     }
 
     @GetMapping("/attempts")
@@ -42,5 +46,10 @@ public class ProcessController {
     @GetMapping("/device-activity")
     public Result<DeviceActivity> deviceActivity(@AuthenticationPrincipal Long userId) {
         return Result.success(queries.deviceActivity(userId));
+    }
+
+    @GetMapping("/error-model")
+    public Result<Map<String, Object>> errorModel() {
+        return Result.success(errorModel.load());
     }
 }

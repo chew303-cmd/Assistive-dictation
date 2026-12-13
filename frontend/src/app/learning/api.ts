@@ -200,6 +200,47 @@ export type LearningReport = {
   causes: CauseCount[];
   concepts: ConceptReport[];
 };
+export type ErrorModelClass = { code: ErrorCause; label: string; count: number };
+export type ErrorModelKnowledge = { code: string; label: string; count: number };
+export type ErrorModelMetric = {
+  code: ErrorCause;
+  label: string;
+  precision: number;
+  recall: number;
+  f1: number;
+  support: number;
+};
+export type ErrorModelShap = {
+  name: string;
+  label: string;
+  meanAbsShap: number;
+  byClass: Partial<Record<ErrorCause, number>>;
+};
+export type ErrorModelReport = {
+  available: boolean;
+  dataSource: 'synthetic' | 'real' | null;
+  dataSourceLabel: string | null;
+  sampleCount: number;
+  realSampleCount: number;
+  trainCount: number | null;
+  testCount: number | null;
+  trainedAt: string | null;
+  model: string | null;
+  explainer: string | null;
+  labelSource: string | null;
+  disclaimer: string;
+  note: string | null;
+  classes: ErrorModelClass[];
+  knowledge: ErrorModelKnowledge[];
+  metrics: {
+    accuracy: number;
+    macroF1: number;
+    trainAccuracy: number;
+    majorityBaseline: number;
+    perClass: ErrorModelMetric[];
+  } | null;
+  shap: ErrorModelShap[];
+};
 export type DeviceBinding = {
   bound: boolean;
   deviceId: string | null;

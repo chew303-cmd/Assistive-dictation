@@ -1,0 +1,396 @@
+{
+  "available": true,
+  "dataSource": "synthetic",
+  "dataSourceLabel": "模拟/合成",
+  "sampleCount": 600,
+  "realSampleCount": 0,
+  "realDataSufficient": false,
+  "minRealSamples": 60,
+  "minPerClass": 12,
+  "trainCount": 450,
+  "testCount": 150,
+  "trainedAt": "2026-12-13T13:32:31+00:00",
+  "model": "LightGBM",
+  "explainer": "SHAP TreeExplainer",
+  "labelSource": "规则诊断 ErrorDiagnosis 给出的错因（只用答错记录）",
+  "disclaimer": "本次用模拟/合成的错题训练。标签是现行规则诊断给出的错因。模型只做离线分析，不参与听写判分，也不替换线上错因、补练和设备绑定。模拟数据上的准确率不能当成申报书里的 70% 或 80%。",
+  "note": "作答库里带规则错因的错题共 0 条（不会读 0，掌握不扎实 0，知识点混淆 0）。单独用真实数据训练需要至少 60 条，且每种错因不少于 12 条。特征来自知识点、拼写差异和过程数据（重听、停顿、用时、识别原文），不含 error_cause 或 error_rule。同一错因会搭配不同的过程信号，模型拟合的是规则标签，不是另一套线上诊断。",
+  "seed": 42,
+  "classes": [
+    {
+      "code": "CANNOT_READ",
+      "label": "不会读",
+      "count": 200
+    },
+    {
+      "code": "UNSTABLE",
+      "label": "掌握不扎实",
+      "count": 200
+    },
+    {
+      "code": "CONFUSED",
+      "label": "知识点混淆",
+      "count": 200
+    }
+  ],
+  "knowledge": [
+    {
+      "code": "ch",
+      "label": "ch 字母组合",
+      "count": 79
+    },
+    {
+      "code": "double_consonant",
+      "label": "双写辅音",
+      "count": 127
+    },
+    {
+      "code": "ee",
+      "label": "ee 元音组合",
+      "count": 95
+    },
+    {
+      "code": "oa",
+      "label": "oa 元音组合",
+      "count": 90
+    },
+    {
+      "code": "sh",
+      "label": "sh 字母组合",
+      "count": 77
+    },
+    {
+      "code": "silent_e",
+      "label": "词尾不发音的 e",
+      "count": 132
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.9733,
+    "macroF1": 0.9731,
+    "trainAccuracy": 1.0,
+    "majorityBaseline": 0.3333,
+    "perClass": [
+      {
+        "code": "CANNOT_READ",
+        "label": "不会读",
+        "precision": 0.9434,
+        "recall": 1.0,
+        "f1": 0.9709,
+        "support": 50
+      },
+      {
+        "code": "UNSTABLE",
+        "label": "掌握不扎实",
+        "precision": 1.0,
+        "recall": 0.92,
+        "f1": 0.9583,
+        "support": 50
+      },
+      {
+        "code": "CONFUSED",
+        "label": "知识点混淆",
+        "precision": 0.9804,
+        "recall": 1.0,
+        "f1": 0.9901,
+        "support": 50
+      }
+    ]
+  },
+  "shap": [
+    {
+      "name": "near_miss",
+      "label": "拼写接近程度",
+      "meanAbsShap": 1.419715,
+      "byClass": {
+        "CANNOT_READ": 1.988477,
+        "CONFUSED": 0.431515,
+        "UNSTABLE": 1.839153
+      }
+    },
+    {
+      "name": "edit_distance",
+      "label": "编辑距离",
+      "meanAbsShap": 0.582178,
+      "byClass": {
+        "CANNOT_READ": 1.105403,
+        "CONFUSED": 0.128068,
+        "UNSTABLE": 0.513064
+      }
+    },
+    {
+      "name": "delta_ee",
+      "label": "ee 出现次数差",
+      "meanAbsShap": 0.503781,
+      "byClass": {
+        "CANNOT_READ": 0.315205,
+        "CONFUSED": 1.047201,
+        "UNSTABLE": 0.148936
+      }
+    },
+    {
+      "name": "delta_tail_e",
+      "label": "词尾 e 有无之差",
+      "meanAbsShap": 0.468739,
+      "byClass": {
+        "CANNOT_READ": 0.167481,
+        "CONFUSED": 1.045301,
+        "UNSTABLE": 0.193434
+      }
+    },
+    {
+      "name": "delta_oa",
+      "label": "oa 出现次数差",
+      "meanAbsShap": 0.415329,
+      "byClass": {
+        "CANNOT_READ": 0.200423,
+        "CONFUSED": 0.926449,
+        "UNSTABLE": 0.119115
+      }
+    },
+    {
+      "name": "delta_double",
+      "label": "双写辅音次数差",
+      "meanAbsShap": 0.348913,
+      "byClass": {
+        "CANNOT_READ": 0.017524,
+        "CONFUSED": 0.439688,
+        "UNSTABLE": 0.589528
+      }
+    },
+    {
+      "name": "delta_ch",
+      "label": "ch 出现次数差",
+      "meanAbsShap": 0.196407,
+      "byClass": {
+        "CANNOT_READ": 0.008353,
+        "CONFUSED": 0.353076,
+        "UNSTABLE": 0.22779
+      }
+    },
+    {
+      "name": "pause_sec",
+      "label": "停顿（秒）",
+      "meanAbsShap": 0.175061,
+      "byClass": {
+        "CANNOT_READ": 0.184958,
+        "CONFUSED": 0.072474,
+        "UNSTABLE": 0.26775
+      }
+    },
+    {
+      "name": "delta_sh",
+      "label": "sh 出现次数差",
+      "meanAbsShap": 0.142118,
+      "byClass": {
+        "CANNOT_READ": 0.003502,
+        "CONFUSED": 0.251204,
+        "UNSTABLE": 0.171649
+      }
+    },
+    {
+      "name": "response_sec",
+      "label": "作答用时（秒）",
+      "meanAbsShap": 0.139863,
+      "byClass": {
+        "CANNOT_READ": 0.222617,
+        "CONFUSED": 0.069743,
+        "UNSTABLE": 0.127231
+      }
+    },
+    {
+      "name": "repeat_count",
+      "label": "重听次数",
+      "meanAbsShap": 0.096616,
+      "byClass": {
+        "CANNOT_READ": 0.188504,
+        "CONFUSED": 0.014006,
+        "UNSTABLE": 0.087338
+      }
+    },
+    {
+      "name": "elapsed_sec",
+      "label": "题目耗时（秒）",
+      "meanAbsShap": 0.069984,
+      "byClass": {
+        "CANNOT_READ": 0.04851,
+        "CONFUSED": 0.065086,
+        "UNSTABLE": 0.096356
+      }
+    },
+    {
+      "name": "asr_same_as_answer",
+      "label": "识别原文和答案一致",
+      "meanAbsShap": 0.053203,
+      "byClass": {
+        "CANNOT_READ": 0.034812,
+        "CONFUSED": 0.022847,
+        "UNSTABLE": 0.101951
+      }
+    },
+    {
+      "name": "source_device",
+      "label": "来自设备",
+      "meanAbsShap": 0.040662,
+      "byClass": {
+        "CANNOT_READ": 0.047588,
+        "CONFUSED": 0.032513,
+        "UNSTABLE": 0.041884
+      }
+    },
+    {
+      "name": "kp_double_consonant",
+      "label": "知识点：双写辅音",
+      "meanAbsShap": 0.036564,
+      "byClass": {
+        "CANNOT_READ": 0.012717,
+        "CONFUSED": 0.01861,
+        "UNSTABLE": 0.078364
+      }
+    },
+    {
+      "name": "kp_ch",
+      "label": "知识点：ch",
+      "meanAbsShap": 0.034919,
+      "byClass": {
+        "CANNOT_READ": 0.00492,
+        "CONFUSED": 0.010465,
+        "UNSTABLE": 0.089372
+      }
+    },
+    {
+      "name": "kp_sh",
+      "label": "知识点：sh",
+      "meanAbsShap": 0.030233,
+      "byClass": {
+        "CANNOT_READ": 0.02569,
+        "CONFUSED": 0.050708,
+        "UNSTABLE": 0.014303
+      }
+    },
+    {
+      "name": "kp_silent_e",
+      "label": "知识点：词尾不发音 e",
+      "meanAbsShap": 0.022184,
+      "byClass": {
+        "CANNOT_READ": 0.018553,
+        "CONFUSED": 0.035851,
+        "UNSTABLE": 0.012148
+      }
+    },
+    {
+      "name": "kp_ee",
+      "label": "知识点：ee",
+      "meanAbsShap": 0.017488,
+      "byClass": {
+        "CANNOT_READ": 0.018975,
+        "CONFUSED": 0.012453,
+        "UNSTABLE": 0.021036
+      }
+    },
+    {
+      "name": "asr_present",
+      "label": "有识别原文",
+      "meanAbsShap": 0.015617,
+      "byClass": {
+        "CANNOT_READ": 0.015159,
+        "CONFUSED": 0.024999,
+        "UNSTABLE": 0.006693
+      }
+    },
+    {
+      "name": "expected_len",
+      "label": "目标词长度",
+      "meanAbsShap": 0.01485,
+      "byClass": {
+        "CANNOT_READ": 0.009731,
+        "CONFUSED": 0.00168,
+        "UNSTABLE": 0.033138
+      }
+    },
+    {
+      "name": "length_delta",
+      "label": "答案与目标的长度差",
+      "meanAbsShap": 0.013237,
+      "byClass": {
+        "CANNOT_READ": 0.014451,
+        "CONFUSED": 0.025259,
+        "UNSTABLE": 0.0
+      }
+    },
+    {
+      "name": "answer_len",
+      "label": "答案长度",
+      "meanAbsShap": 0.009392,
+      "byClass": {
+        "CANNOT_READ": 0.006256,
+        "CONFUSED": 0.01105,
+        "UNSTABLE": 0.010869
+      }
+    },
+    {
+      "name": "elapsed_missing",
+      "label": "题目耗时缺失",
+      "meanAbsShap": 0.009379,
+      "byClass": {
+        "CANNOT_READ": 0.004027,
+        "CONFUSED": 0.001399,
+        "UNSTABLE": 0.022711
+      }
+    },
+    {
+      "name": "kp_oa",
+      "label": "知识点：oa",
+      "meanAbsShap": 0.007878,
+      "byClass": {
+        "CANNOT_READ": 0.003431,
+        "CONFUSED": 0.007372,
+        "UNSTABLE": 0.012832
+      }
+    },
+    {
+      "name": "answer_has_digit",
+      "label": "答案里有数字",
+      "meanAbsShap": 0.005374,
+      "byClass": {
+        "CANNOT_READ": 0.00667,
+        "CONFUSED": 0.0,
+        "UNSTABLE": 0.009451
+      }
+    },
+    {
+      "name": "pause_missing",
+      "label": "停顿缺失",
+      "meanAbsShap": 0.00526,
+      "byClass": {
+        "CANNOT_READ": 0.004173,
+        "CONFUSED": 0.001069,
+        "UNSTABLE": 0.010539
+      }
+    },
+    {
+      "name": "response_missing",
+      "label": "作答用时缺失",
+      "meanAbsShap": 0.004217,
+      "byClass": {
+        "CANNOT_READ": 0.011649,
+        "CONFUSED": 0.0,
+        "UNSTABLE": 0.001002
+      }
+    },
+    {
+      "name": "answer_blank",
+      "label": "没有写出字母",
+      "meanAbsShap": 0.0,
+      "byClass": {
+        "CANNOT_READ": 0.0,
+        "CONFUSED": 0.0,
+        "UNSTABLE": 0.0
+      }
+    }
+  ],
+  "libraries": {
+    "lightgbm": "4.7.0",
+    "shap": "0.49.1"
+  }
+}
