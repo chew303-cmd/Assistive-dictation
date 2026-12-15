@@ -1,0 +1,331 @@
+package com.assistive.backend.practice;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.jdbc.core.simple.JdbcClient;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+class LessonTaskTests {
+    private static final String TOKEN = "test-device-token";
+    private static final String DEVICE = "lesson-task-test";
+
+    @LocalServerPort
+    int port;
+
+    @Autowired
+    JdbcClient jdbc;
+
+    private final ObjectMapper json = new ObjectMapper();
+    private final HttpClient http = HttpClient.newHttpClient();
+    private String jwt;
+    private long userId;
+
+    @BeforeEach
+    void reset() throws Exception {
+        userId = jdbc.sql("SELECT id FROM sys_user WHERE username = 'device-demo'")
+                .query(Long.class).optional().orElseThrow();
+        jdbc.sql("DELETE FROM grading_sheet WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM lesson_task WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_event WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("""
+                DELETE i FROM practice_item i
+                INNER JOIN practice_session s ON s.id = i.session_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_session WHERE user_id = :userId AND source_session_id IS NOT NULL")
+                .param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_session WHERE user_id = :userId").param("userId", userId).update();
+        HttpResult login = post("/auth/login",
+                "{\"username\":\"device-demo\",\"password\":\"test-device-pass\"}", Map.of());
+        assertEquals(200, login.status(), login.body().toString());
+        jwt = login.body().path("data").path("token").asText();
+        send("DELETE", "/api/account/device", "", auth());
+    }
+
+    @AfterEach
+    void unbind() throws Exception {
+        jdbc.sql("DELETE FROM grading_sheet WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM lesson_task WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_event WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("""
+                DELETE i FROM practice_item i
+                INNER JOIN practice_session s ON s.id = i.session_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_session WHERE user_id = :userId AND source_session_id IS NOT NULL")
+                .param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_session WHERE user_id = :userId").param("userId", userId).update();
+        if (jwt != null) {
+            send("DELETE", "/api/account/device", "", auth());
+        }
+    }
+
+    @Test
+    void catalogIsUnverifiedAndOriginalVocabularyStays() throws Exception {
+        HttpResult tree = get("/api/textbooks/tree", auth());
+        assertEquals(200, tree.status(), tree.body().toString());
+        JsonNode subjects = tree.body().path("data");
+        assertTrue(subjects.size() >= 2);
+        JsonNode chinese = findCode(subjects, "yuwen");
+        JsonNode english = findCode(subjects, "english");
+        assertFalse(chinese.path("editions").get(0).path("volumes").get(0).path("verified").asBoolean());
+        assertFalse(english.path("editions").get(0).path("volumes").get(0).path("verified").asBoolean());
+        long grassland = lessonId(chinese, "草原");
+        HttpResult detail = get("/api/textbooks/lessons/" + grassland, auth());
+        assertEquals(200, detail.status(), detail.body().toString());
+        assertFalse(detail.body().path("data").path("verified").asBoolean());
+        assertEquals("绿毯", detail.body().path("data").path("words").get(0).path("word").asText());
+        assertTrue(detail.body().path("data").path("words").size() >= 10);
+        long empty = lessonId(chinese, "古诗词三首");
+        HttpResult poem = get("/api/textbooks/lessons/" + empty, auth());
+        assertEquals(0, poem.body().path("data").path("words").size());
+        assertTrue(poem.body().path("data").path("sourceNote").asText().contains("没有收录"));
+
+        HttpResult units = get("/api/vocabulary/units", auth());
+        assertEquals(200, units.status(), units.body().toString());
+        boolean hidden = false;
+        boolean classic = false;
+        for (JsonNode unit : units.body().path("data")) {
+            if ("按课听写".equals(unit.path("name").asText())) {
+                hidden = true;
+            }
+            if ("词尾不发音的 e".equals(unit.path("name").asText())) {
+                classic = true;
+            }
+        }
+        assertFalse(hidden);
+        assertTrue(classic);
+    }
+
+    @Test
+    void userCanCorrectWordsAndMarkVerified() throws Exception {
+        long lessonId = lessonId(findCode(get("/api/textbooks/tree", auth()).body().path("data"), "yuwen"), "草原");
+        HttpResult before = get("/api/textbooks/lessons/" + lessonId, auth());
+        String original = json.writeValueAsString(before.body().path("data").path("words"));
+        try {
+            HttpResult saved = put("/api/textbooks/lessons/" + lessonId,
+                    "{\"verified\":true,\"words\":[{\"word\":\"绿毯\",\"meaning\":\"\"},{\"word\":\"线条\",\"meaning\":\"\"}]}",
+                    auth());
+            assertEquals(200, saved.status(), saved.body().toString());
+            assertTrue(saved.body().path("data").path("verified").asBoolean());
+            assertEquals(2, saved.body().path("data").path("words").size());
+            assertTrue(saved.body().path("data").path("words").get(0).path("verified").asBoolean());
+        } finally {
+            HttpResult restored = put("/api/textbooks/lessons/" + lessonId,
+                    "{\"verified\":false,\"words\":" + original + "}", auth());
+            assertEquals(200, restored.status(), restored.body().toString());
+            assertFalse(restored.body().path("data").path("verified").asBoolean());
+            assertEquals("绿毯", restored.body().path("data").path("words").get(0).path("word").asText());
+        }
+    }
+
+    @Test
+    void deviceClaimsChineseLessonAndWebSeesProgressWithoutVoiceAnswer() throws Exception {
+        HttpResult unbound = post("/api/lesson-tasks", "{\"lessonId\":" + grasslandId() + "}", auth());
+        assertEquals(409, unbound.status(), unbound.body().toString());
+        assertTrue(unbound.body().path("message").asText().contains("设备绑定"));
+
+        put("/api/account/device", "{\"deviceId\":\"" + DEVICE + "\"}", auth());
+        HttpResult started = post("/api/lesson-tasks", "{\"lessonId\":" + grasslandId() + ",\"mode\":\"VOICE\"}", auth());
+        assertEquals(200, started.status(), started.body().toString());
+        JsonNode task = started.body().path("data");
+        assertEquals("READ_ONLY", task.path("mode").asText());
+        assertEquals("PENDING", task.path("status").asText());
+        assertFalse(task.path("listensForAnswer").asBoolean());
+        assertEquals("AWAITING_PHOTO", task.path("gradingStatus").asText());
+        assertTrue(task.path("textbookLabel").asText().contains("草原"));
+        String taskId = task.path("taskId").asText();
+
+        HttpResult missing = post("/api/device/lesson-tasks/" + taskId + "/claim",
+                "{\"deviceId\":\"" + DEVICE + "\"}", Map.of());
+        assertEquals(401, missing.status());
+
+        HttpResult claimed = post("/api/device/lesson-tasks/" + taskId + "/claim",
+                "{\"deviceId\":\"" + DEVICE + "\"}", device());
+        assertEquals(200, claimed.status(), claimed.body().toString());
+        assertEquals("PLAYING", claimed.body().path("data").path("status").asText());
+
+        HttpResult played = post("/api/device/lesson-tasks/" + taskId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"word_played\",\"index\":0}", device());
+        assertEquals(200, played.status(), played.body().toString());
+        assertEquals(1, played.body().path("data").path("playedCount").asInt());
+        assertEquals("绿毯", played.body().path("data").path("words").get(0).path("word").asText());
+        assertTrue(played.body().path("data").path("words").get(0).path("played").asBoolean());
+
+        HttpResult voice = post("/api/device/lesson-tasks/" + taskId + "/answers",
+                "{\"deviceId\":\"" + DEVICE + "\",\"answer\":\"绿毯\"}", device());
+        assertEquals(409, voice.status(), voice.body().toString());
+        assertTrue(voice.body().path("message").asText().contains("不收语音作答"));
+
+        HttpResult paused = post("/api/lesson-tasks/" + taskId + "/command", "{\"action\":\"pause\"}", auth());
+        assertEquals("PAUSED", paused.body().path("data").path("status").asText());
+        HttpResult seen = get("/api/lesson-tasks/" + taskId, auth());
+        assertEquals(1, seen.body().path("data").path("playedCount").asInt());
+        assertEquals("PAUSE", seen.body().path("data").path("command").asText());
+
+        post("/api/device/lesson-tasks/" + taskId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"paused\",\"index\":0}", device());
+        post("/api/lesson-tasks/" + taskId + "/command", "{\"action\":\"resume\"}", auth());
+        post("/api/device/lesson-tasks/" + taskId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"resumed\",\"index\":0}", device());
+        HttpResult repeated = post("/api/lesson-tasks/" + taskId + "/command", "{\"action\":\"repeat\"}", auth());
+        assertEquals("REPEAT", repeated.body().path("data").path("command").asText());
+        post("/api/device/lesson-tasks/" + taskId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"repeated\",\"index\":0}", device());
+
+        HttpResult finished = post("/api/device/lesson-tasks/" + taskId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"finished\",\"index\":0}", device());
+        assertEquals("FINISHED", finished.body().path("data").path("status").asText());
+        String sessionId = finished.body().path("data").path("sessionId").asText();
+        String label = jdbc.sql("SELECT textbook_label FROM practice_session WHERE id = :id")
+                .param("id", Long.parseLong(sessionId)).query(String.class).single();
+        assertTrue(label.contains("草原"));
+        String mode = jdbc.sql("SELECT answer_mode FROM practice_session WHERE id = :id")
+                .param("id", Long.parseLong(sessionId)).query(String.class).single();
+        assertEquals("READ_ONLY", mode);
+        Integer answered = jdbc.sql("""
+                SELECT COUNT(*) FROM practice_item WHERE session_id = :id AND answered_at IS NOT NULL
+                """).param("id", Long.parseLong(sessionId)).query(Integer.class).single();
+        assertEquals(0, answered);
+        HttpResult history = get("/api/lesson-tasks", auth());
+        assertTrue(history.body().path("data").get(0).path("textbookLabel").asText().contains("草原"));
+        assertEquals("AWAITING_PHOTO", history.body().path("data").get(0).path("gradingStatus").asText());
+    }
+
+    @Test
+    void englishVoiceLessonIsScoredByPracticeService() throws Exception {
+        put("/api/account/device", "{\"deviceId\":\"" + DEVICE + "\"}", auth());
+        long lessonId = lessonId(findCode(get("/api/textbooks/tree", auth()).body().path("data"), "english"),
+                "Unit 1 How can I get there?");
+        HttpResult started = post("/api/lesson-tasks",
+                "{\"lessonId\":" + lessonId + ",\"mode\":\"VOICE\"}", auth());
+        assertEquals(200, started.status(), started.body().toString());
+        assertEquals("VOICE", started.body().path("data").path("mode").asText());
+        String taskId = started.body().path("data").path("taskId").asText();
+        post("/api/device/lesson-tasks/" + taskId + "/claim", "{\"deviceId\":\"" + DEVICE + "\"}", device());
+        post("/api/device/lesson-tasks/" + taskId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"word_played\",\"index\":0}", device());
+        HttpResult right = post("/api/device/lesson-tasks/" + taskId + "/answers",
+                "{\"deviceId\":\"" + DEVICE + "\",\"answer\":\"science\",\"asrText\":\"science\"}", device());
+        assertEquals(200, right.status(), right.body().toString());
+        assertTrue(right.body().path("data").path("item").path("correct").asBoolean());
+        assertEquals("DEVICE", right.body().path("data").path("item").path("source").asText());
+
+        post("/api/device/lesson-tasks/" + taskId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"word_played\",\"index\":1}", device());
+        HttpResult wrong = post("/api/device/lesson-tasks/" + taskId + "/answers",
+                "{\"deviceId\":\"" + DEVICE + "\",\"answer\":\"xxxx\",\"asrText\":\"xxxx\"}", device());
+        assertEquals(200, wrong.status(), wrong.body().toString());
+        assertFalse(wrong.body().path("data").path("item").path("correct").asBoolean());
+        assertEquals("museum", wrong.body().path("data").path("item").path("expectedSpelling").asText());
+        assertFalse(wrong.body().path("data").path("item").path("errorCause").asText().isBlank());
+
+        HttpResult readOnly = post("/api/lesson-tasks",
+                "{\"lessonId\":" + lessonId + ",\"mode\":\"READ_ONLY\"}", auth());
+        assertEquals(409, readOnly.status(), readOnly.body().toString());
+        post("/api/device/lesson-tasks/" + taskId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"finished\",\"index\":1}", device());
+
+        HttpResult photo = post("/api/lesson-tasks",
+                "{\"lessonId\":" + lessonId + ",\"mode\":\"READ_ONLY\"}", auth());
+        assertEquals(200, photo.status(), photo.body().toString());
+        assertEquals("READ_ONLY", photo.body().path("data").path("mode").asText());
+        String photoId = photo.body().path("data").path("taskId").asText();
+        post("/api/device/lesson-tasks/" + photoId + "/claim", "{\"deviceId\":\"" + DEVICE + "\"}", device());
+        HttpResult rejected = post("/api/device/lesson-tasks/" + photoId + "/answers",
+                "{\"deviceId\":\"" + DEVICE + "\",\"answer\":\"science\"}", device());
+        assertEquals(409, rejected.status(), rejected.body().toString());
+
+        HttpResult attempts = get("/api/practice/attempts", auth());
+        JsonNode science = findSpelling(attempts.body().path("data"), "science");
+        assertTrue(science.path("unitName").asText().contains("Unit 1"));
+        assertEquals("DEVICE", science.path("source").asText());
+    }
+
+    private long grasslandId() throws Exception {
+        return lessonId(findCode(get("/api/textbooks/tree", auth()).body().path("data"), "yuwen"), "草原");
+    }
+
+    private static long lessonId(JsonNode subject, String title) {
+        for (JsonNode edition : subject.path("editions")) {
+            for (JsonNode volume : edition.path("volumes")) {
+                for (JsonNode lesson : volume.path("lessons")) {
+                    if (title.equals(lesson.path("title").asText())) {
+                        return lesson.path("id").asLong();
+                    }
+                }
+            }
+        }
+        throw new AssertionError("没有这一课: " + title);
+    }
+
+    private static JsonNode findCode(JsonNode rows, String code) {
+        for (JsonNode row : rows) {
+            if (code.equals(row.path("code").asText())) {
+                return row;
+            }
+        }
+        throw new AssertionError("没有科目 " + code);
+    }
+
+    private static JsonNode findSpelling(JsonNode rows, String spelling) {
+        for (JsonNode row : rows) {
+            if (spelling.equals(row.path("spelling").asText())) {
+                return row;
+            }
+        }
+        throw new AssertionError("没有找到 " + spelling);
+    }
+
+    private Map<String, String> auth() {
+        return Map.of("Authorization", "Bearer " + jwt);
+    }
+
+    private Map<String, String> device() {
+        return Map.of("X-Device-Token", TOKEN);
+    }
+
+    private HttpResult post(String path, String body, Map<String, String> headers) throws Exception {
+        return send("POST", path, body, headers);
+    }
+
+    private HttpResult put(String path, String body, Map<String, String> headers) throws Exception {
+        return send("PUT", path, body, headers);
+    }
+
+    private HttpResult get(String path, Map<String, String> headers) throws Exception {
+        HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path)).GET();
+        headers.forEach(builder::header);
+        HttpResponse<String> response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString());
+        return new HttpResult(response.statusCode(), json.readTree(response.body()));
+    }
+
+    private HttpResult send(String method, String path, String body, Map<String, String> headers) throws Exception {
+        HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
+                .header("Content-Type", "application/json")
+                .method(method, HttpRequest.BodyPublishers.ofString(body == null ? "" : body));
+        headers.forEach(builder::header);
+        HttpResponse<String> response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString());
+        String raw = response.body() == null || response.body().isBlank() ? "{}" : response.body();
+        return new HttpResult(response.statusCode(), json.readTree(raw));
+    }
+
+    private record HttpResult(int status, JsonNode body) {
+    }
+}

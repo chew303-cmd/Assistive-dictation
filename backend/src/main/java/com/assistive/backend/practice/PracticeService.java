@@ -24,6 +24,7 @@ public class PracticeService {
     private static final String SILENT_E = "silent_e";
     static final String DEVICE_UNIT = "设备听写";
     static final String REMEDIAL_UNIT = "设备补练";
+    static final String LESSON_UNIT = "按课听写";
     private static final String UNCLASSIFIED = "unclassified";
     private static final int WORDS_PER_ROUND = 3;
     private static final String SESSION_LIST = """
@@ -31,7 +32,7 @@ public class PracticeService {
                    COUNT(i.id) AS total_items, COALESCE(SUM(i.correct = TRUE), 0) AS correct_count,
                    COUNT(i.answered_at) AS answered_count
             FROM practice_session s JOIN practice_item i ON i.session_id = s.id
-            WHERE s.user_id = :userId AND s.status = :status
+            WHERE s.user_id = :userId AND s.status = :status AND s.answer_mode IS NULL
             GROUP BY s.id
             ORDER BY COALESCE(s.completed_at, s.created_at) DESC, s.id DESC
             LIMIT :limit OFFSET :offset
@@ -48,10 +49,11 @@ public class PracticeService {
         return jdbc.sql("""
                 SELECT u.id, u.name, u.description, COUNT(w.id) AS word_count
                 FROM practice_unit u LEFT JOIN practice_word w ON w.unit_id = u.id AND w.enabled = TRUE
-                WHERE u.name <> :hiddenUnit AND u.name <> :remedialUnit
+                WHERE u.name <> :hiddenUnit AND u.name <> :remedialUnit AND u.name <> :lessonUnit
                 GROUP BY u.id, u.name, u.description, u.sort_order
                 ORDER BY u.sort_order, u.id
                 """).param("hiddenUnit", DEVICE_UNIT).param("remedialUnit", REMEDIAL_UNIT)
+                .param("lessonUnit", LESSON_UNIT)
                 .query(UnitRow.class).list().stream()
                 .map(unit -> new UnitView(id(unit.id()), unit.name(), unit.description(), unit.wordCount()))
                 .toList();
@@ -101,7 +103,7 @@ public class PracticeService {
 
     public AnswerResult answer(long userId, long sessionId, long itemId, String submitted, String asrText,
                                 ProcessInput process) {
-        return grade(userId, sessionId, itemId, submitted, asrText, process, true, true);
+        return grade(userId, sessionId, itemId, submitted, asrText, process, true, true, false);
     }
 
     /**
@@ -160,6 +162,15 @@ public class PracticeService {
         return grade(userId, sessionId, key.getKey().longValue(), stored, asrText, signals, false, false);
     }
 
+    /**
+     * 按课听写里已经排好的一题。短语按字母比对，答对不再记错因。
+     * 会话是否结束由听写任务决定，这里不把整轮标完成。
+     */
+    public AnswerResult gradeLessonItem(long userId, long sessionId, long itemId, String submitted, String asrText,
+                                        ProcessInput process) {
+        return grade(userId, sessionId, itemId, submitted, asrText, process, false, false, true);
+    }
+
     public RemedialPlanner.Plan planDeviceRemedial(String knowledge, String cause, String rule, String word,
                                                    String zh, String hint) {
         String spelling = ErrorDiagnosis.letters(word);
@@ -197,6 +208,12 @@ public class PracticeService {
 
     private AnswerResult grade(long userId, long sessionId, long itemId, String submitted, String asrText,
                                ProcessInput process, boolean finishIfLast, boolean requireSpellable) {
+        return grade(userId, sessionId, itemId, submitted, asrText, process, finishIfLast, requireSpellable, false);
+    }
+
+    private AnswerResult grade(long userId, long sessionId, long itemId, String submitted, String asrText,
+                               ProcessInput process, boolean finishIfLast, boolean requireSpellable,
+                               boolean phraseLetters) {
         String stored = submitted == null ? "" : submitted.strip();
         boolean spellable = normalize(stored).matches("[a-z]{1,64}");
         if (stored.length() > 128 || (requireSpellable && !spellable)) {
@@ -222,10 +239,16 @@ public class PracticeService {
         }
         LocalDateTime now = now();
         long elapsed = Duration.between(item.openedAt(), now).toMillis();
-        boolean correct = spellable && item.expectedSpelling().equals(ErrorDiagnosis.letters(stored));
+        String expectedLetters = ErrorDiagnosis.letters(item.expectedSpelling());
+        String answerLetters = ErrorDiagnosis.letters(stored);
+        boolean correct = phraseLetters
+                ? !expectedLetters.isEmpty() && expectedLetters.equals(answerLetters)
+                : spellable && item.expectedSpelling().equals(answerLetters);
         ProcessInput signals = process == null ? ProcessInput.web(null, null, null) : process;
         Long response = signals.responseMs() == null ? elapsed : signals.responseMs();
-        ErrorDiagnosis.Result diagnosis = ErrorDiagnosis.diagnose(item.knowledgeCode(), item.expectedSpelling(),
+        ErrorDiagnosis.Result diagnosis = correct
+                ? new ErrorDiagnosis.Result(null, null, null, null, 1)
+                : ErrorDiagnosis.diagnose(item.knowledgeCode(), item.expectedSpelling(),
                 stored, signals.repeatCount(), signals.pauseMs(), response);
         jdbc.sql("""
                 UPDATE practice_item
@@ -260,8 +283,10 @@ public class PracticeService {
                 || page < 1 || pageSize < 1 || pageSize > 50) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "练习记录查询条件有误");
         }
-        long total = jdbc.sql("SELECT COUNT(*) FROM practice_session WHERE user_id = :userId AND status = :status")
-                .param("userId", userId).param("status", status).query(Long.class).single();
+        long total = jdbc.sql("""
+                SELECT COUNT(*) FROM practice_session
+                WHERE user_id = :userId AND status = :status AND answer_mode IS NULL
+                """).param("userId", userId).param("status", status).query(Long.class).single();
         return new SessionPage(sessionRows(userId, status, pageSize, (long) (page - 1) * pageSize),
                 total, page, pageSize);
     }
@@ -273,6 +298,7 @@ public class PracticeService {
                        COALESCE(SUM(i.correct = TRUE), 0) AS correct_count
                 FROM practice_session s JOIN practice_item i ON i.session_id = s.id
                 WHERE s.user_id = :userId AND s.status = 'COMPLETED' AND s.source_session_id IS NULL
+                  AND s.answer_mode IS NULL
                 """).param("userId", userId).query(Totals.class).single();
         Summary active = sessionRows(userId, IN_PROGRESS, 1, 0).stream().findFirst().orElse(null);
         return new Overview(totals.sessionCount(), totals.answeredCount(), totals.correctCount(),

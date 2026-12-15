@@ -12,6 +12,7 @@ const navItems = [
   { path: '/app/records', label: '作答记录' },
   { path: '/app/reports', label: '诊断报告' },
   { path: '/app/device', label: '设备绑定' },
+  { path: '/app/lesson', label: '按课听写' },
 ];
 
 export const AppLayout = () => {

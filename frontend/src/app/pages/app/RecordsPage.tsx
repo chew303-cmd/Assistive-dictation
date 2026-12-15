@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { Records } from '../../learning/Records';
 import { dateLabel, useResource } from '../../learning/api';
-import type { Attempt, ProcessEvent } from '../../learning/api';
+import type { Attempt, LessonTaskSummary, ProcessEvent } from '../../learning/api';
 import { Issue, Loading } from '../../learning/Shared';
 
 export const RecordsPage = () => {
   const attempts = useResource<Attempt[]>('/api/practice/attempts');
+  const lessons = useResource<LessonTaskSummary[]>('/api/lesson-tasks');
   const [selected, setSelected] = useState<string | null>(null);
   const current = attempts.data?.find(item => item.itemId === selected) || attempts.data?.[0];
   const events = useResource<ProcessEvent[]>(current ? `/api/practice/events?sessionKey=${encodeURIComponent(current.sessionId)}` : null);
@@ -24,6 +25,24 @@ export const RecordsPage = () => {
         </div>
         <Link to="/app/reports" className="px-5 py-2.5 bg-[#1D1D1F] text-white rounded-[10px] text-[13px] font-bold">查看学习报告</Link>
       </div>
+      {lessons.data && lessons.data.length > 0 && (
+        <section className="bg-white border border-[#E5E1D8] rounded-[16px] p-6 mb-8">
+          <h2 className="text-[16px] font-bold mb-3">按课听写</h2>
+          <ul className="divide-y divide-[#E5E1D8]">
+            {lessons.data.map(item => (
+              <li key={item.taskId} className="py-3 text-[14px]">
+                <strong>{item.textbookLabel}</strong>
+                <span className="ml-2 text-[#6E6E73]">{lessonStatus(item)} · 已念 {item.playedCount}/{item.wordCount}</span>
+                <span className="block text-[12px] text-[#86868B] mt-1">
+                  {item.mode === 'READ_ONLY' ? '只念不答' : '英语语音作答'}
+                  {item.gradingStatus === 'AWAITING_PHOTO' ? ' · 待拍照批改' : ''}
+                  {' · '}{dateLabel(item.createdAt)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {attempts.loading && <Loading />}
       {attempts.error && <Issue message={attempts.error} retry={attempts.reload} />}
       {attempts.data && <>
@@ -84,6 +103,14 @@ export const RecordsPage = () => {
     </div>
   );
 };
+
+function lessonStatus(item: LessonTaskSummary) {
+  if (item.status === 'PENDING') return '等待设备';
+  if (item.status === 'PLAYING') return '正在念';
+  if (item.status === 'PAUSED') return '已暂停';
+  if (item.status === 'FINISHED') return item.wordCount > 0 && item.playedCount >= item.wordCount ? '已念完' : '已结束';
+  return item.status;
+}
 
 function Stat({ label, value }: { label: string; value: string }) {
   return <div className="bg-[#FAFAFA] border border-[#E5E1D8] rounded-[12px] p-4"><span className="block text-[11px] font-bold text-[#86868B]">{label}</span><span className="text-[22px] font-bold">{value}</span></div>;

@@ -118,8 +118,8 @@ class DeviceBindingTests {
         assertEquals("word_played", childEvents.body().path("data").get(0).path("eventType").asText());
 
         HttpResult demoAttempts = get("/api/practice/attempts", auth(demo));
-        assertFalse(demoAttempts.body().toString().contains(sessionId));
-        assertFalse(demoAttempts.body().toString().contains(remedialId));
+        assertFalse(hasSession(demoAttempts.body().path("data"), sessionId));
+        assertFalse(hasSession(demoAttempts.body().path("data"), remedialId));
         HttpResult demoEvents = get("/api/practice/events?sessionKey=" + sessionId, auth(demo));
         assertEquals(0, demoEvents.body().path("data").size());
     }
@@ -142,7 +142,7 @@ class DeviceBindingTests {
         assertEquals("device-demo", ownerOfSession(ignored));
 
         HttpResult childAttempts = get("/api/practice/attempts", auth(child));
-        assertFalse(childAttempts.body().toString().contains(sessionId));
+        assertFalse(hasSession(childAttempts.body().path("data"), sessionId));
         HttpResult demoAttempts = get("/api/practice/attempts", auth(demo));
         assertEquals(sessionId, find(demoAttempts.body().path("data"), "apple").path("sessionId").asText());
     }
@@ -168,10 +168,10 @@ class DeviceBindingTests {
 
         HttpResult childAttempts = get("/api/practice/attempts", auth(child));
         assertEquals(first, find(childAttempts.body().path("data"), "apple").path("sessionId").asText());
-        assertFalse(childAttempts.body().toString().contains(second));
+        assertFalse(hasSession(childAttempts.body().path("data"), second));
         HttpResult demoAttempts = get("/api/practice/attempts", auth(demo));
         assertEquals(second, find(demoAttempts.body().path("data"), "cat").path("sessionId").asText());
-        assertFalse(demoAttempts.body().toString().contains(first));
+        assertFalse(hasSession(demoAttempts.body().path("data"), first));
     }
 
     @Test
@@ -329,6 +329,8 @@ class DeviceBindingTests {
         if (userId == null) {
             return;
         }
+        jdbc.sql("DELETE FROM grading_sheet WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM lesson_task WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("DELETE FROM practice_event WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("""
                 DELETE i FROM practice_item i
@@ -341,6 +343,15 @@ class DeviceBindingTests {
         if (dropBinding) {
             jdbc.sql("DELETE FROM device_binding WHERE user_id = :userId").param("userId", userId).update();
         }
+    }
+
+    private static boolean hasSession(JsonNode rows, String sessionId) {
+        for (JsonNode row : rows) {
+            if (sessionId.equals(row.path("sessionId").asText())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static JsonNode find(JsonNode rows, String spelling) {
