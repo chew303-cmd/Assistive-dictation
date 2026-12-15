@@ -118,8 +118,8 @@ class DeviceBindingTests {
         assertEquals("word_played", childEvents.body().path("data").get(0).path("eventType").asText());
 
         HttpResult demoAttempts = get("/api/practice/attempts", auth(demo));
-        assertFalse(hasSession(demoAttempts.body().path("data"), sessionId));
-        assertFalse(hasSession(demoAttempts.body().path("data"), remedialId));
+        assertFalse(listsSession(demoAttempts.body(), sessionId));
+        assertFalse(listsSession(demoAttempts.body(), remedialId));
         HttpResult demoEvents = get("/api/practice/events?sessionKey=" + sessionId, auth(demo));
         assertEquals(0, demoEvents.body().path("data").size());
     }
@@ -142,7 +142,7 @@ class DeviceBindingTests {
         assertEquals("device-demo", ownerOfSession(ignored));
 
         HttpResult childAttempts = get("/api/practice/attempts", auth(child));
-        assertFalse(hasSession(childAttempts.body().path("data"), sessionId));
+        assertFalse(listsSession(childAttempts.body(), sessionId));
         HttpResult demoAttempts = get("/api/practice/attempts", auth(demo));
         assertEquals(sessionId, find(demoAttempts.body().path("data"), "apple").path("sessionId").asText());
     }
@@ -168,10 +168,10 @@ class DeviceBindingTests {
 
         HttpResult childAttempts = get("/api/practice/attempts", auth(child));
         assertEquals(first, find(childAttempts.body().path("data"), "apple").path("sessionId").asText());
-        assertFalse(hasSession(childAttempts.body().path("data"), second));
+        assertFalse(listsSession(childAttempts.body(), second));
         HttpResult demoAttempts = get("/api/practice/attempts", auth(demo));
         assertEquals(second, find(demoAttempts.body().path("data"), "cat").path("sessionId").asText());
-        assertFalse(hasSession(demoAttempts.body().path("data"), first));
+        assertFalse(listsSession(demoAttempts.body(), first));
     }
 
     @Test
@@ -345,7 +345,12 @@ class DeviceBindingTests {
         }
     }
 
-    private static boolean hasSession(JsonNode rows, String sessionId) {
+    /** 按会话号精确比对。整段 JSON 里含有 "code":200，会话号一旦是 20、200 就会被子串误判。 */
+    private static boolean listsSession(JsonNode body, String sessionId) {
+        JsonNode rows = body.path("data");
+        if (!rows.isArray()) {
+            return false;
+        }
         for (JsonNode row : rows) {
             if (sessionId.equals(row.path("sessionId").asText())) {
                 return true;

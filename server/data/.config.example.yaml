@@ -50,6 +50,7 @@ dictation:
   # 同步会带上连接请求头里的 device-id（日志和 OTA「OTA请求设备ID」里的同一个值）。
   # 网页把这个 ID 绑到孩子账号后，作答记到该账号；没绑定仍记到 device-demo。
   # 不要把 enabled 设为 true，那是另一套未启用的方案。
+  # 不接真机时用仓库根目录的 python scripts/simulate_device_e2e.py，它会另写一份临时配置并换成假的语音模块。
   backend_url: "<网页后端地址>"
   device_token: "<你的设备服务令牌>"
 
