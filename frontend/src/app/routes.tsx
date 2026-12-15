@@ -11,6 +11,7 @@ import { RecordsPage } from './pages/app/RecordsPage';
 import { ReportsPage } from './pages/app/ReportsPage';
 import { DevicePage } from './pages/app/DevicePage';
 import { LessonPage } from './pages/app/LessonPage';
+import { GradingPage } from './pages/app/GradingPage';
 import { Login } from './learning/Account';
 import { RecordDetail } from './learning/Records';
 import './learning/learning.css';
@@ -39,6 +40,7 @@ export const router = createBrowserRouter([
       { path: 'reports', Component: ReportsPage },
       { path: 'device', Component: DevicePage },
       { path: 'lesson', Component: LessonPage },
+      { path: 'grading/:taskId', Component: GradingPage },
     ],
   },
   {

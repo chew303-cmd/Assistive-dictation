@@ -80,7 +80,7 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy -u al
 
 改听写逻辑改**现行方案**；方案 B 的配置模板段已注释保留在两个 example yaml 里。不要把 `dictation.enabled` 设为 `true`。
 
-按课听写加在现行方案旁边，不走方案 B：网页「按课听写」给绑定设备发任务，语音服务在 `core/lesson_gate.py` 里拉取并念词。语文只念不答；英语默认同原来的语音拼写。词从哪来、哪几课是空的，见 `docs/教材词表来源.md`。真机还要听一遍的步骤见 `docs/真机验证清单.md`。不接麦克风时：
+按课听写加在现行方案旁边，不走方案 B：网页「按课听写」给绑定设备发任务，语音服务在 `core/lesson_gate.py` 里拉取并念词。语文只念不答；英语默认同原来的语音拼写。词从哪来、哪几课是空的，见 `docs/教材词表来源.md`。听写结束后在网页拍照批改。识别接口用环境变量 `ASSISTIVE_VISION_BASE_URL`、`ASSISTIVE_VISION_MODEL`、`ASSISTIVE_VISION_API_KEY`，默认 `https://open.bigmodel.cn/api/paas/v4` 和 `glm-4v-flash`。密钥不要写进仓库。`glm-4v-flash` 不收 base64，要传本地照片就换一个支持 data URL 的模型。试真实识别：`python scripts/vision_smoke.py --image scripts/samples/yuwen-handwriting.png --words 绿毯,线条,柔美`。真机还要听一遍的步骤见 `docs/真机验证清单.md`。不接麦克风时：
 
 ```powershell
 $env:ASSISTIVE_DEVICE_TOKEN = 'test-device-token'

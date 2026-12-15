@@ -55,6 +55,9 @@ public class DeviceUserInitializer implements ApplicationRunner {
         ensureColumn("ALTER TABLE practice_session ADD COLUMN lesson_id BIGINT NULL");
         ensureColumn("ALTER TABLE practice_session ADD COLUMN textbook_label VARCHAR(200) NULL");
         ensureColumn("ALTER TABLE practice_session ADD COLUMN answer_mode VARCHAR(16) NULL");
+        ensureColumn("ALTER TABLE grading_sheet ADD COLUMN score DECIMAL(5,1) NULL");
+        ensureColumn("ALTER TABLE grading_sheet ADD COLUMN comment VARCHAR(200) NULL");
+        ensureColumn("ALTER TABLE grading_sheet ADD COLUMN graded_at DATETIME(3) NULL");
         if (device.getToken() == null || device.getToken().isBlank()) {
             return;
         }

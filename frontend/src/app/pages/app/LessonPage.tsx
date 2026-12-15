@@ -208,6 +208,9 @@ export const LessonPage = () => {
             <Badge text={detail.verified ? '已核对' : '待核对'} />
             {!detail.volumeVerified && <Badge text="教材待核对" />}
           </div>
+          {!detail.words.length && (
+            <p className="text-[14px] text-[#1D1D1F] mb-4">这课教材没有词语表，可以自己添加。</p>
+          )}
           {detail.sourceNote && <p className="text-[14px] text-[#6E6E73] mb-4">{detail.sourceNote}</p>}
           {detail.words.length > 0 && (
             <ol className="grid sm:grid-cols-2 gap-2 mb-5">
@@ -254,6 +257,9 @@ export const LessonPage = () => {
           </button>
           {!detail?.words.length && <p className="mt-3 text-[14px] text-[#6E6E73]">这一课还没有词语，不能开始。</p>}
 
+          {task?.status === 'FINISHED' && (
+            <Link to={`/app/grading/${task.taskId}`} className="inline-block mt-4 px-4 py-2 bg-[#1D1D1F] text-white rounded-[8px] text-[13px] font-bold">去拍照批改</Link>
+          )}
           {task && (
             <div className="mt-6">
               <p className="text-[14px] mb-2">

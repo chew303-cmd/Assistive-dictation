@@ -93,6 +93,20 @@ cd backend
 
 数据库不在本机 `3306` 时，再设 `ASSISTIVE_DB_URL`。后端端口默认 `8081`，可用 `ASSISTIVE_PORT` 修改。
 
+拍照批改调用视觉模型，用的是 OpenAI 兼容的 `chat/completions` 图片格式。不设密钥时，网页会提示去配置，也可以手动批改。测试把 `ASSISTIVE_VISION_MODE` 设为 `fake`，不访问网络。
+
+```powershell
+$env:ASSISTIVE_VISION_BASE_URL = 'https://open.bigmodel.cn/api/paas/v4'
+$env:ASSISTIVE_VISION_MODEL = 'glm-4v-flash'
+$env:ASSISTIVE_VISION_API_KEY = '你的视觉模型密钥'
+```
+
+默认就是上面的智谱地址和 `glm-4v-flash`。这个免费模型不接受本地图片的 base64，一次只收一张。要直接传手机照片，把模型换成支持 data URL 的视觉模型即可，代码不用改。原图写在 `data/grading-photos/`，已忽略，不进 git。自己试一张图：
+
+```powershell
+python scripts\vision_smoke.py --image scripts\samples\yuwen-handwriting.png --words 绿毯,线条,柔美
+```
+
 ### 语音服务
 
 在 `server/` 下：
