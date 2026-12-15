@@ -17,5 +17,6 @@ public class TextbookSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         catalog.seedIfEmpty();
+        catalog.fillWritingSupplements();
     }
 }

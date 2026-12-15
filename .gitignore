@@ -4,6 +4,7 @@ env/
 
 # 运行时产物（不入库）
 tmp/
+data/grading-photos/
 
 # JVM 崩溃日志（排查完可删，不需要入库）
 hs_err_pid*.log

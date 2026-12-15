@@ -35,9 +35,12 @@ export const RecordsPage = () => {
                 <span className="ml-2 text-[#6E6E73]">{lessonStatus(item)} · 已念 {item.playedCount}/{item.wordCount}</span>
                 <span className="block text-[12px] text-[#86868B] mt-1">
                   {item.mode === 'READ_ONLY' ? '只念不答' : '英语语音作答'}
-                  {item.gradingStatus === 'AWAITING_PHOTO' ? ' · 待拍照批改' : ''}
+                  {item.gradingStatus === 'GRADED' ? ' · 已批改' : ' · 待拍照批改'}
                   {' · '}{dateLabel(item.createdAt)}
                 </span>
+                {item.status === 'FINISHED' && (
+                  <Link to={`/app/grading/${item.taskId}`} className="inline-block mt-2 text-[13px] font-bold text-[#1D1D1F] underline">拍照批改</Link>
+                )}
               </li>
             ))}
           </ul>
@@ -67,14 +70,15 @@ export const RecordsPage = () => {
                 className={`w-full text-left px-5 py-4 border-b border-[#E5E1D8] ${current?.itemId === item.itemId ? 'bg-[#F5F5F7]' : ''}`}>
                 <strong>{item.spelling}</strong>
                 <span className="ml-2 text-[13px] text-[#6E6E73]">{item.correct ? '正确' : `写成 ${item.answer}`}</span>
-                <span className="block text-[12px] text-[#86868B] mt-1">{item.unitName}{item.remedial ? ' · 补练' : ''} · {item.source === 'DEVICE' ? '设备' : '网页'} · {dateLabel(item.answeredAt)}</span>
+                <span className="block text-[12px] text-[#86868B] mt-1">{item.unitName}{item.remedial ? ' · 补练' : ''} · {sourceLabel(item.source)} · {dateLabel(item.answeredAt)}</span>
               </button>
             ))}
           </div>
           {current && <div className="bg-white border border-[#E5E1D8] rounded-[16px] p-6">
             <h2 className="text-[20px] font-bold mb-2">{current.spelling}</h2>
             <p className="text-[14px] mb-4">{current.correct ? '答对，没有错因' : `答错，提交的是 ${current.answer}`}</p>
-            {!current.correct && <p className="text-[14px] mb-4">错因：{current.errorCauseLabel || '未归类'}{current.hint ? `。${current.hint}` : ''}</p>}
+            {!current.correct && current.errorCauseLabel && <p className="text-[14px] mb-4">错因：{current.errorCauseLabel}{current.hint ? `。${current.hint}` : ''}</p>}
+            {!current.correct && !current.errorCauseLabel && current.hint && <p className="text-[14px] mb-4">{current.hint}</p>}
             <ul className="text-[14px] space-y-2 mb-4">
               <li>用时：{current.elapsedMs == null ? '—' : `${(current.elapsedMs / 1000).toFixed(1)} 秒`}</li>
               <li>从播报到作答：{current.responseMs == null ? '—' : `${(current.responseMs / 1000).toFixed(1)} 秒`}</li>
@@ -103,6 +107,12 @@ export const RecordsPage = () => {
     </div>
   );
 };
+
+function sourceLabel(source: string) {
+  if (source === 'DEVICE') return '设备';
+  if (source === 'PHOTO') return '拍照';
+  return '网页';
+}
 
 function lessonStatus(item: LessonTaskSummary) {
   if (item.status === 'PENDING') return '等待设备';

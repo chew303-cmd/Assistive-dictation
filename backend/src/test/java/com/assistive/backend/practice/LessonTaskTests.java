@@ -40,6 +40,14 @@ class LessonTaskTests {
     void reset() throws Exception {
         userId = jdbc.sql("SELECT id FROM sys_user WHERE username = 'device-demo'")
                 .query(Long.class).optional().orElseThrow();
+        jdbc.sql("""
+                DELETE p FROM grading_photo p INNER JOIN grading_sheet s ON s.id = p.sheet_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
+        jdbc.sql("""
+                DELETE w FROM grading_word w INNER JOIN grading_sheet s ON s.id = w.sheet_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
         jdbc.sql("DELETE FROM grading_sheet WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("DELETE FROM lesson_task WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("DELETE FROM practice_event WHERE user_id = :userId").param("userId", userId).update();
@@ -60,6 +68,14 @@ class LessonTaskTests {
 
     @AfterEach
     void unbind() throws Exception {
+        jdbc.sql("""
+                DELETE p FROM grading_photo p INNER JOIN grading_sheet s ON s.id = p.sheet_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
+        jdbc.sql("""
+                DELETE w FROM grading_word w INNER JOIN grading_sheet s ON s.id = w.sheet_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
         jdbc.sql("DELETE FROM grading_sheet WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("DELETE FROM lesson_task WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("DELETE FROM practice_event WHERE user_id = :userId").param("userId", userId).update();
@@ -92,10 +108,14 @@ class LessonTaskTests {
         assertFalse(detail.body().path("data").path("verified").asBoolean());
         assertEquals("绿毯", detail.body().path("data").path("words").get(0).path("word").asText());
         assertTrue(detail.body().path("data").path("words").size() >= 10);
-        long empty = lessonId(chinese, "古诗词三首");
-        HttpResult poem = get("/api/textbooks/lessons/" + empty, auth());
-        assertEquals(0, poem.body().path("data").path("words").size());
-        assertTrue(poem.body().path("data").path("sourceNote").asText().contains("没有收录"));
+        long poemId = lessonId(chinese, "古诗词三首");
+        HttpResult poem = get("/api/textbooks/lessons/" + poemId, auth());
+        assertEquals(3, poem.body().path("data").path("words").size());
+        assertEquals("德", poem.body().path("data").path("words").get(0).path("word").asText());
+        assertTrue(poem.body().path("data").path("sourceNote").asText().contains("写字表"));
+        long empty = lessonId(chinese, "金色的鱼钩");
+        HttpResult hook = get("/api/textbooks/lessons/" + empty, auth());
+        assertEquals(0, hook.body().path("data").path("words").size());
 
         HttpResult units = get("/api/vocabulary/units", auth());
         assertEquals(200, units.status(), units.body().toString());

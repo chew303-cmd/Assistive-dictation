@@ -329,6 +329,16 @@ class DeviceBindingTests {
         if (userId == null) {
             return;
         }
+        jdbc.sql("""
+                DELETE p FROM grading_photo p
+                INNER JOIN grading_sheet s ON s.id = p.sheet_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
+        jdbc.sql("""
+                DELETE w FROM grading_word w
+                INNER JOIN grading_sheet s ON s.id = w.sheet_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
         jdbc.sql("DELETE FROM grading_sheet WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("DELETE FROM lesson_task WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("DELETE FROM practice_event WHERE user_id = :userId").param("userId", userId).update();

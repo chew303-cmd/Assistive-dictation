@@ -36,3 +36,6 @@ build/
 src/main/resources/application-local.yml
 src/main/resources/application-prod.yml
 *.local.yml
+
+# 拍照批改的原图只留在本机
+data/grading-photos/

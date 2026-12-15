@@ -78,7 +78,7 @@ public class PracticeQueryService {
                 SELECT i.id, s.id AS session_id, s.unit_name, i.expected_spelling, i.submitted_answer, i.correct,
                        i.elapsed_ms, i.response_ms, i.repeat_count, i.pause_ms, i.asr_text, i.source,
                        i.knowledge_code, COALESCE(k.name, i.knowledge_code) AS knowledge_name, i.answered_at,
-                       CASE WHEN s.source_session_id IS NULL THEN 0 ELSE 1 END AS remedial
+                       i.error_hint, CASE WHEN s.source_session_id IS NULL THEN 0 ELSE 1 END AS remedial
                 FROM practice_item i
                 JOIN practice_session s ON s.id = i.session_id
                 LEFT JOIN practice_knowledge k ON k.code = i.knowledge_code
@@ -124,7 +124,7 @@ public class PracticeQueryService {
                 SELECT i.id, s.id AS session_id, s.unit_name, i.expected_spelling, i.submitted_answer, i.correct,
                        i.elapsed_ms, i.response_ms, i.repeat_count, i.pause_ms, i.asr_text, i.source,
                        i.knowledge_code, COALESCE(k.name, i.knowledge_code) AS knowledge_name, i.answered_at,
-                       CASE WHEN s.source_session_id IS NULL THEN 0 ELSE 1 END AS remedial
+                       i.error_hint, CASE WHEN s.source_session_id IS NULL THEN 0 ELSE 1 END AS remedial
                 FROM practice_item i
                 JOIN practice_session s ON s.id = i.session_id
                 LEFT JOIN practice_knowledge k ON k.code = i.knowledge_code
@@ -313,6 +313,12 @@ public class PracticeQueryService {
     }
 
     private static ErrorDiagnosis.Result diagnosis(AttemptRow row) {
+        if (Boolean.TRUE.equals(row.correct())) {
+            return new ErrorDiagnosis.Result(null, null, null, null, 1);
+        }
+        if (ErrorDiagnosis.letters(row.expectedSpelling()).isEmpty()) {
+            return new ErrorDiagnosis.Result(null, null, null, row.errorHint(), 0);
+        }
         return ErrorDiagnosis.diagnose(row.knowledgeCode(), row.expectedSpelling(), row.submittedAnswer(),
                 row.repeatCount(), row.pauseMs(), row.responseMs());
     }
@@ -383,7 +389,7 @@ public class PracticeQueryService {
     private record AttemptRow(long id, long sessionId, String unitName, String expectedSpelling, String submittedAnswer,
                                Boolean correct, Long elapsedMs, Long responseMs, Integer repeatCount, Long pauseMs,
                                String asrText, String source, String knowledgeCode, String knowledgeName,
-                               LocalDateTime answeredAt, boolean remedial) {
+                               LocalDateTime answeredAt, String errorHint, boolean remedial) {
     }
 
     private record WrongRow(long id, String expectedSpelling, String submittedAnswer, String knowledgeCode,

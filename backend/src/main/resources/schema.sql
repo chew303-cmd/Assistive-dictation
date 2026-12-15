@@ -204,8 +204,34 @@ CREATE TABLE IF NOT EXISTS grading_sheet (
     user_id BIGINT NOT NULL,
     lesson_id BIGINT NOT NULL,
     status VARCHAR(24) NOT NULL DEFAULT 'AWAITING_PHOTO',
+    score DECIMAL(5,1) NULL,
+    comment VARCHAR(200) NULL,
+    graded_at DATETIME(3) NULL,
     created_at DATETIME(3) NOT NULL,
     FOREIGN KEY (user_id) REFERENCES sys_user(id),
     FOREIGN KEY (lesson_id) REFERENCES textbook_lesson(id),
     FOREIGN KEY (task_id) REFERENCES lesson_task(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS grading_word (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    sheet_id BIGINT NOT NULL,
+    position INT NOT NULL,
+    expected_text VARCHAR(64) NOT NULL,
+    recognized VARCHAR(128) NOT NULL,
+    correct BOOLEAN NOT NULL,
+    detail VARCHAR(255) NOT NULL DEFAULT '',
+    manual BOOLEAN NOT NULL DEFAULT FALSE,
+    item_id BIGINT NULL,
+    UNIQUE KEY uk_sheet_position (sheet_id, position),
+    FOREIGN KEY (sheet_id) REFERENCES grading_sheet(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS grading_photo (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    sheet_id BIGINT NOT NULL,
+    stored_name VARCHAR(80) NOT NULL,
+    content_type VARCHAR(40) NOT NULL,
+    created_at DATETIME(3) NOT NULL,
+    FOREIGN KEY (sheet_id) REFERENCES grading_sheet(id)
 ) CHARACTER SET utf8mb4;

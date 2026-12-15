@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 科目 → 版本 → 年级册 → 课 → 词语。初始化数据一律待核对，核对之后可以改词并标成已核对。
@@ -42,6 +43,43 @@ public class TextbookCatalogService {
             for (JsonNode lesson : book.path("lessons")) {
                 insertLesson(volumeId, lesson, order++);
             }
+        }
+    }
+
+    /**
+     * 已经初始化过的库，词语表没收录、但写字表有生字的课仍是空的。只补这些空课，不覆盖用户改过的词。
+     */
+    public void fillWritingSupplements() {
+        String note = "补充，待核对。来自统编版六年级上册写字表，不是书后词语表。";
+        String empty = "书后词语表没有收录这一课";
+        Map<String, List<String>> extras = Map.of(
+                "03", List.of("德", "鹊", "蝉"),
+                "05", List.of("律", "崖", "渡", "索"),
+                "18", List.of("涯", "莺"),
+                "22", List.of("哉", "巍", "弦", "锦", "曝", "矣"));
+        for (var entry : extras.entrySet()) {
+            var found = jdbc.sql("""
+                    SELECT l.id, l.source_note,
+                           (SELECT COUNT(*) FROM textbook_word w WHERE w.lesson_id = l.id) AS word_count
+                    FROM textbook_lesson l
+                    JOIN textbook_volume v ON v.id = l.volume_id
+                    JOIN textbook_edition e ON e.id = v.edition_id
+                    WHERE e.code = 'tongbian' AND v.grade = 6 AND v.term = '上' AND l.code = :code
+                    """).param("code", entry.getKey()).query((rs, row) -> new EmptyLesson(
+                    rs.getLong("id"), rs.getString("source_note"), rs.getInt("word_count"))).optional();
+            if (found.isEmpty() || found.get().wordCount() > 0 || !empty.equals(found.get().sourceNote())) {
+                continue;
+            }
+            long lessonId = found.get().id();
+            int order = 1;
+            for (String word : entry.getValue()) {
+                jdbc.sql("""
+                        INSERT INTO textbook_word (lesson_id, word, meaning, sort_order, verified)
+                        VALUES (:lessonId, :word, '', :sort, FALSE)
+                        """).param("lessonId", lessonId).param("word", word).param("sort", order++).update();
+            }
+            jdbc.sql("UPDATE textbook_lesson SET source_note = :note, verified = FALSE WHERE id = :id")
+                    .param("note", note).param("id", lessonId).update();
         }
     }
 
@@ -100,7 +138,7 @@ public class TextbookCatalogService {
                     """).param("lessonId", lessonId).param("word", word.word()).param("meaning", word.meaning())
                     .param("sortOrder", order++).param("verified", verified).update();
         }
-        jdbc.sql("UPDATE textbook_lesson SET verified = :verified WHERE id = :id")
+        jdbc.sql("UPDATE textbook_lesson SET verified = :verified, source_note = '' WHERE id = :id")
                 .param("verified", verified).param("id", lessonId).update();
         return lesson(lessonId);
     }
@@ -203,7 +241,10 @@ public class TextbookCatalogService {
 
     private void insertLesson(long volumeId, JsonNode node, int order) {
         JsonNode words = node.path("words");
-        String note = words.isEmpty() ? "书后词语表没有收录这一课" : "";
+        String note = node.path("note").asString("");
+        if (note.isBlank()) {
+            note = words.isEmpty() ? "书后词语表没有收录这一课" : "";
+        }
         GeneratedKeyHolder key = new GeneratedKeyHolder();
         jdbc.sql("""
                 INSERT INTO textbook_lesson (volume_id, code, title, sort_order, verified, source_note)
@@ -246,6 +287,9 @@ public class TextbookCatalogService {
     }
 
     public record VolumeFlag(long id, boolean verified) {
+    }
+
+    private record EmptyLesson(long id, String sourceNote, int wordCount) {
     }
 
     private record IdName(long id, String code, String name) {

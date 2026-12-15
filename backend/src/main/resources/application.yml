@@ -13,6 +13,10 @@ spring:
     init:
       mode: ${ASSISTIVE_DB_INIT:always}
       encoding: UTF-8
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 40MB
 
 jwt:
   secret: ${ASSISTIVE_JWT_SECRET}
@@ -24,3 +28,14 @@ device:
   username: ${ASSISTIVE_DEVICE_USERNAME:device-demo}
   password: ${ASSISTIVE_DEVICE_USER_PASSWORD:}
   unit-id: ${ASSISTIVE_DEVICE_UNIT_ID:1}
+
+# 手写识别。默认是智谱 GLM-4V-Flash 的 OpenAI 兼容地址。key 留空时网页会提示去配置，测试可把 mode 设为 fake。
+assistive:
+  vision:
+    base-url: ${ASSISTIVE_VISION_BASE_URL:https://open.bigmodel.cn/api/paas/v4}
+    model: ${ASSISTIVE_VISION_MODEL:glm-4v-flash}
+    api-key: ${ASSISTIVE_VISION_API_KEY:}
+    timeout-seconds: ${ASSISTIVE_VISION_TIMEOUT:60}
+    mode: ${ASSISTIVE_VISION_MODE:live}
+  grading:
+    directory: ${ASSISTIVE_GRADING_DIR:data/grading-photos}

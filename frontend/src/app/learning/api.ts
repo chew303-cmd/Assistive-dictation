@@ -33,6 +33,18 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
   return result.data as T;
 }
 
+export async function upload<T>(path: string, body: FormData): Promise<T> {
+  const headers = new Headers();
+  const token = auth.get();
+  if (token) headers.set('Authorization', `Bearer ${token}`);
+  const response = await fetch(path, { method: 'POST', body, headers });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || result?.code !== 200) {
+    throw new ApiError(result?.code ?? response.status, result?.message || '暂时无法连接，请重试。');
+  }
+  return result.data as T;
+}
+
 export function post<T>(path: string, body?: object) {
   return request<T>(path, { method: 'POST', body: body ? JSON.stringify(body) : undefined });
 }

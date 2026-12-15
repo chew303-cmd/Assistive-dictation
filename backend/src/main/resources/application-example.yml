@@ -13,3 +13,10 @@ jwt:
   # 请用随机长字符串（至少 32 位），不要用可猜的词；改动后旧 token 全部失效
   secret: <改成随机长字符串，例如 openssl rand -hex 24 生成的结果>
   expire-time: 86400000
+
+# 拍照批改。复制到 application-local.yml 或用环境变量，不要把真实密钥提交。
+assistive:
+  vision:
+    base-url: https://open.bigmodel.cn/api/paas/v4
+    model: glm-4v-flash
+    api-key: <你的视觉模型密钥>
