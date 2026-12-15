@@ -5,9 +5,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties(prefix = "assistive.vision")
 public class VisionProperties {
     private String baseUrl = "https://open.bigmodel.cn/api/paas/v4";
-    private String model = "glm-4v-flash";
+    private String model = "glm-4.1v-thinking-flash";
     private String apiKey = "";
-    private int timeoutSeconds = 60;
+    private int timeoutSeconds = 90;
     private String mode = "live";
 
     public String getBaseUrl() {
