@@ -14,7 +14,9 @@
 
 设备跑的是小智官方固件，源码不在本仓库。配网后把自定义 OTA 指到 `http://<电脑IP>:8003/xiaozhi/ota/`，设备会来连 `ws://<电脑IP>:8000/xiaozhi/v1/`。
 
-听写流程：孩子说「开始听写」→ 现行状态机按本地词表播中文意思，并在本机判定对错、决定下一句。判定之后把这一轮同步到后端：新建会话，每次作答交给 `PracticeService` 写入 `practice_item`（来源 `DEVICE`），报词、重听、结束写入 `practice_event`。后端没开、超时或令牌不对时只记日志，本地 JSONL 照常写，播报不变。意图仍是 `function_call`。`dictation.enabled` 保持关闭，那是预留的另一套方案。
+听写流程：孩子说「开始听写」→ 若网页已经给这台设备发了还没念的按课任务，优先念那一课；否则现行状态机按本地词表播中文意思，并在本机判定对错、决定下一句。判定之后把这一轮同步到后端：新建会话，每次作答交给 `PracticeService` 写入 `practice_item`（来源 `DEVICE`），报词、重听、结束写入 `practice_event`。后端没开、超时或令牌不对时只记日志，本地 JSONL 照常写，播报不变。意图仍是 `function_call`。`dictation.enabled` 保持关闭，那是预留的另一套方案。
+
+按课听写：网页「按课听写」选科目、版本、年级册和课，点开始后后端给当前账号绑定的设备建一条任务。设备连着时每隔几秒来领；孩子说「开始听写」时也会优先领这条任务。语文只念词语（念两遍），不收语音作答，念完提示到网页拍照。英语默认仍走语音拼写，判分、错因和补练还是后端那一套；可以改成只念不答。每一轮同时留下一张 `grading_sheet`（待拍照），给下一轮拍照批改用。词表来源和空课见 `docs/教材词表来源.md`。页面上未核对的词标着「待核对」，核对后可以改词并标成已核对。原来的 6 个单元、37 个词和已有作答记录不动。
 
 ## 过程数据
 
@@ -31,6 +33,19 @@
 - `POST /api/device/dictation/sessions` 可以带 `remedial: true` 和 `sourceSessionId`，补练另开一轮，单元名是「设备补练」
 - `POST /api/device/events`，正文 `{ "events": [ { "type": "word_played", "sessionId": "...", "deviceId": "...", ...任意字段 } ] }`。已知字段取出类型、会话和时间，整段 JSON 原样存进 `practice_event.payload`。事件里的 `deviceId`（或 `device`）决定记到哪个用户。一次最多 100 条
 - `GET /api/account/device`、`PUT /api/account/device`、`DELETE /api/account/device`：登录后查看、绑定、解绑自己的设备。一台设备同一时间只绑定一个账号，一个账号同时只绑一台。同一用户再次绑定同一台设备保持原样；设备已经绑在别的账号上，或自己还绑着另一台时，拒绝这次绑定
+
+按课听写（登录后）：
+
+- `GET /api/textbooks/tree`：科目、版本、册、课。`GET /api/textbooks/lessons/{id}` 看这一课的词
+- `PUT /api/textbooks/lessons/{id}`：改这一课的词，并用 `verified` 标成已核对或仍待核对。`PUT /api/textbooks/volumes/{id}/verified` 标整册
+- `POST /api/lesson-tasks`：给当前绑定的设备发一轮。正文 `{ "lessonId": 1, "mode": "VOICE" }`。语文会改成只念。没绑定设备会拒绝。`GET /api/lesson-tasks`、`GET /api/lesson-tasks/current`、`GET /api/lesson-tasks/{id}` 看进度。`POST /api/lesson-tasks/{id}/command` 正文 `{ "action": "pause" }`，还可以 `resume`、`repeat`、`finish`
+
+设备来领（`X-Device-Token`，正文里的 `deviceId` 必须是这轮任务的那台）：
+
+- `GET /api/device/lesson-tasks/next?deviceId=`
+- `POST /api/device/lesson-tasks/{id}/claim`
+- `POST /api/device/lesson-tasks/{id}/progress`，正文 `{ "deviceId", "event": "word_played", "index": 0 }`。事件还有 `paused`、`resumed`、`repeated`、`finished`
+- `POST /api/device/lesson-tasks/{id}/answers`：只有英语语音作答会判分。语文和只念不答会拒绝
 
 单题入口仍留给预留方案，现行同步不走它：
 
@@ -142,6 +157,8 @@ python scripts\simulate_device_e2e.py
 ```
 
 脚本自己拉起后端（`SPRING_PROFILES_ACTIVE=local`）和语音服务。语音服务改用假的语音活动检测、识别、合成和大模型，客户端按小智协议发 `listen/detect` 文本。覆盖：开始听写、答对、三种错因、重听、含糊话和闲聊不交给大模型报词、结束后补练、绑定到测试孩子再解绑回 `device-demo`，以及作答记录、诊断报告、补救推荐、`/api/practice/error-model`。数据库要先能连上。令牌仍用环境变量，默认和后端测试同一套。8000 上如果已经有语音服务，脚本会停下来，避免连到还在用云端语音的进程。真机还要听的步骤在 `docs/真机验证清单.md`。
+
+按课听写用 `python scripts/lesson_dictation_round.py`。它登录演示账号，绑定一台模拟设备，从网页接口发起语文六上「草原」，再按设备接口把词念完，并核对网页上的进度。`--title` 可以换成本册里另一课有词的课文。
 
 预留方案仍用 `enable_text_inject` 为 `true` 时的 `python scripts\e2e_dictation.py`。现行同步不要靠那个脚本。
 

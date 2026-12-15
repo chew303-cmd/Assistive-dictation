@@ -28,6 +28,9 @@ def apply_dictation_asr(conn, text):
     """返回 (handled, speech)。handled 为 False 时调用方继续走大模型。"""
     heard = utterance_text(text)
     conn._dictation_last_text = heard
+    lesson_speech = _lesson_speech(conn, heard)
+    if lesson_speech is not None:
+        return True, lesson_speech
     session = getattr(conn, "_dictation_session", None)
     active = session is not None and getattr(session, "active", False)
     if session is not None and not active:
@@ -37,6 +40,9 @@ def apply_dictation_asr(conn, text):
     if route.kind == "passthrough":
         return False, None
     if route.kind == "start":
+        started = _lesson_start(conn)
+        if started:
+            return True, started
         return True, begin_session(conn)
     if route.kind == "idle_end":
         log_idle_stop(conn)
@@ -58,6 +64,31 @@ def remember_dictation_turn(conn):
 
     dialogue.put(Message(role="user", content="（听写作答）"))
     dialogue.put(Message(role="assistant", content=LLM_PROGRESS_NOTE))
+
+
+def _lesson_speech(conn, heard):
+    """按课任务进行中时，先交给按课状态机。没有任务时返回 None。"""
+    try:
+        from core.lesson_gate import handle_lesson_asr
+
+        return handle_lesson_asr(conn, heard)
+    except Exception as exc:
+        logger.bind(tag=TAG).error(f"按课听写接话失败: {exc}")
+        player = getattr(conn, "_lesson_player", None)
+        if player is not None and getattr(player, "active", False):
+            return "听写功能暂时出了点问题，请稍后再试"
+        return None
+
+
+def _lesson_start(conn):
+    """孩子说开始听写时，优先领网页上待开始的按课任务。"""
+    try:
+        from core.lesson_gate import claim_lesson_on_start
+
+        return claim_lesson_on_start(conn)
+    except Exception as exc:
+        logger.bind(tag=TAG).warning(f"按课听写没有领到，改走原来的词表: {exc}")
+        return None
 
 
 async def handle_dictation_gate(conn, text) -> bool:

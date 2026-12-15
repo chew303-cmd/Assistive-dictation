@@ -235,6 +235,8 @@ class ConnectionHandler:
 
             # 启动超时检查任务
             self.timeout_task = asyncio.create_task(self._check_timeout())
+            # 网页发起的按课听写：设备连着时主动向后端领任务。不读取 dictation.enabled。
+            self._lesson_poll_task = asyncio.create_task(self._poll_lesson_tasks())
 
             # 启动AEC缓存清理任务
             self._aec_cache_cleanup_task = asyncio.create_task(self._check_aec_cache_expiry())
@@ -263,6 +265,9 @@ class ConnectionHandler:
             self.logger.bind(tag=TAG).error(f"Connection error: {str(e)}-{stack_trace}")
             return
         finally:
+            poll = getattr(self, "_lesson_poll_task", None)
+            if poll is not None:
+                poll.cancel()
             try:
                 await self._save_and_close(ws)
             except Exception as final_error:
@@ -1718,6 +1723,23 @@ class ConnectionHandler:
             self.close_after_chat = True
         except Exception as e:
             self.logger.bind(tag=TAG).error(f"Chat and close error: {str(e)}")
+
+    async def _poll_lesson_tasks(self):
+        """隔几秒看一眼有没有待念的按课任务。后端没配或没有任务时什么都不说。"""
+        try:
+            await asyncio.sleep(2)
+            while not self.stop_event.is_set():
+                try:
+                    from core.lesson_gate import poll_lesson_task
+
+                    await poll_lesson_task(self)
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    self.logger.bind(tag=TAG).warning(f"按课听写拉取失败: {exc}")
+                await asyncio.sleep(4)
+        except asyncio.CancelledError:
+            return
 
     async def _check_timeout(self):
         """检查连接超时"""

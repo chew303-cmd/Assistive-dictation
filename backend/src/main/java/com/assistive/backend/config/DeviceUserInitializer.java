@@ -52,6 +52,9 @@ public class DeviceUserInitializer implements ApplicationRunner {
         ensureColumn("ALTER TABLE practice_item ADD COLUMN error_rule VARCHAR(40) NULL");
         ensureColumn("ALTER TABLE practice_item ADD COLUMN error_hint VARCHAR(255) NULL");
         ensureColumn("ALTER TABLE practice_item ADD COLUMN near_miss DOUBLE NULL");
+        ensureColumn("ALTER TABLE practice_session ADD COLUMN lesson_id BIGINT NULL");
+        ensureColumn("ALTER TABLE practice_session ADD COLUMN textbook_label VARCHAR(200) NULL");
+        ensureColumn("ALTER TABLE practice_session ADD COLUMN answer_mode VARCHAR(16) NULL");
         if (device.getToken() == null || device.getToken().isBlank()) {
             return;
         }

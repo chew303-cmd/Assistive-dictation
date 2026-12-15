@@ -329,6 +329,8 @@ class DeviceBindingTests {
         if (userId == null) {
             return;
         }
+        jdbc.sql("DELETE FROM grading_sheet WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM lesson_task WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("DELETE FROM practice_event WHERE user_id = :userId").param("userId", userId).update();
         jdbc.sql("""
                 DELETE i FROM practice_item i

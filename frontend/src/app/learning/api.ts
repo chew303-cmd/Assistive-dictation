@@ -278,6 +278,31 @@ export type Overview = {
   recentSessions: Summary[];
 };
 
+export type TextbookWord = { id: number; word: string; meaning: string; verified: boolean };
+export type TextbookLesson = {
+  id: number; code: string; title: string; verified: boolean; sourceNote: string; wordCount: number;
+};
+export type TextbookVolume = {
+  id: number; grade: number; term: string; title: string; verified: boolean; lessons: TextbookLesson[];
+};
+export type TextbookEdition = { id: number; code: string; name: string; volumes: TextbookVolume[] };
+export type TextbookSubject = { id: number; code: string; name: string; editions: TextbookEdition[] };
+export type TextbookLessonDetail = {
+  id: number; subjectCode: string; subjectName: string; editionName: string; grade: number; term: string;
+  volumeTitle: string; volumeVerified: boolean; code: string; title: string; verified: boolean;
+  sourceNote: string; textbookLabel: string; words: TextbookWord[];
+};
+export type LessonWordProgress = { index: number; word: string; meaning: string; played: boolean; current: boolean };
+export type LessonTask = {
+  taskId: string; sessionId: string; lessonId: string; subjectCode: string; mode: 'READ_ONLY' | 'VOICE';
+  status: string; currentIndex: number; playedCount: number; wordCount: number; textbookLabel: string;
+  command: string; listensForAnswer: boolean; gradingStatus: string; words: LessonWordProgress[];
+};
+export type LessonTaskSummary = {
+  taskId: string; sessionId: string; textbookLabel: string; mode: string; status: string;
+  playedCount: number; wordCount: number; gradingStatus: string; createdAt: string;
+};
+
 export const practicePath = (id: string) => `/app/practice?sessionId=${id}`;
 export const sessionEndpoint = (id: string) => `/api/practice/sessions/${encodeURIComponent(id)}`;
 export const accuracy = (correct: number, total: number) => total ? `${(100 * correct / total).toFixed(1)}%` : '—';

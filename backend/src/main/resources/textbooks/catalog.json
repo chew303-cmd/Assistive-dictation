@@ -1,0 +1,1730 @@
+{
+  "books": [
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 6,
+        "term": "上",
+        "title": "六年级上册",
+        "sort": 61
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "草原",
+          "words": [
+            {
+              "word": "绿毯",
+              "meaning": ""
+            },
+            {
+              "word": "线条",
+              "meaning": ""
+            },
+            {
+              "word": "柔美",
+              "meaning": ""
+            },
+            {
+              "word": "惊叹",
+              "meaning": ""
+            },
+            {
+              "word": "回味",
+              "meaning": ""
+            },
+            {
+              "word": "乐趣",
+              "meaning": ""
+            },
+            {
+              "word": "目的地",
+              "meaning": ""
+            },
+            {
+              "word": "洒脱",
+              "meaning": ""
+            },
+            {
+              "word": "玻璃",
+              "meaning": ""
+            },
+            {
+              "word": "衣裳",
+              "meaning": ""
+            },
+            {
+              "word": "彩虹",
+              "meaning": ""
+            },
+            {
+              "word": "马蹄",
+              "meaning": ""
+            },
+            {
+              "word": "热乎乎",
+              "meaning": ""
+            },
+            {
+              "word": "礼貌",
+              "meaning": ""
+            },
+            {
+              "word": "拘束",
+              "meaning": ""
+            },
+            {
+              "word": "举杯",
+              "meaning": ""
+            },
+            {
+              "word": "感人",
+              "meaning": ""
+            },
+            {
+              "word": "会心",
+              "meaning": ""
+            },
+            {
+              "word": "微笑",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "丁香结",
+          "words": [
+            {
+              "word": "宅院",
+              "meaning": ""
+            },
+            {
+              "word": "幽雅",
+              "meaning": ""
+            },
+            {
+              "word": "伏案",
+              "meaning": ""
+            },
+            {
+              "word": "浑浊",
+              "meaning": ""
+            },
+            {
+              "word": "笨拙",
+              "meaning": ""
+            },
+            {
+              "word": "眼帘",
+              "meaning": ""
+            },
+            {
+              "word": "参差",
+              "meaning": ""
+            },
+            {
+              "word": "单薄",
+              "meaning": ""
+            },
+            {
+              "word": "文思",
+              "meaning": ""
+            },
+            {
+              "word": "梦想",
+              "meaning": ""
+            },
+            {
+              "word": "迷蒙",
+              "meaning": ""
+            },
+            {
+              "word": "模糊",
+              "meaning": ""
+            },
+            {
+              "word": "花蕾",
+              "meaning": ""
+            },
+            {
+              "word": "恰如",
+              "meaning": ""
+            },
+            {
+              "word": "衣襟",
+              "meaning": ""
+            },
+            {
+              "word": "恍然",
+              "meaning": ""
+            },
+            {
+              "word": "愁怨",
+              "meaning": ""
+            },
+            {
+              "word": "顺心",
+              "meaning": ""
+            },
+            {
+              "word": "平淡",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "古诗词三首",
+          "words": []
+        },
+        {
+          "code": "04",
+          "title": "花之歌",
+          "words": []
+        },
+        {
+          "code": "05",
+          "title": "七律·长征",
+          "words": []
+        },
+        {
+          "code": "06",
+          "title": "狼牙山五壮士",
+          "words": [
+            {
+              "word": "日寇",
+              "meaning": ""
+            },
+            {
+              "word": "奋战",
+              "meaning": ""
+            },
+            {
+              "word": "险要",
+              "meaning": ""
+            },
+            {
+              "word": "手榴弹",
+              "meaning": ""
+            },
+            {
+              "word": "全神贯注",
+              "meaning": ""
+            },
+            {
+              "word": "悬崖",
+              "meaning": ""
+            },
+            {
+              "word": "斩钉截铁",
+              "meaning": ""
+            },
+            {
+              "word": "热血沸腾",
+              "meaning": ""
+            },
+            {
+              "word": "攀登",
+              "meaning": ""
+            },
+            {
+              "word": "居高临下",
+              "meaning": ""
+            },
+            {
+              "word": "山涧",
+              "meaning": ""
+            },
+            {
+              "word": "粉身碎骨",
+              "meaning": ""
+            },
+            {
+              "word": "雹子",
+              "meaning": ""
+            },
+            {
+              "word": "屹立",
+              "meaning": ""
+            },
+            {
+              "word": "眺望",
+              "meaning": ""
+            },
+            {
+              "word": "喜悦",
+              "meaning": ""
+            },
+            {
+              "word": "壮烈",
+              "meaning": ""
+            },
+            {
+              "word": "豪迈",
+              "meaning": ""
+            },
+            {
+              "word": "不屈",
+              "meaning": ""
+            },
+            {
+              "word": "惊天动地",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "开国大典",
+          "words": [
+            {
+              "word": "政府",
+              "meaning": ""
+            },
+            {
+              "word": "外宾",
+              "meaning": ""
+            },
+            {
+              "word": "汇集",
+              "meaning": ""
+            },
+            {
+              "word": "预定",
+              "meaning": ""
+            },
+            {
+              "word": "爆发",
+              "meaning": ""
+            },
+            {
+              "word": "排山倒海",
+              "meaning": ""
+            },
+            {
+              "word": "就位",
+              "meaning": ""
+            },
+            {
+              "word": "宣告",
+              "meaning": ""
+            },
+            {
+              "word": "雄伟",
+              "meaning": ""
+            },
+            {
+              "word": "肃静",
+              "meaning": ""
+            },
+            {
+              "word": "语调",
+              "meaning": ""
+            },
+            {
+              "word": "完毕",
+              "meaning": ""
+            },
+            {
+              "word": "检阅",
+              "meaning": ""
+            },
+            {
+              "word": "制服",
+              "meaning": ""
+            },
+            {
+              "word": "坦克",
+              "meaning": ""
+            },
+            {
+              "word": "一致",
+              "meaning": ""
+            },
+            {
+              "word": "距离",
+              "meaning": ""
+            },
+            {
+              "word": "高潮",
+              "meaning": ""
+            },
+            {
+              "word": "次序",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "灯光",
+          "words": []
+        },
+        {
+          "code": "09",
+          "title": "我的战友邱少云",
+          "words": []
+        },
+        {
+          "code": "10",
+          "title": "竹节人",
+          "words": [
+            {
+              "word": "威风凛凛",
+              "meaning": ""
+            },
+            {
+              "word": "疙瘩",
+              "meaning": ""
+            },
+            {
+              "word": "疲倦",
+              "meaning": ""
+            },
+            {
+              "word": "呆头呆脑",
+              "meaning": ""
+            },
+            {
+              "word": "冰棍",
+              "meaning": ""
+            },
+            {
+              "word": "别出心裁",
+              "meaning": ""
+            },
+            {
+              "word": "技高一筹",
+              "meaning": ""
+            },
+            {
+              "word": "橡皮",
+              "meaning": ""
+            },
+            {
+              "word": "跺脚",
+              "meaning": ""
+            },
+            {
+              "word": "大步流星",
+              "meaning": ""
+            },
+            {
+              "word": "颓然",
+              "meaning": ""
+            },
+            {
+              "word": "暴露无遗",
+              "meaning": ""
+            },
+            {
+              "word": "沮丧",
+              "meaning": ""
+            },
+            {
+              "word": "抽屉",
+              "meaning": ""
+            },
+            {
+              "word": "念念有词",
+              "meaning": ""
+            },
+            {
+              "word": "忘乎所以",
+              "meaning": ""
+            },
+            {
+              "word": "心满意足",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "宇宙生命之谜",
+          "words": [
+            {
+              "word": "发达",
+              "meaning": ""
+            },
+            {
+              "word": "理论",
+              "meaning": ""
+            },
+            {
+              "word": "类似",
+              "meaning": ""
+            },
+            {
+              "word": "猜测",
+              "meaning": ""
+            },
+            {
+              "word": "起源",
+              "meaning": ""
+            },
+            {
+              "word": "适当",
+              "meaning": ""
+            },
+            {
+              "word": "氧气",
+              "meaning": ""
+            },
+            {
+              "word": "提供",
+              "meaning": ""
+            },
+            {
+              "word": "能源",
+              "meaning": ""
+            },
+            {
+              "word": "昼夜",
+              "meaning": ""
+            },
+            {
+              "word": "神秘",
+              "meaning": ""
+            },
+            {
+              "word": "观测",
+              "meaning": ""
+            },
+            {
+              "word": "拍摄",
+              "meaning": ""
+            },
+            {
+              "word": "斑点",
+              "meaning": ""
+            },
+            {
+              "word": "枯萎",
+              "meaning": ""
+            },
+            {
+              "word": "干燥",
+              "meaning": ""
+            },
+            {
+              "word": "沙漠",
+              "meaning": ""
+            },
+            {
+              "word": "磁场",
+              "meaning": ""
+            },
+            {
+              "word": "因素",
+              "meaning": ""
+            },
+            {
+              "word": "考察",
+              "meaning": ""
+            },
+            {
+              "word": "培养",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "故宫博物院",
+          "words": []
+        },
+        {
+          "code": "13",
+          "title": "桥",
+          "words": [
+            {
+              "word": "咆哮",
+              "meaning": ""
+            },
+            {
+              "word": "惊慌",
+              "meaning": ""
+            },
+            {
+              "word": "嗓子",
+              "meaning": ""
+            },
+            {
+              "word": "跌跌撞撞",
+              "meaning": ""
+            },
+            {
+              "word": "拥戴",
+              "meaning": ""
+            },
+            {
+              "word": "沙哑",
+              "meaning": ""
+            },
+            {
+              "word": "党员",
+              "meaning": ""
+            },
+            {
+              "word": "呻吟",
+              "meaning": ""
+            },
+            {
+              "word": "废话",
+              "meaning": ""
+            },
+            {
+              "word": "吞没",
+              "meaning": ""
+            },
+            {
+              "word": "猛然",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "穷人",
+          "words": [
+            {
+              "word": "渔夫",
+              "meaning": ""
+            },
+            {
+              "word": "汹涌澎湃",
+              "meaning": ""
+            },
+            {
+              "word": "风暴",
+              "meaning": ""
+            },
+            {
+              "word": "轰鸣",
+              "meaning": ""
+            },
+            {
+              "word": "心惊肉跳",
+              "meaning": ""
+            },
+            {
+              "word": "沉思",
+              "meaning": ""
+            },
+            {
+              "word": "抱怨",
+              "meaning": ""
+            },
+            {
+              "word": "倾听",
+              "meaning": ""
+            },
+            {
+              "word": "探望",
+              "meaning": ""
+            },
+            {
+              "word": "照顾",
+              "meaning": ""
+            },
+            {
+              "word": "困难",
+              "meaning": ""
+            },
+            {
+              "word": "阴冷",
+              "meaning": ""
+            },
+            {
+              "word": "自作自受",
+              "meaning": ""
+            },
+            {
+              "word": "湿淋淋",
+              "meaning": ""
+            },
+            {
+              "word": "渔网",
+              "meaning": ""
+            },
+            {
+              "word": "糟糕",
+              "meaning": ""
+            },
+            {
+              "word": "忧虑",
+              "meaning": ""
+            },
+            {
+              "word": "后脑勺",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "金色的鱼钩",
+          "words": []
+        },
+        {
+          "code": "16",
+          "title": "夏天里的成长",
+          "words": [
+            {
+              "word": "活生生",
+              "meaning": ""
+            },
+            {
+              "word": "苔藓",
+              "meaning": ""
+            },
+            {
+              "word": "草坪",
+              "meaning": ""
+            },
+            {
+              "word": "甘蔗",
+              "meaning": ""
+            },
+            {
+              "word": "瀑布",
+              "meaning": ""
+            },
+            {
+              "word": "增加",
+              "meaning": ""
+            },
+            {
+              "word": "缝隙",
+              "meaning": ""
+            },
+            {
+              "word": "软绵绵",
+              "meaning": ""
+            },
+            {
+              "word": "谚语",
+              "meaning": ""
+            },
+            {
+              "word": "农作物",
+              "meaning": ""
+            },
+            {
+              "word": "尽量",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "盼",
+          "words": [
+            {
+              "word": "斗篷",
+              "meaning": ""
+            },
+            {
+              "word": "情况",
+              "meaning": ""
+            },
+            {
+              "word": "袖子",
+              "meaning": ""
+            },
+            {
+              "word": "瓦蓝",
+              "meaning": ""
+            },
+            {
+              "word": "衣柜",
+              "meaning": ""
+            },
+            {
+              "word": "预报",
+              "meaning": ""
+            },
+            {
+              "word": "喧闹",
+              "meaning": ""
+            },
+            {
+              "word": "遮盖",
+              "meaning": ""
+            },
+            {
+              "word": "讲座",
+              "meaning": ""
+            },
+            {
+              "word": "酱油",
+              "meaning": ""
+            },
+            {
+              "word": "逗引",
+              "meaning": ""
+            },
+            {
+              "word": "嘴唇",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "古诗三首",
+          "words": []
+        },
+        {
+          "code": "19",
+          "title": "只有一个地球",
+          "words": [
+            {
+              "word": "晶莹",
+              "meaning": ""
+            },
+            {
+              "word": "摇篮",
+              "meaning": ""
+            },
+            {
+              "word": "壮观",
+              "meaning": ""
+            },
+            {
+              "word": "和蔼",
+              "meaning": ""
+            },
+            {
+              "word": "资源",
+              "meaning": ""
+            },
+            {
+              "word": "有限",
+              "meaning": ""
+            },
+            {
+              "word": "矿产",
+              "meaning": ""
+            },
+            {
+              "word": "无私",
+              "meaning": ""
+            },
+            {
+              "word": "慷慨",
+              "meaning": ""
+            },
+            {
+              "word": "节制",
+              "meaning": ""
+            },
+            {
+              "word": "枯竭",
+              "meaning": ""
+            },
+            {
+              "word": "贡献",
+              "meaning": ""
+            },
+            {
+              "word": "毁坏",
+              "meaning": ""
+            },
+            {
+              "word": "滥用",
+              "meaning": ""
+            },
+            {
+              "word": "生态",
+              "meaning": ""
+            },
+            {
+              "word": "设想",
+              "meaning": ""
+            },
+            {
+              "word": "例如",
+              "meaning": ""
+            },
+            {
+              "word": "基地",
+              "meaning": ""
+            },
+            {
+              "word": "目睹",
+              "meaning": ""
+            },
+            {
+              "word": "子孙",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "青山不老",
+          "words": []
+        },
+        {
+          "code": "21",
+          "title": "三黑和土地",
+          "words": []
+        },
+        {
+          "code": "22",
+          "title": "文言文二则",
+          "words": []
+        },
+        {
+          "code": "23",
+          "title": "月光曲",
+          "words": [
+            {
+              "word": "谱写",
+              "meaning": ""
+            },
+            {
+              "word": "钢琴",
+              "meaning": ""
+            },
+            {
+              "word": "幽静",
+              "meaning": ""
+            },
+            {
+              "word": "断断续续",
+              "meaning": ""
+            },
+            {
+              "word": "茅屋",
+              "meaning": ""
+            },
+            {
+              "word": "失明",
+              "meaning": ""
+            },
+            {
+              "word": "纯熟",
+              "meaning": ""
+            },
+            {
+              "word": "清幽",
+              "meaning": ""
+            },
+            {
+              "word": "琴键",
+              "meaning": ""
+            },
+            {
+              "word": "景象",
+              "meaning": ""
+            },
+            {
+              "word": "陶醉",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "24",
+          "title": "京剧趣谈",
+          "words": []
+        },
+        {
+          "code": "25",
+          "title": "少年闰土",
+          "words": [
+            {
+              "word": "一望无际",
+              "meaning": ""
+            },
+            {
+              "word": "家景",
+              "meaning": ""
+            },
+            {
+              "word": "郑重",
+              "meaning": ""
+            },
+            {
+              "word": "供品",
+              "meaning": ""
+            },
+            {
+              "word": "祭器",
+              "meaning": ""
+            },
+            {
+              "word": "讲究",
+              "meaning": ""
+            },
+            {
+              "word": "盼望",
+              "meaning": ""
+            },
+            {
+              "word": "厨房",
+              "meaning": ""
+            },
+            {
+              "word": "毡帽",
+              "meaning": ""
+            },
+            {
+              "word": "项圈",
+              "meaning": ""
+            },
+            {
+              "word": "刺猬",
+              "meaning": ""
+            },
+            {
+              "word": "伶俐",
+              "meaning": ""
+            },
+            {
+              "word": "经历",
+              "meaning": ""
+            },
+            {
+              "word": "潮汛",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "26",
+          "title": "好的故事",
+          "words": [
+            {
+              "word": "预告",
+              "meaning": ""
+            },
+            {
+              "word": "烟雾",
+              "meaning": ""
+            },
+            {
+              "word": "昏沉",
+              "meaning": ""
+            },
+            {
+              "word": "错综",
+              "meaning": ""
+            },
+            {
+              "word": "澄碧",
+              "meaning": ""
+            },
+            {
+              "word": "荡漾",
+              "meaning": ""
+            },
+            {
+              "word": "解散",
+              "meaning": ""
+            },
+            {
+              "word": "退缩",
+              "meaning": ""
+            },
+            {
+              "word": "瘦削",
+              "meaning": ""
+            },
+            {
+              "word": "浮动",
+              "meaning": ""
+            },
+            {
+              "word": "瞬间",
+              "meaning": ""
+            },
+            {
+              "word": "凝视",
+              "meaning": ""
+            },
+            {
+              "word": "骤然",
+              "meaning": ""
+            },
+            {
+              "word": "凌乱",
+              "meaning": ""
+            },
+            {
+              "word": "陡然",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "27",
+          "title": "我的伯父鲁迅先生",
+          "words": []
+        },
+        {
+          "code": "28",
+          "title": "有的人",
+          "words": []
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "english",
+        "name": "英语",
+        "sort": 2
+      },
+      "edition": {
+        "code": "pep-grade3",
+        "name": "人教版PEP（三年级起点）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 6,
+        "term": "上",
+        "title": "六年级上册",
+        "sort": 61
+      },
+      "lessons": [
+        {
+          "code": "u1",
+          "title": "Unit 1 How can I get there?",
+          "words": [
+            {
+              "word": "science",
+              "meaning": "科学"
+            },
+            {
+              "word": "museum",
+              "meaning": "博物馆"
+            },
+            {
+              "word": "post office",
+              "meaning": "邮局"
+            },
+            {
+              "word": "bookstore",
+              "meaning": "书店"
+            },
+            {
+              "word": "cinema",
+              "meaning": "电影院"
+            },
+            {
+              "word": "hospital",
+              "meaning": "医院"
+            },
+            {
+              "word": "crossing",
+              "meaning": "十字路口"
+            },
+            {
+              "word": "turn",
+              "meaning": "转弯"
+            },
+            {
+              "word": "left",
+              "meaning": "左"
+            },
+            {
+              "word": "straight",
+              "meaning": "笔直地"
+            },
+            {
+              "word": "right",
+              "meaning": "右"
+            },
+            {
+              "word": "ask",
+              "meaning": "问"
+            },
+            {
+              "word": "sir",
+              "meaning": "先生"
+            },
+            {
+              "word": "interesting",
+              "meaning": "有趣的"
+            },
+            {
+              "word": "Italian",
+              "meaning": "意大利的"
+            },
+            {
+              "word": "restaurant",
+              "meaning": "餐馆"
+            },
+            {
+              "word": "pizza",
+              "meaning": "比萨饼"
+            },
+            {
+              "word": "street",
+              "meaning": "大街；街道"
+            },
+            {
+              "word": "get",
+              "meaning": "到达"
+            },
+            {
+              "word": "BDS",
+              "meaning": "北斗卫星导航系统"
+            },
+            {
+              "word": "gave",
+              "meaning": "提供；交给"
+            },
+            {
+              "word": "feature",
+              "meaning": "特点"
+            },
+            {
+              "word": "follow",
+              "meaning": "跟着"
+            },
+            {
+              "word": "far",
+              "meaning": "远的"
+            },
+            {
+              "word": "tell",
+              "meaning": "告诉"
+            }
+          ]
+        },
+        {
+          "code": "u2",
+          "title": "Unit 2 Ways to go to school",
+          "words": [
+            {
+              "word": "on foot",
+              "meaning": "步行"
+            },
+            {
+              "word": "by",
+              "meaning": "乘"
+            },
+            {
+              "word": "bus",
+              "meaning": "公共汽车"
+            },
+            {
+              "word": "plane",
+              "meaning": "飞机"
+            },
+            {
+              "word": "taxi",
+              "meaning": "出租汽车"
+            },
+            {
+              "word": "ship",
+              "meaning": "船"
+            },
+            {
+              "word": "subway",
+              "meaning": "地铁"
+            },
+            {
+              "word": "train",
+              "meaning": "火车"
+            },
+            {
+              "word": "slow",
+              "meaning": "慢的"
+            },
+            {
+              "word": "down",
+              "meaning": "降低"
+            },
+            {
+              "word": "slow down",
+              "meaning": "慢下来"
+            },
+            {
+              "word": "stop",
+              "meaning": "停下"
+            },
+            {
+              "word": "Mrs",
+              "meaning": "夫人"
+            },
+            {
+              "word": "early",
+              "meaning": "早到的"
+            },
+            {
+              "word": "helmet",
+              "meaning": "头盔"
+            },
+            {
+              "word": "must",
+              "meaning": "必须"
+            },
+            {
+              "word": "wear",
+              "meaning": "戴"
+            },
+            {
+              "word": "attention",
+              "meaning": "注意"
+            },
+            {
+              "word": "pay attention to",
+              "meaning": "注意"
+            },
+            {
+              "word": "traffic",
+              "meaning": "交通"
+            },
+            {
+              "word": "traffic lights",
+              "meaning": "交通信号灯"
+            },
+            {
+              "word": "Munich",
+              "meaning": "慕尼黑"
+            },
+            {
+              "word": "Germany",
+              "meaning": "德国"
+            },
+            {
+              "word": "Alaska",
+              "meaning": "阿拉斯加州"
+            },
+            {
+              "word": "sled",
+              "meaning": "雪橇"
+            },
+            {
+              "word": "fast",
+              "meaning": "快"
+            },
+            {
+              "word": "ferry",
+              "meaning": "轮渡"
+            },
+            {
+              "word": "Papa Westray",
+              "meaning": "帕帕韦斯特雷岛"
+            },
+            {
+              "word": "Scotland",
+              "meaning": "苏格兰"
+            }
+          ]
+        },
+        {
+          "code": "u3",
+          "title": "Unit 3 My weekend plan",
+          "words": [
+            {
+              "word": "visit",
+              "meaning": "拜访"
+            },
+            {
+              "word": "film",
+              "meaning": "电影"
+            },
+            {
+              "word": "see a film",
+              "meaning": "看电影"
+            },
+            {
+              "word": "trip",
+              "meaning": "旅行"
+            },
+            {
+              "word": "take a trip",
+              "meaning": "去旅行"
+            },
+            {
+              "word": "supermarket",
+              "meaning": "超市"
+            },
+            {
+              "word": "evening",
+              "meaning": "晚上；傍晚"
+            },
+            {
+              "word": "tonight",
+              "meaning": "在今晚"
+            },
+            {
+              "word": "tomorrow",
+              "meaning": "明天"
+            },
+            {
+              "word": "next week",
+              "meaning": "下周"
+            },
+            {
+              "word": "dictionary",
+              "meaning": "词典"
+            },
+            {
+              "word": "comic",
+              "meaning": "滑稽的"
+            },
+            {
+              "word": "comic book",
+              "meaning": "连环画册"
+            },
+            {
+              "word": "word",
+              "meaning": "单词"
+            },
+            {
+              "word": "word book",
+              "meaning": "单词书"
+            },
+            {
+              "word": "postcard",
+              "meaning": "明信片"
+            },
+            {
+              "word": "lesson",
+              "meaning": "课"
+            },
+            {
+              "word": "space",
+              "meaning": "太空"
+            },
+            {
+              "word": "travel",
+              "meaning": "旅行"
+            },
+            {
+              "word": "half",
+              "meaning": "一半"
+            },
+            {
+              "word": "price",
+              "meaning": "价格"
+            },
+            {
+              "word": "Mid-Autumn Festival",
+              "meaning": "中秋节"
+            },
+            {
+              "word": "together",
+              "meaning": "一起"
+            },
+            {
+              "word": "get together",
+              "meaning": "聚会"
+            },
+            {
+              "word": "mooncake",
+              "meaning": "月饼"
+            },
+            {
+              "word": "poem",
+              "meaning": "诗"
+            },
+            {
+              "word": "moon",
+              "meaning": "月亮"
+            }
+          ]
+        },
+        {
+          "code": "u4",
+          "title": "Unit 4 I have a pen pal",
+          "words": [
+            {
+              "word": "studies",
+              "meaning": "学习"
+            },
+            {
+              "word": "puzzle",
+              "meaning": "谜"
+            },
+            {
+              "word": "hiking",
+              "meaning": "远足"
+            },
+            {
+              "word": "pen pal",
+              "meaning": "笔友"
+            },
+            {
+              "word": "hobby",
+              "meaning": "业余爱好"
+            },
+            {
+              "word": "jasmine",
+              "meaning": "茉莉"
+            },
+            {
+              "word": "idea",
+              "meaning": "想法；主意"
+            },
+            {
+              "word": "Canberra",
+              "meaning": "堪培拉"
+            },
+            {
+              "word": "amazing",
+              "meaning": "令人惊奇的"
+            },
+            {
+              "word": "shall",
+              "meaning": "表示征求意见"
+            },
+            {
+              "word": "goal",
+              "meaning": "射门"
+            },
+            {
+              "word": "join",
+              "meaning": "加入"
+            },
+            {
+              "word": "club",
+              "meaning": "俱乐部"
+            },
+            {
+              "word": "share",
+              "meaning": "分享"
+            }
+          ]
+        },
+        {
+          "code": "u5",
+          "title": "Unit 5 What does he do?",
+          "words": [
+            {
+              "word": "factory",
+              "meaning": "工厂"
+            },
+            {
+              "word": "worker",
+              "meaning": "工人"
+            },
+            {
+              "word": "postman",
+              "meaning": "邮递员"
+            },
+            {
+              "word": "businessman",
+              "meaning": "商人；企业家"
+            },
+            {
+              "word": "police officer",
+              "meaning": "警察"
+            },
+            {
+              "word": "fisherman",
+              "meaning": "渔民"
+            },
+            {
+              "word": "scientist",
+              "meaning": "科学家"
+            },
+            {
+              "word": "pilot",
+              "meaning": "飞行员"
+            },
+            {
+              "word": "coach",
+              "meaning": "教练"
+            },
+            {
+              "word": "country",
+              "meaning": "国家"
+            },
+            {
+              "word": "head teacher",
+              "meaning": "校长"
+            },
+            {
+              "word": "sea",
+              "meaning": "大海"
+            },
+            {
+              "word": "stay",
+              "meaning": "保持"
+            },
+            {
+              "word": "university",
+              "meaning": "大学"
+            },
+            {
+              "word": "gym",
+              "meaning": "体育馆"
+            },
+            {
+              "word": "if",
+              "meaning": "如果"
+            },
+            {
+              "word": "reporter",
+              "meaning": "记者"
+            },
+            {
+              "word": "use",
+              "meaning": "使用"
+            },
+            {
+              "word": "type",
+              "meaning": "打字"
+            },
+            {
+              "word": "quickly",
+              "meaning": "迅速地"
+            },
+            {
+              "word": "secretary",
+              "meaning": "秘书"
+            }
+          ]
+        },
+        {
+          "code": "u6",
+          "title": "Unit 6 How do you feel?",
+          "words": [
+            {
+              "word": "angry",
+              "meaning": "生气的"
+            },
+            {
+              "word": "afraid",
+              "meaning": "害怕"
+            },
+            {
+              "word": "sad",
+              "meaning": "难过的"
+            },
+            {
+              "word": "worried",
+              "meaning": "担心的；发愁的"
+            },
+            {
+              "word": "happy",
+              "meaning": "高兴的"
+            },
+            {
+              "word": "see a doctor",
+              "meaning": "看病"
+            },
+            {
+              "word": "wear",
+              "meaning": "穿"
+            },
+            {
+              "word": "more",
+              "meaning": "更多的"
+            },
+            {
+              "word": "deep",
+              "meaning": "深的"
+            },
+            {
+              "word": "breath",
+              "meaning": "呼吸"
+            },
+            {
+              "word": "take a deep breath",
+              "meaning": "深深吸一口气"
+            },
+            {
+              "word": "count",
+              "meaning": "数数"
+            },
+            {
+              "word": "count to ten",
+              "meaning": "数到十"
+            },
+            {
+              "word": "chase",
+              "meaning": "追赶"
+            },
+            {
+              "word": "mice",
+              "meaning": "老鼠"
+            },
+            {
+              "word": "bad",
+              "meaning": "坏的"
+            },
+            {
+              "word": "hurt",
+              "meaning": "受伤"
+            },
+            {
+              "word": "ill",
+              "meaning": "有病；不舒服"
+            },
+            {
+              "word": "wrong",
+              "meaning": "有毛病"
+            },
+            {
+              "word": "should",
+              "meaning": "应该"
+            },
+            {
+              "word": "feel",
+              "meaning": "觉得；感到"
+            },
+            {
+              "word": "well",
+              "meaning": "健康；身体好"
+            },
+            {
+              "word": "sit",
+              "meaning": "坐"
+            },
+            {
+              "word": "grass",
+              "meaning": "草坪"
+            },
+            {
+              "word": "hear",
+              "meaning": "听见"
+            },
+            {
+              "word": "ant",
+              "meaning": "蚂蚁"
+            },
+            {
+              "word": "worry",
+              "meaning": "担心；担忧"
+            },
+            {
+              "word": "stuck",
+              "meaning": "陷住；无法移动"
+            },
+            {
+              "word": "mud",
+              "meaning": "泥"
+            },
+            {
+              "word": "pull",
+              "meaning": "拉；拽"
+            },
+            {
+              "word": "everyone",
+              "meaning": "每人"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

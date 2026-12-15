@@ -28,6 +28,7 @@ public class ContentService {
                 FROM practice_word w
                 JOIN practice_unit u ON u.id = w.unit_id
                 LEFT JOIN practice_knowledge k ON k.code = w.knowledge_code
+                WHERE u.name <> '按课听写'
                 ORDER BY u.sort_order, w.sort_order, w.id
                 """).query(CatalogWord.class).list();
     }

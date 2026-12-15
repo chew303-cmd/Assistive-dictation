@@ -57,6 +57,9 @@ CREATE TABLE IF NOT EXISTS practice_session (
     created_at DATETIME(3) NOT NULL,
     completed_at DATETIME(3),
     source_session_id BIGINT UNIQUE,
+    lesson_id BIGINT NULL,
+    textbook_label VARCHAR(200) NULL,
+    answer_mode VARCHAR(16) NULL,
     INDEX idx_user_status_date (user_id, status, created_at),
     FOREIGN KEY (user_id) REFERENCES sys_user(id),
     FOREIGN KEY (unit_id) REFERENCES practice_unit(id),
@@ -118,4 +121,91 @@ CREATE TABLE IF NOT EXISTS device_binding (
     bound_at DATETIME(3) NOT NULL,
     UNIQUE KEY uk_device_binding_user (user_id),
     FOREIGN KEY (user_id) REFERENCES sys_user(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS textbook_subject (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    code VARCHAR(32) NOT NULL UNIQUE,
+    name VARCHAR(40) NOT NULL,
+    sort_order INT NOT NULL
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS textbook_edition (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    subject_id BIGINT NOT NULL,
+    code VARCHAR(64) NOT NULL UNIQUE,
+    name VARCHAR(80) NOT NULL,
+    sort_order INT NOT NULL,
+    FOREIGN KEY (subject_id) REFERENCES textbook_subject(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS textbook_volume (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    edition_id BIGINT NOT NULL,
+    grade INT NOT NULL,
+    term VARCHAR(8) NOT NULL,
+    title VARCHAR(80) NOT NULL,
+    sort_order INT NOT NULL,
+    verified BOOLEAN NOT NULL DEFAULT FALSE,
+    UNIQUE KEY uk_edition_grade_term (edition_id, grade, term),
+    FOREIGN KEY (edition_id) REFERENCES textbook_edition(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS textbook_lesson (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    volume_id BIGINT NOT NULL,
+    code VARCHAR(32) NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    sort_order INT NOT NULL,
+    verified BOOLEAN NOT NULL DEFAULT FALSE,
+    source_note VARCHAR(255) NOT NULL DEFAULT '',
+    UNIQUE KEY uk_volume_lesson (volume_id, code),
+    FOREIGN KEY (volume_id) REFERENCES textbook_volume(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS textbook_word (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    lesson_id BIGINT NOT NULL,
+    word VARCHAR(64) NOT NULL,
+    meaning VARCHAR(160) NOT NULL DEFAULT '',
+    sort_order INT NOT NULL,
+    verified BOOLEAN NOT NULL DEFAULT FALSE,
+    INDEX idx_lesson_word (lesson_id, sort_order),
+    FOREIGN KEY (lesson_id) REFERENCES textbook_lesson(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS lesson_task (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    user_id BIGINT NOT NULL,
+    device_id VARCHAR(128) NOT NULL,
+    lesson_id BIGINT NOT NULL,
+    session_id BIGINT NULL,
+    subject_code VARCHAR(32) NOT NULL,
+    mode VARCHAR(16) NOT NULL,
+    status VARCHAR(16) NOT NULL,
+    current_index INT NOT NULL DEFAULT 0,
+    played_count INT NOT NULL DEFAULT 0,
+    command VARCHAR(16) NOT NULL DEFAULT 'NONE',
+    textbook_label VARCHAR(200) NOT NULL,
+    created_at DATETIME(3) NOT NULL,
+    updated_at DATETIME(3) NOT NULL,
+    started_at DATETIME(3) NULL,
+    finished_at DATETIME(3) NULL,
+    INDEX idx_lesson_task_device (device_id, status),
+    INDEX idx_lesson_task_user (user_id, created_at),
+    FOREIGN KEY (user_id) REFERENCES sys_user(id),
+    FOREIGN KEY (lesson_id) REFERENCES textbook_lesson(id)
+) CHARACTER SET utf8mb4;
+
+CREATE TABLE IF NOT EXISTS grading_sheet (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    task_id BIGINT NOT NULL UNIQUE,
+    session_id BIGINT NULL,
+    user_id BIGINT NOT NULL,
+    lesson_id BIGINT NOT NULL,
+    status VARCHAR(24) NOT NULL DEFAULT 'AWAITING_PHOTO',
+    created_at DATETIME(3) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES sys_user(id),
+    FOREIGN KEY (lesson_id) REFERENCES textbook_lesson(id),
+    FOREIGN KEY (task_id) REFERENCES lesson_task(id)
 ) CHARACTER SET utf8mb4;
