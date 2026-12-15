@@ -97,11 +97,11 @@ cd backend
 
 ```powershell
 $env:ASSISTIVE_VISION_BASE_URL = 'https://open.bigmodel.cn/api/paas/v4'
-$env:ASSISTIVE_VISION_MODEL = 'glm-4v-flash'
+$env:ASSISTIVE_VISION_MODEL = 'glm-4.1v-thinking-flash'
 $env:ASSISTIVE_VISION_API_KEY = '你的视觉模型密钥'
 ```
 
-默认就是上面的智谱地址和 `glm-4v-flash`。这个免费模型不接受本地图片的 base64，一次只收一张。要直接传手机照片，把模型换成支持 data URL 的视觉模型即可，代码不用改。原图写在 `data/grading-photos/`，已忽略，不进 git。自己试一张图：
+默认就是上面的智谱地址和 `glm-4.1v-thinking-flash`，超时 90 秒。实测 `glm-4v-flash` 会把错字改成它认为对的词，不适合批改。提示词只告诉模型有几处，不把标准答案发给它，避免它按词表重排。原图写在 `data/grading-photos/`，已忽略，不进 git。自己试一张图：
 
 ```powershell
 python scripts\vision_smoke.py --image scripts\samples\yuwen-handwriting.png --words 绿毯,线条,柔美

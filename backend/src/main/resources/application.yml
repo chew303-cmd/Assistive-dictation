@@ -29,13 +29,14 @@ device:
   password: ${ASSISTIVE_DEVICE_USER_PASSWORD:}
   unit-id: ${ASSISTIVE_DEVICE_UNIT_ID:1}
 
-# 手写识别。默认是智谱 GLM-4V-Flash 的 OpenAI 兼容地址。key 留空时网页会提示去配置，测试可把 mode 设为 fake。
+# 手写识别。默认是智谱 glm-4.1v-thinking-flash。glm-4v-flash 会把错字改对，不适合批改。
+# key 留空时网页会提示去配置，测试可把 mode 设为 fake。
 assistive:
   vision:
     base-url: ${ASSISTIVE_VISION_BASE_URL:https://open.bigmodel.cn/api/paas/v4}
-    model: ${ASSISTIVE_VISION_MODEL:glm-4v-flash}
+    model: ${ASSISTIVE_VISION_MODEL:glm-4.1v-thinking-flash}
     api-key: ${ASSISTIVE_VISION_API_KEY:}
-    timeout-seconds: ${ASSISTIVE_VISION_TIMEOUT:60}
+    timeout-seconds: ${ASSISTIVE_VISION_TIMEOUT:90}
     mode: ${ASSISTIVE_VISION_MODE:live}
   grading:
     directory: ${ASSISTIVE_GRADING_DIR:data/grading-photos}

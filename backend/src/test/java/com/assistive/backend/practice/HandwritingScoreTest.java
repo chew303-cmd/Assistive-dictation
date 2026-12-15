@@ -37,6 +37,24 @@ class HandwritingScoreTest {
     }
 
     @Test
+    void visionJsonAcceptsThinkingWrappersAndSingleQuotes() {
+        assertEquals(List.of("线糸", "柔美"), VisionJson.writings(
+                "<|begin_of_box|>{\"writings\":[\"线糸\",\"柔美\"]}<|end_of_box|>", 2));
+        assertEquals(List.of("science"), VisionJson.writings(
+                "```json\n{\"writings\":[\"science\"]}\n```", 1));
+        assertEquals(List.of("science", "musem", "hospital"), VisionJson.writings(
+                "{\"writings\": ['science', 'musem', 'hospital']}", 3));
+        assertEquals(List.of("线糸"), VisionJson.writings(
+                "<think>词表上是线条，我先对齐 {\"writings\":[\"线条\"]}</think>\n{\"writings\":[\"线糸\"]}", 1));
+        String prompt = OpenAiVisionRecognizer.prompt(3);
+        assertTrue(prompt.contains("不要纠正"));
+        assertTrue(prompt.contains("从上到下"));
+        assertTrue(prompt.contains("3"));
+        assertFalse(prompt.contains("绿毯"));
+        assertFalse(prompt.contains("线条"));
+    }
+
+    @Test
     void missingKeyTellsTheUserWhatToSet() {
         VisionProperties properties = new VisionProperties();
         properties.setApiKey("");
