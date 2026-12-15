@@ -135,6 +135,14 @@ python scripts\sync_dictation_round.py
 
 补练用 `python scripts/remedial_round.py`。它走一轮包含三类错因的短词表，结束后核对补练播报、作答记录和学习报告。`--offline` 确认后端不可达时听写仍能结束，并且不进入补练。
 
+假的小智客户端连真实后端（不接麦克风，也不打开 `dictation.enabled`）：
+
+```powershell
+python scripts\simulate_device_e2e.py
+```
+
+脚本自己拉起后端（`SPRING_PROFILES_ACTIVE=local`）和语音服务。语音服务改用假的语音活动检测、识别、合成和大模型，客户端按小智协议发 `listen/detect` 文本。覆盖：开始听写、答对、三种错因、重听、含糊话和闲聊不交给大模型报词、结束后补练、绑定到测试孩子再解绑回 `device-demo`，以及作答记录、诊断报告、补救推荐、`/api/practice/error-model`。数据库要先能连上。令牌仍用环境变量，默认和后端测试同一套。8000 上如果已经有语音服务，脚本会停下来，避免连到还在用云端语音的进程。真机还要听的步骤在 `docs/真机验证清单.md`。
+
 预留方案仍用 `enable_text_inject` 为 `true` 时的 `python scripts\e2e_dictation.py`。现行同步不要靠那个脚本。
 
 ## 测试

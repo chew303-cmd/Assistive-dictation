@@ -82,13 +82,22 @@ env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy -u al
 
 现行方案会把报词、作答、重听、结束同步到网页后端（`POST /api/device/dictation/sessions` 和 `/answers`、`/finish`，过程事件走原来的 `/api/device/events`）。地址和令牌写在 `dictation.backend_url`、`dictation.device_token`，或环境变量 `ASSISTIVE_BACKEND_URL`、`ASSISTIVE_DEVICE_TOKEN`。示例配置只有占位符。没配、后端没开、超时或令牌不对时，听写照常播报，JSONL 照常写。设备令牌只证明这是语音服务。作答记到哪个账号，看连接请求头 `device-id`（语音服务记在 `conn.device_id`，OTA 日志写「OTA请求设备ID」，听写 JSONL 的字段是 `device`）有没有在网页「设备绑定」里绑到孩子账号：绑定了就记在那个账号下，没绑定仍记在 `device-demo`。网页作答记录里来源是「设备」。同步运行副本时不要覆盖 `data/.config.yaml`。
 
-## 5. 已知问题（当前卡点，详见 docs/项目进度汇报.md）
+## 5. 不接真机的模拟联调
 
-真机首测（会话 4e600656）暴露 4 个听写问题待修：
-1. 听写中聊天式/含糊语句绕过状态机被 LLM 自由发挥（未判定/未推进/未落日志）
-2. 过程 JSONL 缺事件（answer/word_played/结束大量缺失）
-3. repeat 报错词（状态机与语音进度错位）
-4. 结束不报分数；无会话时误触发"听写结束"播报
+仓库里的 `server/` 就是要跑的语音服务。下面这条命令用假客户端走现行听写，并连真实后端和数据库。不要把 `dictation.enabled` 设成 `true`。
+
+```bash
+python scripts/simulate_device_e2e.py
+```
+
+- 数据库要先能连上（库名默认 `mindlink`，账号可用环境变量改）
+- 后端没开时脚本会拉起，并设置 `SPRING_PROFILES_ACTIVE=local`
+- 语音服务由脚本拉起，VAD / ASR / TTS / LLM 换成假实现，不下载语音模型，也不访问云端合成
+- 8000 已被占用时脚本直接停，避免连到另一套还在用云端语音的进程
+- 临时配置写在 git 忽略的 `server/data/.config.yaml`，跑完如果原来有这份文件会放回去
+- 真机上还要听的每一步见 `docs/真机验证清单.md`
+
+真机首测（会话 4e600656）暴露的 4 个问题已在代码里修过（听写中被大模型绕过、过程日志缺事件、重听报错词、结束不报分数）。模拟联调会再走一遍。喇叭里听起来是否自然，仍要真机确认。
 
 ## 6. 红线（违反会出事故）
 
