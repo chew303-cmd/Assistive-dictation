@@ -1793,6 +1793,4549 @@
           ]
         }
       ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 5,
+        "term": "上",
+        "title": "五年级上册",
+        "sort": 51
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "白鹭",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "精巧",
+              "meaning": ""
+            },
+            {
+              "word": "配合",
+              "meaning": ""
+            },
+            {
+              "word": "身段",
+              "meaning": ""
+            },
+            {
+              "word": "适宜",
+              "meaning": ""
+            },
+            {
+              "word": "白鹤",
+              "meaning": ""
+            },
+            {
+              "word": "生硬",
+              "meaning": ""
+            },
+            {
+              "word": "寻常",
+              "meaning": ""
+            },
+            {
+              "word": "忘却",
+              "meaning": ""
+            },
+            {
+              "word": "镜匣",
+              "meaning": ""
+            },
+            {
+              "word": "孤独",
+              "meaning": ""
+            },
+            {
+              "word": "悠然",
+              "meaning": ""
+            },
+            {
+              "word": "黄昏",
+              "meaning": ""
+            },
+            {
+              "word": "恩惠",
+              "meaning": ""
+            },
+            {
+              "word": "美中不足",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "落花生",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "播种",
+              "meaning": ""
+            },
+            {
+              "word": "浇水",
+              "meaning": ""
+            },
+            {
+              "word": "吩咐",
+              "meaning": ""
+            },
+            {
+              "word": "榨油",
+              "meaning": ""
+            },
+            {
+              "word": "爱慕",
+              "meaning": ""
+            },
+            {
+              "word": "体面",
+              "meaning": ""
+            },
+            {
+              "word": "深夜",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "桂花雨",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "桂花",
+              "meaning": ""
+            },
+            {
+              "word": "懂得",
+              "meaning": ""
+            },
+            {
+              "word": "糕饼",
+              "meaning": ""
+            },
+            {
+              "word": "茶叶",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "title": "珍珠鸟",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "05",
+          "title": "搭石",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "汛期",
+              "meaning": ""
+            },
+            {
+              "word": "山洪",
+              "meaning": ""
+            },
+            {
+              "word": "暴发",
+              "meaning": ""
+            },
+            {
+              "word": "间隔",
+              "meaning": ""
+            },
+            {
+              "word": "唯独",
+              "meaning": ""
+            },
+            {
+              "word": "懒惰",
+              "meaning": ""
+            },
+            {
+              "word": "平稳",
+              "meaning": ""
+            },
+            {
+              "word": "保持",
+              "meaning": ""
+            },
+            {
+              "word": "平衡",
+              "meaning": ""
+            },
+            {
+              "word": "协调",
+              "meaning": ""
+            },
+            {
+              "word": "美感",
+              "meaning": ""
+            },
+            {
+              "word": "示意",
+              "meaning": ""
+            },
+            {
+              "word": "家常",
+              "meaning": ""
+            },
+            {
+              "word": "假如",
+              "meaning": ""
+            },
+            {
+              "word": "理所当然",
+              "meaning": ""
+            },
+            {
+              "word": "联结",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "将相和",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "无价之宝",
+              "meaning": ""
+            },
+            {
+              "word": "召集",
+              "meaning": ""
+            },
+            {
+              "word": "大臣",
+              "meaning": ""
+            },
+            {
+              "word": "商议",
+              "meaning": ""
+            },
+            {
+              "word": "解决",
+              "meaning": ""
+            },
+            {
+              "word": "完好无缺",
+              "meaning": ""
+            },
+            {
+              "word": "称赞",
+              "meaning": ""
+            },
+            {
+              "word": "商量",
+              "meaning": ""
+            },
+            {
+              "word": "允诺",
+              "meaning": ""
+            },
+            {
+              "word": "典礼",
+              "meaning": ""
+            },
+            {
+              "word": "得罪",
+              "meaning": ""
+            },
+            {
+              "word": "胆怯",
+              "meaning": ""
+            },
+            {
+              "word": "示弱",
+              "meaning": ""
+            },
+            {
+              "word": "拒绝",
+              "meaning": ""
+            },
+            {
+              "word": "职位",
+              "meaning": ""
+            },
+            {
+              "word": "同心协力",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "什么比猎豹的速度更快",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "猎豹",
+              "meaning": ""
+            },
+            {
+              "word": "冠军",
+              "meaning": ""
+            },
+            {
+              "word": "陆地",
+              "meaning": ""
+            },
+            {
+              "word": "俯冲",
+              "meaning": ""
+            },
+            {
+              "word": "高速公路",
+              "meaning": ""
+            },
+            {
+              "word": "搭乘",
+              "meaning": ""
+            },
+            {
+              "word": "火箭",
+              "meaning": ""
+            },
+            {
+              "word": "发动机",
+              "meaning": ""
+            },
+            {
+              "word": "手电筒",
+              "meaning": ""
+            },
+            {
+              "word": "赤道",
+              "meaning": ""
+            },
+            {
+              "word": "难以置信",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "冀中的地道战",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "侵略",
+              "meaning": ""
+            },
+            {
+              "word": "修筑",
+              "meaning": ""
+            },
+            {
+              "word": "粉碎",
+              "meaning": ""
+            },
+            {
+              "word": "领导",
+              "meaning": ""
+            },
+            {
+              "word": "不计其数",
+              "meaning": ""
+            },
+            {
+              "word": "打击",
+              "meaning": ""
+            },
+            {
+              "word": "坚持",
+              "meaning": ""
+            },
+            {
+              "word": "游击",
+              "meaning": ""
+            },
+            {
+              "word": "隐蔽",
+              "meaning": ""
+            },
+            {
+              "word": "陷坑",
+              "meaning": ""
+            },
+            {
+              "word": "拐弯",
+              "meaning": ""
+            },
+            {
+              "word": "无穷无尽",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "09",
+          "title": "猎人海力布",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "猎物",
+              "meaning": ""
+            },
+            {
+              "word": "酬谢",
+              "meaning": ""
+            },
+            {
+              "word": "珍宝",
+              "meaning": ""
+            },
+            {
+              "word": "叮嘱",
+              "meaning": ""
+            },
+            {
+              "word": "复活",
+              "meaning": ""
+            },
+            {
+              "word": "议论",
+              "meaning": ""
+            },
+            {
+              "word": "崩塌",
+              "meaning": ""
+            },
+            {
+              "word": "搬家",
+              "meaning": ""
+            },
+            {
+              "word": "焦急",
+              "meaning": ""
+            },
+            {
+              "word": "发誓",
+              "meaning": ""
+            },
+            {
+              "word": "千真万确",
+              "meaning": ""
+            },
+            {
+              "word": "谎话",
+              "meaning": ""
+            },
+            {
+              "word": "迟延",
+              "meaning": ""
+            },
+            {
+              "word": "镇定",
+              "meaning": ""
+            },
+            {
+              "word": "后悔",
+              "meaning": ""
+            },
+            {
+              "word": "悲痛",
+              "meaning": ""
+            },
+            {
+              "word": "震天动地",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "牛郎织女（一）",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "嫂子",
+              "meaning": ""
+            },
+            {
+              "word": "剩饭",
+              "meaning": ""
+            },
+            {
+              "word": "床铺",
+              "meaning": ""
+            },
+            {
+              "word": "亲密",
+              "meaning": ""
+            },
+            {
+              "word": "笑嘻嘻",
+              "meaning": ""
+            },
+            {
+              "word": "成家立业",
+              "meaning": ""
+            },
+            {
+              "word": "好歹",
+              "meaning": ""
+            },
+            {
+              "word": "稀罕",
+              "meaning": ""
+            },
+            {
+              "word": "妻子",
+              "meaning": ""
+            },
+            {
+              "word": "晚霞",
+              "meaning": ""
+            },
+            {
+              "word": "一辈子",
+              "meaning": ""
+            },
+            {
+              "word": "结婚",
+              "meaning": ""
+            },
+            {
+              "word": "相依为命",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "牛郎织女（二）",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "12",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版五年级上册（后记2019年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "祭",
+              "meaning": ""
+            },
+            {
+              "word": "乃",
+              "meaning": ""
+            },
+            {
+              "word": "熏",
+              "meaning": ""
+            },
+            {
+              "word": "杭",
+              "meaning": ""
+            },
+            {
+              "word": "亥",
+              "meaning": ""
+            },
+            {
+              "word": "恃",
+              "meaning": ""
+            },
+            {
+              "word": "哀",
+              "meaning": ""
+            },
+            {
+              "word": "拘",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": "少年中国说（节选）",
+          "note": "补充，待核对。来自统编版五年级上册（后记2019年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "泻",
+              "meaning": ""
+            },
+            {
+              "word": "潜",
+              "meaning": ""
+            },
+            {
+              "word": "试",
+              "meaning": ""
+            },
+            {
+              "word": "胎",
+              "meaning": ""
+            },
+            {
+              "word": "皇",
+              "meaning": ""
+            },
+            {
+              "word": "履",
+              "meaning": ""
+            },
+            {
+              "word": "疆",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "圆明园的毁灭",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "毁灭",
+              "meaning": ""
+            },
+            {
+              "word": "不可估量",
+              "meaning": ""
+            },
+            {
+              "word": "举世闻名",
+              "meaning": ""
+            },
+            {
+              "word": "众星拱月",
+              "meaning": ""
+            },
+            {
+              "word": "金碧辉煌",
+              "meaning": ""
+            },
+            {
+              "word": "殿堂",
+              "meaning": ""
+            },
+            {
+              "word": "象征",
+              "meaning": ""
+            },
+            {
+              "word": "仿照",
+              "meaning": ""
+            },
+            {
+              "word": "诗情画意",
+              "meaning": ""
+            },
+            {
+              "word": "建筑",
+              "meaning": ""
+            },
+            {
+              "word": "漫游",
+              "meaning": ""
+            },
+            {
+              "word": "天南海北",
+              "meaning": ""
+            },
+            {
+              "word": "饱览",
+              "meaning": ""
+            },
+            {
+              "word": "风景名胜",
+              "meaning": ""
+            },
+            {
+              "word": "境界",
+              "meaning": ""
+            },
+            {
+              "word": "宏伟",
+              "meaning": ""
+            },
+            {
+              "word": "奇珍异宝",
+              "meaning": ""
+            },
+            {
+              "word": "博物馆",
+              "meaning": ""
+            },
+            {
+              "word": "统统",
+              "meaning": ""
+            },
+            {
+              "word": "搬运",
+              "meaning": ""
+            },
+            {
+              "word": "销毁",
+              "meaning": ""
+            },
+            {
+              "word": "罪证",
+              "meaning": ""
+            },
+            {
+              "word": "奉命",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "小岛",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "16",
+          "title": "太阳",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "寸草不生",
+              "meaning": ""
+            },
+            {
+              "word": "摄氏度",
+              "meaning": ""
+            },
+            {
+              "word": "繁殖",
+              "meaning": ""
+            },
+            {
+              "word": "粮食",
+              "meaning": ""
+            },
+            {
+              "word": "煤炭",
+              "meaning": ""
+            },
+            {
+              "word": "飘浮",
+              "meaning": ""
+            },
+            {
+              "word": "地区",
+              "meaning": ""
+            },
+            {
+              "word": "杀菌",
+              "meaning": ""
+            },
+            {
+              "word": "治疗",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "松鼠",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "松鼠",
+              "meaning": ""
+            },
+            {
+              "word": "乖巧",
+              "meaning": ""
+            },
+            {
+              "word": "清秀",
+              "meaning": ""
+            },
+            {
+              "word": "玲珑",
+              "meaning": ""
+            },
+            {
+              "word": "歇凉",
+              "meaning": ""
+            },
+            {
+              "word": "追逐",
+              "meaning": ""
+            },
+            {
+              "word": "警觉",
+              "meaning": ""
+            },
+            {
+              "word": "触动",
+              "meaning": ""
+            },
+            {
+              "word": "光滑",
+              "meaning": ""
+            },
+            {
+              "word": "狭窄",
+              "meaning": ""
+            },
+            {
+              "word": "勉强",
+              "meaning": ""
+            },
+            {
+              "word": "脱落",
+              "meaning": ""
+            },
+            {
+              "word": "梳理",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "慈母情深",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "长篇",
+              "meaning": ""
+            },
+            {
+              "word": "连续",
+              "meaning": ""
+            },
+            {
+              "word": "广播",
+              "meaning": ""
+            },
+            {
+              "word": "铁路",
+              "meaning": ""
+            },
+            {
+              "word": "辞退",
+              "meaning": ""
+            },
+            {
+              "word": "挣钱",
+              "meaning": ""
+            },
+            {
+              "word": "压抑",
+              "meaning": ""
+            },
+            {
+              "word": "潮湿",
+              "meaning": ""
+            },
+            {
+              "word": "忙碌",
+              "meaning": ""
+            },
+            {
+              "word": "阴暗",
+              "meaning": ""
+            },
+            {
+              "word": "酷暑",
+              "meaning": ""
+            },
+            {
+              "word": "炎夏",
+              "meaning": ""
+            },
+            {
+              "word": "噪声",
+              "meaning": ""
+            },
+            {
+              "word": "瘦弱",
+              "meaning": ""
+            },
+            {
+              "word": "脊背",
+              "meaning": ""
+            },
+            {
+              "word": "口罩",
+              "meaning": ""
+            },
+            {
+              "word": "忍心",
+              "meaning": ""
+            },
+            {
+              "word": "机械",
+              "meaning": ""
+            },
+            {
+              "word": "数落",
+              "meaning": ""
+            },
+            {
+              "word": "权利",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "父爱之舟",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "渔船",
+              "meaning": ""
+            },
+            {
+              "word": "报考",
+              "meaning": ""
+            },
+            {
+              "word": "教训",
+              "meaning": ""
+            },
+            {
+              "word": "心疼",
+              "meaning": ""
+            },
+            {
+              "word": "席子",
+              "meaning": ""
+            },
+            {
+              "word": "庙会",
+              "meaning": ""
+            },
+            {
+              "word": "彩排",
+              "meaning": ""
+            },
+            {
+              "word": "糖果",
+              "meaning": ""
+            },
+            {
+              "word": "抽象",
+              "meaning": ""
+            },
+            {
+              "word": "启迪",
+              "meaning": ""
+            },
+            {
+              "word": "毕业",
+              "meaning": ""
+            },
+            {
+              "word": "寄宿",
+              "meaning": ""
+            },
+            {
+              "word": "师范",
+              "meaning": ""
+            },
+            {
+              "word": "路费",
+              "meaning": ""
+            },
+            {
+              "word": "轮换",
+              "meaning": ""
+            },
+            {
+              "word": "领略",
+              "meaning": ""
+            },
+            {
+              "word": "意境",
+              "meaning": ""
+            },
+            {
+              "word": "磨灭",
+              "meaning": ""
+            },
+            {
+              "word": "精致",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "“精彩极了”和“糟糕透了”",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "21",
+          "title": "古诗词三首",
+          "note": "补充，待核对。来自统编版五年级上册（后记2019年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "孙",
+              "meaning": ""
+            },
+            {
+              "word": "泊",
+              "meaning": ""
+            },
+            {
+              "word": "愁",
+              "meaning": ""
+            },
+            {
+              "word": "寺",
+              "meaning": ""
+            },
+            {
+              "word": "畔",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "22",
+          "title": "四季之美",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "黎明",
+              "meaning": ""
+            },
+            {
+              "word": "红晕",
+              "meaning": ""
+            },
+            {
+              "word": "漆黑",
+              "meaning": ""
+            },
+            {
+              "word": "萤火虫",
+              "meaning": ""
+            },
+            {
+              "word": "大雁",
+              "meaning": ""
+            },
+            {
+              "word": "夜幕",
+              "meaning": ""
+            },
+            {
+              "word": "降临",
+              "meaning": ""
+            },
+            {
+              "word": "心旷神怡",
+              "meaning": ""
+            },
+            {
+              "word": "炭火",
+              "meaning": ""
+            },
+            {
+              "word": "火盆",
+              "meaning": ""
+            },
+            {
+              "word": "走廊",
+              "meaning": ""
+            },
+            {
+              "word": "闲逸",
+              "meaning": ""
+            },
+            {
+              "word": "未免",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "title": "鸟的天堂",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "陆续",
+              "meaning": ""
+            },
+            {
+              "word": "白茫茫",
+              "meaning": ""
+            },
+            {
+              "word": "榕树",
+              "meaning": ""
+            },
+            {
+              "word": "纠正",
+              "meaning": ""
+            },
+            {
+              "word": "不可计数",
+              "meaning": ""
+            },
+            {
+              "word": "照耀",
+              "meaning": ""
+            },
+            {
+              "word": "涨潮",
+              "meaning": ""
+            },
+            {
+              "word": "树梢",
+              "meaning": ""
+            },
+            {
+              "word": "应接不暇",
+              "meaning": ""
+            },
+            {
+              "word": "画眉",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "24",
+          "title": "月迹",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "25",
+          "title": "古人谈读书",
+          "note": "补充，待核对。来自统编版五年级上册（后记2019年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "耻",
+              "meaning": ""
+            },
+            {
+              "word": "诲",
+              "meaning": ""
+            },
+            {
+              "word": "谓",
+              "meaning": ""
+            },
+            {
+              "word": "诵",
+              "meaning": ""
+            },
+            {
+              "word": "岂",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "26",
+          "title": "忆读书",
+          "note": "待核对。来自统编版五年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "舅父",
+              "meaning": ""
+            },
+            {
+              "word": "津津有味",
+              "meaning": ""
+            },
+            {
+              "word": "英雄",
+              "meaning": ""
+            },
+            {
+              "word": "无限",
+              "meaning": ""
+            },
+            {
+              "word": "一知半解",
+              "meaning": ""
+            },
+            {
+              "word": "述说",
+              "meaning": ""
+            },
+            {
+              "word": "厌烦",
+              "meaning": ""
+            },
+            {
+              "word": "荒唐",
+              "meaning": ""
+            },
+            {
+              "word": "辛酸",
+              "meaning": ""
+            },
+            {
+              "word": "访问",
+              "meaning": ""
+            },
+            {
+              "word": "书刊",
+              "meaning": ""
+            },
+            {
+              "word": "烦琐",
+              "meaning": ""
+            },
+            {
+              "word": "真情实感",
+              "meaning": ""
+            },
+            {
+              "word": "质朴",
+              "meaning": ""
+            },
+            {
+              "word": "刊物",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "27",
+          "title": "我的“长生果”",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 5,
+        "term": "下",
+        "title": "五年级下册",
+        "sort": 52
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版五年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "昼",
+              "meaning": ""
+            },
+            {
+              "word": "耘",
+              "meaning": ""
+            },
+            {
+              "word": "桑",
+              "meaning": ""
+            },
+            {
+              "word": "晓",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "祖父的园子",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "蝴蝶",
+              "meaning": ""
+            },
+            {
+              "word": "蜻蜓",
+              "meaning": ""
+            },
+            {
+              "word": "蚂蚱",
+              "meaning": ""
+            },
+            {
+              "word": "圆滚滚",
+              "meaning": ""
+            },
+            {
+              "word": "明晃晃",
+              "meaning": ""
+            },
+            {
+              "word": "樱桃",
+              "meaning": ""
+            },
+            {
+              "word": "瞎闹",
+              "meaning": ""
+            },
+            {
+              "word": "锄头",
+              "meaning": ""
+            },
+            {
+              "word": "承认",
+              "meaning": ""
+            },
+            {
+              "word": "随意",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "月是故乡明",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "04",
+          "title": "梅花魂",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "05",
+          "title": "草船借箭",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "妒忌",
+              "meaning": ""
+            },
+            {
+              "word": "委托",
+              "meaning": ""
+            },
+            {
+              "word": "照办",
+              "meaning": ""
+            },
+            {
+              "word": "预计",
+              "meaning": ""
+            },
+            {
+              "word": "紧急",
+              "meaning": ""
+            },
+            {
+              "word": "军令状",
+              "meaning": ""
+            },
+            {
+              "word": "探听",
+              "meaning": ""
+            },
+            {
+              "word": "私自",
+              "meaning": ""
+            },
+            {
+              "word": "布置",
+              "meaning": ""
+            },
+            {
+              "word": "调度",
+              "meaning": ""
+            },
+            {
+              "word": "呐喊",
+              "meaning": ""
+            },
+            {
+              "word": "神机妙算",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "景阳冈",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "半夜三更",
+              "meaning": ""
+            },
+            {
+              "word": "寻思",
+              "meaning": ""
+            },
+            {
+              "word": "耻笑",
+              "meaning": ""
+            },
+            {
+              "word": "胸膛",
+              "meaning": ""
+            },
+            {
+              "word": "武艺",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "猴王出世",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "08",
+          "title": "红楼春趣",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "09",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版五年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "仞",
+              "meaning": ""
+            },
+            {
+              "word": "岳",
+              "meaning": ""
+            },
+            {
+              "word": "摩",
+              "meaning": ""
+            },
+            {
+              "word": "遗",
+              "meaning": ""
+            },
+            {
+              "word": "涕",
+              "meaning": ""
+            },
+            {
+              "word": "巫",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "青山处处埋忠骨",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "拟定",
+              "meaning": ""
+            },
+            {
+              "word": "参谋",
+              "meaning": ""
+            },
+            {
+              "word": "损失",
+              "meaning": ""
+            },
+            {
+              "word": "锻炼",
+              "meaning": ""
+            },
+            {
+              "word": "情不自禁",
+              "meaning": ""
+            },
+            {
+              "word": "慰问",
+              "meaning": ""
+            },
+            {
+              "word": "眷恋",
+              "meaning": ""
+            },
+            {
+              "word": "奔赴",
+              "meaning": ""
+            },
+            {
+              "word": "繁忙",
+              "meaning": ""
+            },
+            {
+              "word": "特殊",
+              "meaning": ""
+            },
+            {
+              "word": "尊重",
+              "meaning": ""
+            },
+            {
+              "word": "签字",
+              "meaning": ""
+            },
+            {
+              "word": "下意识",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "军神",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "诊所",
+              "meaning": ""
+            },
+            {
+              "word": "年龄",
+              "meaning": ""
+            },
+            {
+              "word": "熟练",
+              "meaning": ""
+            },
+            {
+              "word": "审视",
+              "meaning": ""
+            },
+            {
+              "word": "一针见血",
+              "meaning": ""
+            },
+            {
+              "word": "施行",
+              "meaning": ""
+            },
+            {
+              "word": "清醒",
+              "meaning": ""
+            },
+            {
+              "word": "颤抖",
+              "meaning": ""
+            },
+            {
+              "word": "一声不吭",
+              "meaning": ""
+            },
+            {
+              "word": "崭新",
+              "meaning": ""
+            },
+            {
+              "word": "由衷",
+              "meaning": ""
+            },
+            {
+              "word": "苍白",
+              "meaning": ""
+            },
+            {
+              "word": "慈祥",
+              "meaning": ""
+            },
+            {
+              "word": "肃然起敬",
+              "meaning": ""
+            },
+            {
+              "word": "荣幸",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "清贫",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "13",
+          "title": "人物描写一组",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "摔跤",
+              "meaning": ""
+            },
+            {
+              "word": "手疾眼快",
+              "meaning": ""
+            },
+            {
+              "word": "欺负",
+              "meaning": ""
+            },
+            {
+              "word": "脚腕子",
+              "meaning": ""
+            },
+            {
+              "word": "挺脱",
+              "meaning": ""
+            },
+            {
+              "word": "肢体",
+              "meaning": ""
+            },
+            {
+              "word": "格局",
+              "meaning": ""
+            },
+            {
+              "word": "威严",
+              "meaning": ""
+            },
+            {
+              "word": "侄子",
+              "meaning": ""
+            },
+            {
+              "word": "喉咙",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "刷子李",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "粉刷",
+              "meaning": ""
+            },
+            {
+              "word": "师傅",
+              "meaning": ""
+            },
+            {
+              "word": "绝活",
+              "meaning": ""
+            },
+            {
+              "word": "派头",
+              "meaning": ""
+            },
+            {
+              "word": "包袱",
+              "meaning": ""
+            },
+            {
+              "word": "手法",
+              "meaning": ""
+            },
+            {
+              "word": "鼓点",
+              "meaning": ""
+            },
+            {
+              "word": "衔接",
+              "meaning": ""
+            },
+            {
+              "word": "屏障",
+              "meaning": ""
+            },
+            {
+              "word": "芝麻",
+              "meaning": ""
+            },
+            {
+              "word": "神圣",
+              "meaning": ""
+            },
+            {
+              "word": "侵犯",
+              "meaning": ""
+            },
+            {
+              "word": "露馅儿",
+              "meaning": ""
+            },
+            {
+              "word": "轰然",
+              "meaning": ""
+            },
+            {
+              "word": "难堪",
+              "meaning": ""
+            },
+            {
+              "word": "发怔",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "自相矛盾",
+          "note": "补充，待核对。来自统编版五年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "矛",
+              "meaning": ""
+            },
+            {
+              "word": "盾",
+              "meaning": ""
+            },
+            {
+              "word": "誉",
+              "meaning": ""
+            },
+            {
+              "word": "吾",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "16",
+          "title": "田忌赛马",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "赏识",
+              "meaning": ""
+            },
+            {
+              "word": "脚力",
+              "meaning": ""
+            },
+            {
+              "word": "胸有成竹",
+              "meaning": ""
+            },
+            {
+              "word": "摩拳擦掌",
+              "meaning": ""
+            },
+            {
+              "word": "跃跃欲试",
+              "meaning": ""
+            },
+            {
+              "word": "兴致勃勃",
+              "meaning": ""
+            },
+            {
+              "word": "出谋划策",
+              "meaning": ""
+            },
+            {
+              "word": "引荐",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "跳水",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "航行",
+              "meaning": ""
+            },
+            {
+              "word": "风平浪静",
+              "meaning": ""
+            },
+            {
+              "word": "取乐",
+              "meaning": ""
+            },
+            {
+              "word": "放肆",
+              "meaning": ""
+            },
+            {
+              "word": "桅杆",
+              "meaning": ""
+            },
+            {
+              "word": "哭笑不得",
+              "meaning": ""
+            },
+            {
+              "word": "眼巴巴",
+              "meaning": ""
+            },
+            {
+              "word": "吓唬",
+              "meaning": ""
+            },
+            {
+              "word": "船舱",
+              "meaning": ""
+            },
+            {
+              "word": "海鸥",
+              "meaning": ""
+            },
+            {
+              "word": "瞄准",
+              "meaning": ""
+            },
+            {
+              "word": "心惊胆战",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "威尼斯的小艇",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "纵横",
+              "meaning": ""
+            },
+            {
+              "word": "船艄",
+              "meaning": ""
+            },
+            {
+              "word": "垫子",
+              "meaning": ""
+            },
+            {
+              "word": "窗帘",
+              "meaning": ""
+            },
+            {
+              "word": "操纵",
+              "meaning": ""
+            },
+            {
+              "word": "手忙脚乱",
+              "meaning": ""
+            },
+            {
+              "word": "保姆",
+              "meaning": ""
+            },
+            {
+              "word": "簇拥",
+              "meaning": ""
+            },
+            {
+              "word": "沉寂",
+              "meaning": ""
+            },
+            {
+              "word": "停泊",
+              "meaning": ""
+            },
+            {
+              "word": "码头",
+              "meaning": ""
+            },
+            {
+              "word": "笼罩",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "牧场之国",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "仪态",
+              "meaning": ""
+            },
+            {
+              "word": "端庄",
+              "meaning": ""
+            },
+            {
+              "word": "远眺",
+              "meaning": ""
+            },
+            {
+              "word": "骏马",
+              "meaning": ""
+            },
+            {
+              "word": "遮掩",
+              "meaning": ""
+            },
+            {
+              "word": "阻挡",
+              "meaning": ""
+            },
+            {
+              "word": "飞驰",
+              "meaning": ""
+            },
+            {
+              "word": "辽阔",
+              "meaning": ""
+            },
+            {
+              "word": "赞许",
+              "meaning": ""
+            },
+            {
+              "word": "板凳",
+              "meaning": ""
+            },
+            {
+              "word": "吆喝",
+              "meaning": ""
+            },
+            {
+              "word": "铃铛",
+              "meaning": ""
+            },
+            {
+              "word": "恢复",
+              "meaning": ""
+            },
+            {
+              "word": "沉睡",
+              "meaning": ""
+            },
+            {
+              "word": "牲畜",
+              "meaning": ""
+            },
+            {
+              "word": "灯塔",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "金字塔",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "21",
+          "title": "杨氏之子",
+          "note": "补充，待核对。来自统编版五年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "梁",
+              "meaning": ""
+            },
+            {
+              "word": "诣",
+              "meaning": ""
+            },
+            {
+              "word": "禽",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "22",
+          "title": "手指",
+          "note": "待核对。来自统编版五年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "拇指",
+              "meaning": ""
+            },
+            {
+              "word": "接触",
+              "meaning": ""
+            },
+            {
+              "word": "纽扣",
+              "meaning": ""
+            },
+            {
+              "word": "相貌",
+              "meaning": ""
+            },
+            {
+              "word": "养尊处优",
+              "meaning": ""
+            },
+            {
+              "word": "渺小",
+              "meaning": ""
+            },
+            {
+              "word": "享乐",
+              "meaning": ""
+            },
+            {
+              "word": "附庸",
+              "meaning": ""
+            },
+            {
+              "word": "团结",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "title": "童年的发现",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 6,
+        "term": "下",
+        "title": "六年级下册",
+        "sort": 62
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "北京的春节",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "热情",
+              "meaning": ""
+            },
+            {
+              "word": "自傲",
+              "meaning": ""
+            },
+            {
+              "word": "饺子",
+              "meaning": ""
+            },
+            {
+              "word": "万象更新",
+              "meaning": ""
+            },
+            {
+              "word": "鞭炮",
+              "meaning": ""
+            },
+            {
+              "word": "眨眼",
+              "meaning": ""
+            },
+            {
+              "word": "通宵",
+              "meaning": ""
+            },
+            {
+              "word": "间断",
+              "meaning": ""
+            },
+            {
+              "word": "万不得已",
+              "meaning": ""
+            },
+            {
+              "word": "截然",
+              "meaning": ""
+            },
+            {
+              "word": "燃放",
+              "meaning": ""
+            },
+            {
+              "word": "小贩",
+              "meaning": ""
+            },
+            {
+              "word": "摆摊儿",
+              "meaning": ""
+            },
+            {
+              "word": "彼此",
+              "meaning": ""
+            },
+            {
+              "word": "贺年",
+              "meaning": ""
+            },
+            {
+              "word": "骆驼",
+              "meaning": ""
+            },
+            {
+              "word": "恰好",
+              "meaning": ""
+            },
+            {
+              "word": "一律",
+              "meaning": ""
+            },
+            {
+              "word": "彩绘",
+              "meaning": ""
+            },
+            {
+              "word": "分外",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "腊八粥",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "腊八粥",
+              "meaning": ""
+            },
+            {
+              "word": "感觉",
+              "meaning": ""
+            },
+            {
+              "word": "沸腾",
+              "meaning": ""
+            },
+            {
+              "word": "何况",
+              "meaning": ""
+            },
+            {
+              "word": "搅和",
+              "meaning": ""
+            },
+            {
+              "word": "资格",
+              "meaning": ""
+            },
+            {
+              "word": "可靠",
+              "meaning": ""
+            },
+            {
+              "word": "罢了",
+              "meaning": ""
+            },
+            {
+              "word": "要不然",
+              "meaning": ""
+            },
+            {
+              "word": "猜想",
+              "meaning": ""
+            },
+            {
+              "word": "肿胀",
+              "meaning": ""
+            },
+            {
+              "word": "惊异",
+              "meaning": ""
+            },
+            {
+              "word": "总之",
+              "meaning": ""
+            },
+            {
+              "word": "染缸",
+              "meaning": ""
+            },
+            {
+              "word": "解释",
+              "meaning": ""
+            },
+            {
+              "word": "筷子",
+              "meaning": ""
+            },
+            {
+              "word": "浪漫",
+              "meaning": ""
+            },
+            {
+              "word": "奈何",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版六年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "侯",
+              "meaning": ""
+            },
+            {
+              "word": "皎",
+              "meaning": ""
+            },
+            {
+              "word": "章",
+              "meaning": ""
+            },
+            {
+              "word": "泣",
+              "meaning": ""
+            },
+            {
+              "word": "盈",
+              "meaning": ""
+            },
+            {
+              "word": "脉",
+              "meaning": ""
+            },
+            {
+              "word": "栖",
+              "meaning": ""
+            },
+            {
+              "word": "鸦",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "title": "藏戏",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "05",
+          "title": "鲁滨逊漂流记（节选）",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "流落",
+              "meaning": ""
+            },
+            {
+              "word": "凄凉",
+              "meaning": ""
+            },
+            {
+              "word": "防御",
+              "meaning": ""
+            },
+            {
+              "word": "寂寞",
+              "meaning": ""
+            },
+            {
+              "word": "宴会",
+              "meaning": ""
+            },
+            {
+              "word": "恐惧",
+              "meaning": ""
+            },
+            {
+              "word": "倒霉",
+              "meaning": ""
+            },
+            {
+              "word": "忧伤",
+              "meaning": ""
+            },
+            {
+              "word": "书籍",
+              "meaning": ""
+            },
+            {
+              "word": "缺乏",
+              "meaning": ""
+            },
+            {
+              "word": "处境",
+              "meaning": ""
+            },
+            {
+              "word": "理智",
+              "meaning": ""
+            },
+            {
+              "word": "控制",
+              "meaning": ""
+            },
+            {
+              "word": "心平气和",
+              "meaning": ""
+            },
+            {
+              "word": "抛弃",
+              "meaning": ""
+            },
+            {
+              "word": "重见天日",
+              "meaning": ""
+            },
+            {
+              "word": "侵袭",
+              "meaning": ""
+            },
+            {
+              "word": "倾覆",
+              "meaning": ""
+            },
+            {
+              "word": "宽慰",
+              "meaning": ""
+            },
+            {
+              "word": "深重",
+              "meaning": ""
+            },
+            {
+              "word": "困境",
+              "meaning": ""
+            },
+            {
+              "word": "焉知非福",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "骑鹅旅行记（节选）",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "07",
+          "title": "汤姆·索亚历险记（节选）",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "08",
+          "title": "匆匆",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "确乎",
+              "meaning": ""
+            },
+            {
+              "word": "空虚",
+              "meaning": ""
+            },
+            {
+              "word": "不禁",
+              "meaning": ""
+            },
+            {
+              "word": "挪移",
+              "meaning": ""
+            },
+            {
+              "word": "觉察",
+              "meaning": ""
+            },
+            {
+              "word": "叹息",
+              "meaning": ""
+            },
+            {
+              "word": "徘徊",
+              "meaning": ""
+            },
+            {
+              "word": "微风",
+              "meaning": ""
+            },
+            {
+              "word": "何曾",
+              "meaning": ""
+            },
+            {
+              "word": "游丝",
+              "meaning": ""
+            },
+            {
+              "word": "赤裸裸",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "09",
+          "title": "那个星期天",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "明媚",
+              "meaning": ""
+            },
+            {
+              "word": "时光",
+              "meaning": ""
+            },
+            {
+              "word": "拨弄",
+              "meaning": ""
+            },
+            {
+              "word": "草丛",
+              "meaning": ""
+            },
+            {
+              "word": "画报",
+              "meaning": ""
+            },
+            {
+              "word": "翻箱倒柜",
+              "meaning": ""
+            },
+            {
+              "word": "念叨",
+              "meaning": ""
+            },
+            {
+              "word": "停顿",
+              "meaning": ""
+            },
+            {
+              "word": "晃动",
+              "meaning": ""
+            },
+            {
+              "word": "耽搁",
+              "meaning": ""
+            },
+            {
+              "word": "沉郁",
+              "meaning": ""
+            },
+            {
+              "word": "漫长",
+              "meaning": ""
+            },
+            {
+              "word": "休止",
+              "meaning": ""
+            },
+            {
+              "word": "惊惶",
+              "meaning": ""
+            },
+            {
+              "word": "亲吻",
+              "meaning": ""
+            },
+            {
+              "word": "依偎",
+              "meaning": ""
+            },
+            {
+              "word": "挽回",
+              "meaning": ""
+            },
+            {
+              "word": "荒凉",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版六年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "络",
+              "meaning": ""
+            },
+            {
+              "word": "锤",
+              "meaning": ""
+            },
+            {
+              "word": "凿",
+              "meaning": ""
+            },
+            {
+              "word": "焚",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "十六年前的回忆",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "埋头",
+              "meaning": ""
+            },
+            {
+              "word": "幼稚",
+              "meaning": ""
+            },
+            {
+              "word": "含糊",
+              "meaning": ""
+            },
+            {
+              "word": "避免",
+              "meaning": ""
+            },
+            {
+              "word": "局势",
+              "meaning": ""
+            },
+            {
+              "word": "严峻",
+              "meaning": ""
+            },
+            {
+              "word": "轻易",
+              "meaning": ""
+            },
+            {
+              "word": "尖锐",
+              "meaning": ""
+            },
+            {
+              "word": "僻静",
+              "meaning": ""
+            },
+            {
+              "word": "魔鬼",
+              "meaning": ""
+            },
+            {
+              "word": "苦刑",
+              "meaning": ""
+            },
+            {
+              "word": "冷笑",
+              "meaning": ""
+            },
+            {
+              "word": "残暴",
+              "meaning": ""
+            },
+            {
+              "word": "匪徒",
+              "meaning": ""
+            },
+            {
+              "word": "法庭",
+              "meaning": ""
+            },
+            {
+              "word": "安定",
+              "meaning": ""
+            },
+            {
+              "word": "占据",
+              "meaning": ""
+            },
+            {
+              "word": "会意",
+              "meaning": ""
+            },
+            {
+              "word": "执行",
+              "meaning": ""
+            },
+            {
+              "word": "过度",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "为人民服务",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "革命",
+              "meaning": ""
+            },
+            {
+              "word": "解放",
+              "meaning": ""
+            },
+            {
+              "word": "彻底",
+              "meaning": ""
+            },
+            {
+              "word": "利益",
+              "meaning": ""
+            },
+            {
+              "word": "意义",
+              "meaning": ""
+            },
+            {
+              "word": "剥削",
+              "meaning": ""
+            },
+            {
+              "word": "压迫",
+              "meaning": ""
+            },
+            {
+              "word": "批评",
+              "meaning": ""
+            },
+            {
+              "word": "兴旺",
+              "meaning": ""
+            },
+            {
+              "word": "五湖四海",
+              "meaning": ""
+            },
+            {
+              "word": "目标",
+              "meaning": ""
+            },
+            {
+              "word": "责任",
+              "meaning": ""
+            },
+            {
+              "word": "牺牲",
+              "meaning": ""
+            },
+            {
+              "word": "死得其所",
+              "meaning": ""
+            },
+            {
+              "word": "制度",
+              "meaning": ""
+            },
+            {
+              "word": "寄托",
+              "meaning": ""
+            },
+            {
+              "word": "哀思",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": "董存瑞舍身炸暗堡",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "14",
+          "title": "文言文二则",
+          "note": "补充，待核对。来自统编版六年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "援",
+              "meaning": ""
+            },
+            {
+              "word": "俱",
+              "meaning": ""
+            },
+            {
+              "word": "弗",
+              "meaning": ""
+            },
+            {
+              "word": "辩",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "真理诞生于一百个问号之后",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "真理",
+              "meaning": ""
+            },
+            {
+              "word": "领域",
+              "meaning": ""
+            },
+            {
+              "word": "建树",
+              "meaning": ""
+            },
+            {
+              "word": "司空见惯",
+              "meaning": ""
+            },
+            {
+              "word": "疑问",
+              "meaning": ""
+            },
+            {
+              "word": "敏感",
+              "meaning": ""
+            },
+            {
+              "word": "提取",
+              "meaning": ""
+            },
+            {
+              "word": "明显",
+              "meaning": ""
+            },
+            {
+              "word": "无聊",
+              "meaning": ""
+            },
+            {
+              "word": "不可思议",
+              "meaning": ""
+            },
+            {
+              "word": "吻合",
+              "meaning": ""
+            },
+            {
+              "word": "偶然",
+              "meaning": ""
+            },
+            {
+              "word": "文献",
+              "meaning": ""
+            },
+            {
+              "word": "证据",
+              "meaning": ""
+            },
+            {
+              "word": "系统",
+              "meaning": ""
+            },
+            {
+              "word": "整理",
+              "meaning": ""
+            },
+            {
+              "word": "见微知著",
+              "meaning": ""
+            },
+            {
+              "word": "灵感",
+              "meaning": ""
+            },
+            {
+              "word": "机遇",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "16",
+          "title": "表里的生物",
+          "note": "待核对。来自统编版六年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "机器",
+              "meaning": ""
+            },
+            {
+              "word": "钟楼",
+              "meaning": ""
+            },
+            {
+              "word": "洪亮",
+              "meaning": ""
+            },
+            {
+              "word": "街心",
+              "meaning": ""
+            },
+            {
+              "word": "盲人",
+              "meaning": ""
+            },
+            {
+              "word": "坚硬",
+              "meaning": ""
+            },
+            {
+              "word": "清脆",
+              "meaning": ""
+            },
+            {
+              "word": "单调",
+              "meaning": ""
+            },
+            {
+              "word": "请求",
+              "meaning": ""
+            },
+            {
+              "word": "加速",
+              "meaning": ""
+            },
+            {
+              "word": "齿轮",
+              "meaning": ""
+            },
+            {
+              "word": "玻璃",
+              "meaning": ""
+            },
+            {
+              "word": "唯恐",
+              "meaning": ""
+            },
+            {
+              "word": "丑恶",
+              "meaning": ""
+            },
+            {
+              "word": "恐怖",
+              "meaning": ""
+            },
+            {
+              "word": "证实",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "他们那时候多有趣啊",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "english",
+        "name": "英语",
+        "sort": 2
+      },
+      "edition": {
+        "code": "pep-grade3",
+        "name": "人教版PEP（三年级起点）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 5,
+        "term": "上",
+        "title": "五年级上册",
+        "sort": 51
+      },
+      "lessons": [
+        {
+          "code": "u1",
+          "title": "Unit 1 What's he like?",
+          "note": "待核对。来自PEP（三年级起点）五年级上册单元词汇表（Copyright 2013，编者2013年5月）。",
+          "words": [
+            {
+              "word": "old",
+              "meaning": "老的；年纪大的"
+            },
+            {
+              "word": "young",
+              "meaning": "年轻的；岁数不大的"
+            },
+            {
+              "word": "funny",
+              "meaning": "滑稽的；可笑的"
+            },
+            {
+              "word": "kind",
+              "meaning": "体贴的；慈祥的；宽容的"
+            },
+            {
+              "word": "strict",
+              "meaning": "要求严格的；严厉的"
+            },
+            {
+              "word": "polite",
+              "meaning": "有礼貌的；客气的"
+            },
+            {
+              "word": "hard-working",
+              "meaning": "工作努力的；辛勤的"
+            },
+            {
+              "word": "helpful",
+              "meaning": "有用的；愿意帮忙的"
+            },
+            {
+              "word": "clever",
+              "meaning": "聪明的；聪颖的"
+            },
+            {
+              "word": "shy",
+              "meaning": "羞怯的；腼腆的；怕生的"
+            },
+            {
+              "word": "know",
+              "meaning": "知道；了解"
+            },
+            {
+              "word": "our",
+              "meaning": "我们的"
+            },
+            {
+              "word": "Ms",
+              "meaning": "（用于女子的姓氏或姓名前，不指明婚否）女士"
+            },
+            {
+              "word": "will",
+              "meaning": "（谈及将来）将要"
+            },
+            {
+              "word": "sometimes",
+              "meaning": "有时；间或"
+            },
+            {
+              "word": "robot",
+              "meaning": "机器人"
+            },
+            {
+              "word": "him",
+              "meaning": "（用作宾语或表语）他"
+            },
+            {
+              "word": "speak",
+              "meaning": "会说；会讲（某种语言）；用（某种语言）说话"
+            },
+            {
+              "word": "finish",
+              "meaning": "完成；做好"
+            }
+          ]
+        },
+        {
+          "code": "u2",
+          "title": "Unit 2 My week",
+          "note": "待核对。来自PEP（三年级起点）五年级上册单元词汇表（Copyright 2013，编者2013年5月）。",
+          "words": [
+            {
+              "word": "Monday",
+              "meaning": "星期一"
+            },
+            {
+              "word": "Tuesday",
+              "meaning": "星期二"
+            },
+            {
+              "word": "Wednesday",
+              "meaning": "星期三"
+            },
+            {
+              "word": "Thursday",
+              "meaning": "星期四"
+            },
+            {
+              "word": "Friday",
+              "meaning": "星期五"
+            },
+            {
+              "word": "Saturday",
+              "meaning": "星期六"
+            },
+            {
+              "word": "Sunday",
+              "meaning": "星期日"
+            },
+            {
+              "word": "weekend",
+              "meaning": "周末"
+            },
+            {
+              "word": "wash",
+              "meaning": "洗"
+            },
+            {
+              "word": "wash my clothes",
+              "meaning": "洗我的衣服"
+            },
+            {
+              "word": "watch",
+              "meaning": "看"
+            },
+            {
+              "word": "watch TV",
+              "meaning": "看电视"
+            },
+            {
+              "word": "do",
+              "meaning": "做；干"
+            },
+            {
+              "word": "do homework",
+              "meaning": "做作业"
+            },
+            {
+              "word": "read",
+              "meaning": "看；读"
+            },
+            {
+              "word": "read books",
+              "meaning": "看书"
+            },
+            {
+              "word": "play",
+              "meaning": "踢；玩；参加（体育运动）"
+            },
+            {
+              "word": "play football",
+              "meaning": "踢足球"
+            },
+            {
+              "word": "cooking",
+              "meaning": "烹饪；烹调"
+            },
+            {
+              "word": "often",
+              "meaning": "时常；常常"
+            },
+            {
+              "word": "park",
+              "meaning": "公园"
+            },
+            {
+              "word": "tired",
+              "meaning": "疲倦的"
+            },
+            {
+              "word": "sport",
+              "meaning": "体育运动"
+            },
+            {
+              "word": "play sports",
+              "meaning": "做体育运动"
+            },
+            {
+              "word": "should",
+              "meaning": "（常用于纠正别人）应该，应当"
+            },
+            {
+              "word": "every",
+              "meaning": "每一个，每个"
+            },
+            {
+              "word": "day",
+              "meaning": "一天；一日"
+            },
+            {
+              "word": "schedule",
+              "meaning": "工作计划；日程安排"
+            }
+          ]
+        },
+        {
+          "code": "u3",
+          "title": "Unit 3 What would you like?",
+          "note": "待核对。来自PEP（三年级起点）五年级上册单元词汇表（Copyright 2013，编者2013年5月）。",
+          "words": [
+            {
+              "word": "sandwich",
+              "meaning": "三明治"
+            },
+            {
+              "word": "salad",
+              "meaning": "蔬菜沙拉；混合沙拉"
+            },
+            {
+              "word": "hamburger",
+              "meaning": "汉堡包"
+            },
+            {
+              "word": "ice cream",
+              "meaning": "冰激凌"
+            },
+            {
+              "word": "tea",
+              "meaning": "茶；茶水"
+            },
+            {
+              "word": "fresh",
+              "meaning": "新鲜的；刚摘的"
+            },
+            {
+              "word": "healthy",
+              "meaning": "健康的"
+            },
+            {
+              "word": "delicious",
+              "meaning": "美味的；可口的"
+            },
+            {
+              "word": "hot",
+              "meaning": "辣的；辛辣的"
+            },
+            {
+              "word": "sweet",
+              "meaning": "含糖的；甜的"
+            },
+            {
+              "word": "drink",
+              "meaning": "喝；饮"
+            },
+            {
+              "word": "thirsty",
+              "meaning": "渴的；口渴的"
+            },
+            {
+              "word": "favourite",
+              "meaning": "特别喜爱的"
+            },
+            {
+              "word": "food",
+              "meaning": "食物"
+            },
+            {
+              "word": "Dear",
+              "meaning": "（用于信函抬头的名字或头衔前）亲爱的"
+            },
+            {
+              "word": "onion",
+              "meaning": "洋葱；葱头"
+            }
+          ]
+        },
+        {
+          "code": "u4",
+          "title": "Unit 4 What can you do?",
+          "note": "待核对。来自PEP（三年级起点）五年级上册单元词汇表（Copyright 2013，编者2013年5月）。",
+          "words": [
+            {
+              "word": "sing",
+              "meaning": "唱；唱歌"
+            },
+            {
+              "word": "song",
+              "meaning": "歌曲"
+            },
+            {
+              "word": "sing English songs",
+              "meaning": "唱英文歌曲"
+            },
+            {
+              "word": "play the pipa",
+              "meaning": "弹琵琶"
+            },
+            {
+              "word": "kung fu",
+              "meaning": "功夫；武术"
+            },
+            {
+              "word": "do kung fu",
+              "meaning": "练武术"
+            },
+            {
+              "word": "dance",
+              "meaning": "跳舞"
+            },
+            {
+              "word": "draw",
+              "meaning": "画"
+            },
+            {
+              "word": "cartoon",
+              "meaning": "漫画"
+            },
+            {
+              "word": "draw cartoons",
+              "meaning": "画漫画"
+            },
+            {
+              "word": "cook",
+              "meaning": "烹调；烹饪"
+            },
+            {
+              "word": "swim",
+              "meaning": "游泳"
+            },
+            {
+              "word": "play basketball",
+              "meaning": "打篮球"
+            },
+            {
+              "word": "ping-pong",
+              "meaning": "乒乓球"
+            },
+            {
+              "word": "play ping-pong",
+              "meaning": "打乒乓球"
+            },
+            {
+              "word": "speak English",
+              "meaning": "说英语"
+            },
+            {
+              "word": "we'll",
+              "meaning": "we will"
+            },
+            {
+              "word": "party",
+              "meaning": "聚会；派对"
+            },
+            {
+              "word": "next",
+              "meaning": "下一个的；紧接着的；接下来的"
+            },
+            {
+              "word": "wonderful",
+              "meaning": "极好的；了不起的"
+            },
+            {
+              "word": "learn",
+              "meaning": "学；学习；学会"
+            },
+            {
+              "word": "any",
+              "meaning": "任何的；任一的"
+            },
+            {
+              "word": "problem",
+              "meaning": "问题"
+            },
+            {
+              "word": "no problem",
+              "meaning": "没问题"
+            },
+            {
+              "word": "want",
+              "meaning": "要；想要"
+            },
+            {
+              "word": "send",
+              "meaning": "邮寄；发送"
+            },
+            {
+              "word": "email",
+              "meaning": "电子邮件"
+            },
+            {
+              "word": "at",
+              "meaning": "（后面接邮件地址）"
+            }
+          ]
+        },
+        {
+          "code": "u5",
+          "title": "Unit 5 There is a big bed",
+          "note": "待核对。来自PEP（三年级起点）五年级上册单元词汇表（Copyright 2013，编者2013年5月）。",
+          "words": [
+            {
+              "word": "clock",
+              "meaning": "时钟；钟"
+            },
+            {
+              "word": "plant",
+              "meaning": "植物"
+            },
+            {
+              "word": "bottle",
+              "meaning": "瓶子"
+            },
+            {
+              "word": "water bottle",
+              "meaning": "水瓶"
+            },
+            {
+              "word": "bike",
+              "meaning": "自行车；脚踏车"
+            },
+            {
+              "word": "photo",
+              "meaning": "照片；相片"
+            },
+            {
+              "word": "front",
+              "meaning": "正面"
+            },
+            {
+              "word": "in front of",
+              "meaning": "在…………前面"
+            },
+            {
+              "word": "between",
+              "meaning": "在…………中间"
+            },
+            {
+              "word": "above",
+              "meaning": "在（或向）…………上面"
+            },
+            {
+              "word": "beside",
+              "meaning": "在旁边（附近）"
+            },
+            {
+              "word": "behind",
+              "meaning": "在（或向）…………后面"
+            },
+            {
+              "word": "there",
+              "meaning": "（表示存在或发生）"
+            },
+            {
+              "word": "grandparent",
+              "meaning": "祖父；祖母；外祖父；外祖母"
+            },
+            {
+              "word": "their",
+              "meaning": "他们的；她们的；它们的"
+            },
+            {
+              "word": "house",
+              "meaning": "房屋；房子；住宅"
+            },
+            {
+              "word": "lot",
+              "meaning": "大量；许多"
+            },
+            {
+              "word": "lots of",
+              "meaning": "大量；许多"
+            },
+            {
+              "word": "flower",
+              "meaning": "花；花朵"
+            },
+            {
+              "word": "move",
+              "meaning": "搬家"
+            },
+            {
+              "word": "dirty",
+              "meaning": "肮脏的"
+            },
+            {
+              "word": "everywhere",
+              "meaning": "处处；到处"
+            },
+            {
+              "word": "mouse",
+              "meaning": "老鼠"
+            },
+            {
+              "word": "live",
+              "meaning": "住；居住"
+            },
+            {
+              "word": "nature",
+              "meaning": "自然界；大自然"
+            }
+          ]
+        },
+        {
+          "code": "u6",
+          "title": "Unit 6 In a nature park",
+          "note": "待核对。来自PEP（三年级起点）五年级上册单元词汇表（Copyright 2013，编者2013年5月）。",
+          "words": [
+            {
+              "word": "forest",
+              "meaning": "森林；林区"
+            },
+            {
+              "word": "river",
+              "meaning": "河；江"
+            },
+            {
+              "word": "lake",
+              "meaning": "湖；湖泊"
+            },
+            {
+              "word": "mountain",
+              "meaning": "高山；山岳"
+            },
+            {
+              "word": "hill",
+              "meaning": "山丘；小山"
+            },
+            {
+              "word": "tree",
+              "meaning": "树；树木；乔木"
+            },
+            {
+              "word": "bridge",
+              "meaning": "桥"
+            },
+            {
+              "word": "building",
+              "meaning": "建筑物；房子；楼房"
+            },
+            {
+              "word": "village",
+              "meaning": "村庄；村镇"
+            },
+            {
+              "word": "house",
+              "meaning": "房屋；房子；住宅"
+            },
+            {
+              "word": "boating",
+              "meaning": "划船"
+            },
+            {
+              "word": "go boating",
+              "meaning": "去划船"
+            },
+            {
+              "word": "aren't",
+              "meaning": "are not"
+            },
+            {
+              "word": "rabbit",
+              "meaning": "兔；野兔"
+            },
+            {
+              "word": "high",
+              "meaning": "高的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "english",
+        "name": "英语",
+        "sort": 2
+      },
+      "edition": {
+        "code": "pep-grade3",
+        "name": "人教版PEP（三年级起点）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 5,
+        "term": "下",
+        "title": "五年级下册",
+        "sort": 52
+      },
+      "lessons": [
+        {
+          "code": "u1",
+          "title": "Unit 1 My day",
+          "note": "待核对。来自PEP（三年级起点）五年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "eat breakfast",
+              "meaning": "吃早饭"
+            },
+            {
+              "word": "have … class",
+              "meaning": "上…………课"
+            },
+            {
+              "word": "play sports",
+              "meaning": "进行体育运动"
+            },
+            {
+              "word": "exercise",
+              "meaning": "活动；运动"
+            },
+            {
+              "word": "do morning exercises",
+              "meaning": "做早操"
+            },
+            {
+              "word": "eat dinner",
+              "meaning": "吃晚饭"
+            },
+            {
+              "word": "clean my room",
+              "meaning": "打扫我的房间"
+            },
+            {
+              "word": "go for a walk",
+              "meaning": "散步"
+            },
+            {
+              "word": "go shopping",
+              "meaning": "去买东西；购物"
+            },
+            {
+              "word": "take",
+              "meaning": "学习；上（课）"
+            },
+            {
+              "word": "dancing",
+              "meaning": "跳舞；舞蹈"
+            },
+            {
+              "word": "take a dancing class",
+              "meaning": "上舞蹈课"
+            },
+            {
+              "word": "when",
+              "meaning": "什么时候；何时"
+            },
+            {
+              "word": "after",
+              "meaning": "在（时间）后"
+            },
+            {
+              "word": "start",
+              "meaning": "开始"
+            },
+            {
+              "word": "usually",
+              "meaning": "通常地；惯常地"
+            },
+            {
+              "word": "Spain",
+              "meaning": "西班牙"
+            },
+            {
+              "word": "late",
+              "meaning": "晚；迟"
+            },
+            {
+              "word": "a.m.",
+              "meaning": "午前；上午"
+            },
+            {
+              "word": "p.m.",
+              "meaning": "午后；下午"
+            },
+            {
+              "word": "why",
+              "meaning": "为什么"
+            },
+            {
+              "word": "shop",
+              "meaning": "去买东西；购物"
+            },
+            {
+              "word": "work",
+              "meaning": "工作"
+            },
+            {
+              "word": "last",
+              "meaning": "上一个的；刚过去的"
+            },
+            {
+              "word": "sound",
+              "meaning": "听起来好像"
+            },
+            {
+              "word": "also",
+              "meaning": "还；也"
+            },
+            {
+              "word": "busy",
+              "meaning": "忙的"
+            },
+            {
+              "word": "need",
+              "meaning": "需要"
+            },
+            {
+              "word": "play",
+              "meaning": "戏剧；剧本"
+            },
+            {
+              "word": "letter",
+              "meaning": "信"
+            },
+            {
+              "word": "live",
+              "meaning": "居住"
+            },
+            {
+              "word": "island",
+              "meaning": "岛"
+            },
+            {
+              "word": "always",
+              "meaning": "总是；一直"
+            },
+            {
+              "word": "cave",
+              "meaning": "山洞；洞穴"
+            },
+            {
+              "word": "go swimming",
+              "meaning": "去游泳"
+            },
+            {
+              "word": "win",
+              "meaning": "获胜"
+            }
+          ]
+        },
+        {
+          "code": "u2",
+          "title": "Unit 2 My favourite season",
+          "note": "待核对。来自PEP（三年级起点）五年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "spring",
+              "meaning": "春天"
+            },
+            {
+              "word": "summer",
+              "meaning": "夏天"
+            },
+            {
+              "word": "autumn",
+              "meaning": "秋天"
+            },
+            {
+              "word": "winter",
+              "meaning": "冬天"
+            },
+            {
+              "word": "season",
+              "meaning": "季节"
+            },
+            {
+              "word": "picnic",
+              "meaning": "野餐"
+            },
+            {
+              "word": "go on a picnic",
+              "meaning": "去野餐"
+            },
+            {
+              "word": "pick",
+              "meaning": "摘；采集"
+            },
+            {
+              "word": "pick apples",
+              "meaning": "摘苹果"
+            },
+            {
+              "word": "snowman",
+              "meaning": "雪人"
+            },
+            {
+              "word": "make a snowman",
+              "meaning": "堆雪人"
+            },
+            {
+              "word": "go swimming",
+              "meaning": "去游泳"
+            },
+            {
+              "word": "which",
+              "meaning": "哪一个"
+            },
+            {
+              "word": "best",
+              "meaning": "最；最高程度地"
+            },
+            {
+              "word": "snow",
+              "meaning": "雪"
+            },
+            {
+              "word": "good job",
+              "meaning": "做得好"
+            },
+            {
+              "word": "because",
+              "meaning": "因为"
+            },
+            {
+              "word": "vacation",
+              "meaning": "假期"
+            },
+            {
+              "word": "all",
+              "meaning": "全；完全"
+            },
+            {
+              "word": "pink",
+              "meaning": "粉色；粉色的"
+            },
+            {
+              "word": "lovely",
+              "meaning": "可爱的；美丽的"
+            },
+            {
+              "word": "leaf",
+              "meaning": "叶子（复数 leaves）"
+            },
+            {
+              "word": "fall",
+              "meaning": "落下；【美】秋天"
+            },
+            {
+              "word": "paint",
+              "meaning": "用颜料绘画"
+            }
+          ]
+        },
+        {
+          "code": "u3",
+          "title": "Unit 3 My school calendar",
+          "note": "待核对。来自PEP（三年级起点）五年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "January",
+              "meaning": "一月"
+            },
+            {
+              "word": "February",
+              "meaning": "二月"
+            },
+            {
+              "word": "March",
+              "meaning": "三月"
+            },
+            {
+              "word": "April",
+              "meaning": "四月"
+            },
+            {
+              "word": "May",
+              "meaning": "五月"
+            },
+            {
+              "word": "June",
+              "meaning": "六月"
+            },
+            {
+              "word": "July",
+              "meaning": "七月"
+            },
+            {
+              "word": "August",
+              "meaning": "八月"
+            },
+            {
+              "word": "September",
+              "meaning": "九月"
+            },
+            {
+              "word": "October",
+              "meaning": "十月"
+            },
+            {
+              "word": "November",
+              "meaning": "十一月"
+            },
+            {
+              "word": "December",
+              "meaning": "十二月"
+            },
+            {
+              "word": "few",
+              "meaning": "不多；很少"
+            },
+            {
+              "word": "a few",
+              "meaning": "一些"
+            },
+            {
+              "word": "thing",
+              "meaning": "事情"
+            },
+            {
+              "word": "meet",
+              "meaning": "集会；开会"
+            },
+            {
+              "word": "sports meet",
+              "meaning": "运动会"
+            },
+            {
+              "word": "trip",
+              "meaning": "旅行"
+            },
+            {
+              "word": "year",
+              "meaning": "年"
+            },
+            {
+              "word": "plant",
+              "meaning": "种植"
+            },
+            {
+              "word": "contest",
+              "meaning": "比赛；竞赛"
+            },
+            {
+              "word": "the Great Wall",
+              "meaning": "长城"
+            },
+            {
+              "word": "national",
+              "meaning": "国家的"
+            },
+            {
+              "word": "National Day",
+              "meaning": "国庆日"
+            },
+            {
+              "word": "American",
+              "meaning": "美国的"
+            },
+            {
+              "word": "Thanksgiving",
+              "meaning": "感恩节"
+            },
+            {
+              "word": "Christmas",
+              "meaning": "圣诞节"
+            },
+            {
+              "word": "game",
+              "meaning": "游戏"
+            },
+            {
+              "word": "riddle",
+              "meaning": "谜；谜语"
+            },
+            {
+              "word": "act",
+              "meaning": "扮演"
+            },
+            {
+              "word": "act out",
+              "meaning": "把……表演出来"
+            },
+            {
+              "word": "RSVP",
+              "meaning": "（尤用于请柬）请赐复"
+            },
+            {
+              "word": "by",
+              "meaning": "在……之前"
+            }
+          ]
+        },
+        {
+          "code": "u4",
+          "title": "Unit 4 When is the art show?",
+          "note": "待核对。来自PEP（三年级起点）五年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "first",
+              "meaning": "第一（的）"
+            },
+            {
+              "word": "second",
+              "meaning": "第二（的）"
+            },
+            {
+              "word": "third",
+              "meaning": "第三（的）"
+            },
+            {
+              "word": "fourth",
+              "meaning": "第四（的）"
+            },
+            {
+              "word": "fifth",
+              "meaning": "第五（的）"
+            },
+            {
+              "word": "twelfth",
+              "meaning": "第十二（的）"
+            },
+            {
+              "word": "twentieth",
+              "meaning": "第二十（的）"
+            },
+            {
+              "word": "twenty-first",
+              "meaning": "第二十一（的）"
+            },
+            {
+              "word": "twenty-third",
+              "meaning": "第二十三（的）"
+            },
+            {
+              "word": "thirtieth",
+              "meaning": "第三十（的）"
+            },
+            {
+              "word": "other",
+              "meaning": "其他"
+            },
+            {
+              "word": "special",
+              "meaning": "特殊的；特别的"
+            },
+            {
+              "word": "show",
+              "meaning": "展览"
+            },
+            {
+              "word": "festival",
+              "meaning": "节日"
+            },
+            {
+              "word": "kitten",
+              "meaning": "小猫"
+            },
+            {
+              "word": "diary",
+              "meaning": "日记"
+            },
+            {
+              "word": "still",
+              "meaning": "仍然；依旧；还是"
+            },
+            {
+              "word": "noise",
+              "meaning": "声音；响声；噪音"
+            },
+            {
+              "word": "fur",
+              "meaning": "（某些动物的）浓密的软毛"
+            },
+            {
+              "word": "open",
+              "meaning": "开着的"
+            },
+            {
+              "word": "walk",
+              "meaning": "行走"
+            }
+          ]
+        },
+        {
+          "code": "u5",
+          "title": "Unit 5 Whose dog is it?",
+          "note": "待核对。来自PEP（三年级起点）五年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "mine",
+              "meaning": "我的"
+            },
+            {
+              "word": "yours",
+              "meaning": "你（们）的"
+            },
+            {
+              "word": "his",
+              "meaning": "他的"
+            },
+            {
+              "word": "hers",
+              "meaning": "她的"
+            },
+            {
+              "word": "theirs",
+              "meaning": "他们的；她们的；它们的"
+            },
+            {
+              "word": "ours",
+              "meaning": "我们的"
+            },
+            {
+              "word": "climbing",
+              "meaning": "（climb 的-ing形式）（正在）攀登；攀爬"
+            },
+            {
+              "word": "eating",
+              "meaning": "（eat的-ing形式）（正在）吃"
+            },
+            {
+              "word": "playing",
+              "meaning": "（play的-ing形式）（正在）玩耍"
+            },
+            {
+              "word": "jumping",
+              "meaning": "（jump 的-ing形式）（正在）跳"
+            },
+            {
+              "word": "drinking",
+              "meaning": "（drink的-ing形式）（正在）喝（水）"
+            },
+            {
+              "word": "sleeping",
+              "meaning": "（sleep 的-ing形式）（正在）睡觉"
+            },
+            {
+              "word": "each",
+              "meaning": "每一；各个"
+            },
+            {
+              "word": "each other",
+              "meaning": "相互"
+            },
+            {
+              "word": "excited",
+              "meaning": "兴奋的；激动的"
+            },
+            {
+              "word": "like",
+              "meaning": "像……那样"
+            }
+          ]
+        },
+        {
+          "code": "u6",
+          "title": "Unit 6 Work quietly!",
+          "note": "待核对。来自PEP（三年级起点）五年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "doing morning exercises",
+              "meaning": "（正在）做早操"
+            },
+            {
+              "word": "having … class",
+              "meaning": "（正在）上……课"
+            },
+            {
+              "word": "eating lunch",
+              "meaning": "（正在）吃午饭"
+            },
+            {
+              "word": "reading a book",
+              "meaning": "（正在）看书"
+            },
+            {
+              "word": "listening to music",
+              "meaning": "（正在）听音乐"
+            },
+            {
+              "word": "keep",
+              "meaning": "保持某种状态"
+            },
+            {
+              "word": "keep to the right",
+              "meaning": "靠右"
+            },
+            {
+              "word": "keep your desk clean",
+              "meaning": "保持你的课桌干净"
+            },
+            {
+              "word": "talk quietly",
+              "meaning": "小声讲话"
+            },
+            {
+              "word": "turn",
+              "meaning": "顺序"
+            },
+            {
+              "word": "take turns",
+              "meaning": "按顺序来"
+            },
+            {
+              "word": "bamboo",
+              "meaning": "竹子"
+            },
+            {
+              "word": "its",
+              "meaning": "（指事物、动物或幼儿）它的；他的；她的"
+            },
+            {
+              "word": "show",
+              "meaning": "给人看"
+            },
+            {
+              "word": "anything",
+              "meaning": "任何事物"
+            },
+            {
+              "word": "else els",
+              "meaning": "另外；其他"
+            },
+            {
+              "word": "exhibition",
+              "meaning": "展览"
+            },
+            {
+              "word": "say",
+              "meaning": "说；讲"
+            },
+            {
+              "word": "have a look",
+              "meaning": "看一看"
+            },
+            {
+              "word": "sushi",
+              "meaning": "寿司"
+            },
+            {
+              "word": "teach",
+              "meaning": "教"
+            },
+            {
+              "word": "sure",
+              "meaning": "（表示同意）当然"
+            },
+            {
+              "word": "Canadian",
+              "meaning": "加拿大的"
+            },
+            {
+              "word": "Spanish",
+              "meaning": "西班牙的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "english",
+        "name": "英语",
+        "sort": 2
+      },
+      "edition": {
+        "code": "pep-grade3",
+        "name": "人教版PEP（三年级起点）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 6,
+        "term": "下",
+        "title": "六年级下册",
+        "sort": 62
+      },
+      "lessons": [
+        {
+          "code": "u1",
+          "title": "Unit 1 How tall are you?",
+          "note": "待核对。来自PEP（三年级起点）六年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "younger",
+              "meaning": "（young 的比较级）更年轻的"
+            },
+            {
+              "word": "older",
+              "meaning": "（old 的比较级）更年长的"
+            },
+            {
+              "word": "taller",
+              "meaning": "（tall 的比较级）更高的"
+            },
+            {
+              "word": "shorter",
+              "meaning": "（short 的比较级）更矮的；更短的"
+            },
+            {
+              "word": "longer",
+              "meaning": "（long 的比较级）更长的"
+            },
+            {
+              "word": "thinner",
+              "meaning": "（thin 的比较级）更瘦的"
+            },
+            {
+              "word": "heavier",
+              "meaning": "（heavy 的比较级）更重的"
+            },
+            {
+              "word": "bigger",
+              "meaning": "（big 的比较级）更大的"
+            },
+            {
+              "word": "smaller",
+              "meaning": "（small 的比较级）更小的"
+            },
+            {
+              "word": "stronger",
+              "meaning": "（strong 的比较级）更强壮的"
+            },
+            {
+              "word": "dinosaur",
+              "meaning": "恐龙"
+            },
+            {
+              "word": "hall",
+              "meaning": "大厅"
+            },
+            {
+              "word": "metre",
+              "meaning": "米（美式英语：meter）"
+            },
+            {
+              "word": "than",
+              "meaning": "比"
+            },
+            {
+              "word": "both",
+              "meaning": "两个都"
+            },
+            {
+              "word": "kilogram",
+              "meaning": "千克；公斤"
+            },
+            {
+              "word": "countryside",
+              "meaning": "乡村"
+            },
+            {
+              "word": "lower",
+              "meaning": "（low 的比较级）更低地"
+            },
+            {
+              "word": "shadow",
+              "meaning": "阴影；影子"
+            },
+            {
+              "word": "smarter",
+              "meaning": "（smart 的比较级）更聪明的"
+            },
+            {
+              "word": "become",
+              "meaning": "开始变得；变成"
+            }
+          ]
+        },
+        {
+          "code": "u2",
+          "title": "Unit 2 Last weekend",
+          "note": "待核对。来自PEP（三年级起点）六年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "cleaned",
+              "meaning": "（clean 的过去式）打扫"
+            },
+            {
+              "word": "stayed",
+              "meaning": "（stay 的过去式）停留；待"
+            },
+            {
+              "word": "washed",
+              "meaning": "（wash 的过去式）洗"
+            },
+            {
+              "word": "watched",
+              "meaning": "（watch 的过去式）看"
+            },
+            {
+              "word": "had",
+              "meaning": "（have 的过去式）患病；得病"
+            },
+            {
+              "word": "had a cold",
+              "meaning": "感冒"
+            },
+            {
+              "word": "slept",
+              "meaning": "（sleep 的过去式）睡觉"
+            },
+            {
+              "word": "read",
+              "meaning": "（read 的过去式）读"
+            },
+            {
+              "word": "saw",
+              "meaning": "（see 的过去式）看见"
+            },
+            {
+              "word": "last",
+              "meaning": "最近的；上一个的"
+            },
+            {
+              "word": "yesterday",
+              "meaning": "昨天"
+            },
+            {
+              "word": "before",
+              "meaning": "在…………之前"
+            },
+            {
+              "word": "drank",
+              "meaning": "（drink 的过去式）喝"
+            },
+            {
+              "word": "show",
+              "meaning": "演出"
+            },
+            {
+              "word": "magazine",
+              "meaning": "杂志"
+            },
+            {
+              "word": "better",
+              "meaning": "（well 的比较级）更好的"
+            },
+            {
+              "word": "faster",
+              "meaning": "（fast 的比较级）更快的"
+            },
+            {
+              "word": "hotel",
+              "meaning": "旅馆"
+            },
+            {
+              "word": "fixed",
+              "meaning": "（fix 的过去式）修理"
+            },
+            {
+              "word": "broken",
+              "meaning": "破损的"
+            },
+            {
+              "word": "lamp",
+              "meaning": "台灯"
+            },
+            {
+              "word": "loud",
+              "meaning": "喧闹的；大声的"
+            },
+            {
+              "word": "enjoy",
+              "meaning": "享受…………乐趣；喜爱"
+            },
+            {
+              "word": "stay",
+              "meaning": "暂住；逗留"
+            }
+          ]
+        },
+        {
+          "code": "u3",
+          "title": "Unit 3 Where did you go?",
+          "note": "待核对。来自PEP（三年级起点）六年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "went",
+              "meaning": "（go 的过去式）去"
+            },
+            {
+              "word": "camp",
+              "meaning": "野营"
+            },
+            {
+              "word": "went camping",
+              "meaning": "（尤指在假日）野营"
+            },
+            {
+              "word": "fish",
+              "meaning": "钓鱼；捕鱼"
+            },
+            {
+              "word": "went fishing",
+              "meaning": "去钓鱼"
+            },
+            {
+              "word": "rode",
+              "meaning": "（ride 的过去式）骑（马；自行车）"
+            },
+            {
+              "word": "hurt",
+              "meaning": "（hurt 的过去式）（使）受伤"
+            },
+            {
+              "word": "ate",
+              "meaning": "（eat 的过去式）吃"
+            },
+            {
+              "word": "took",
+              "meaning": "（take 的过去式）拍照"
+            },
+            {
+              "word": "took pictures",
+              "meaning": "照相"
+            },
+            {
+              "word": "bought",
+              "meaning": "（buy 的过去式）买"
+            },
+            {
+              "word": "gift",
+              "meaning": "礼物"
+            },
+            {
+              "word": "fell",
+              "meaning": "（fall的过去式）摔倒"
+            },
+            {
+              "word": "off",
+              "meaning": "从（某处）落下"
+            },
+            {
+              "word": "Labour Day",
+              "meaning": "劳动节"
+            },
+            {
+              "word": "mule",
+              "meaning": "骡子"
+            },
+            {
+              "word": "Turpan",
+              "meaning": "吐鲁番"
+            },
+            {
+              "word": "could",
+              "meaning": "（can 的过去式）能"
+            },
+            {
+              "word": "till",
+              "meaning": "直到"
+            },
+            {
+              "word": "beach",
+              "meaning": "海滩；沙滩"
+            },
+            {
+              "word": "basket",
+              "meaning": "篮；筐"
+            },
+            {
+              "word": "part",
+              "meaning": "角色"
+            },
+            {
+              "word": "licked",
+              "meaning": "（lick 的过去式）舔"
+            },
+            {
+              "word": "laughed",
+              "meaning": "（laugh 的过去式）笑"
+            }
+          ]
+        },
+        {
+          "code": "u4",
+          "title": "Unit 4 Then and now",
+          "note": "待核对。来自PEP（三年级起点）六年级下册单元词汇表（Copyright 2013，2014年10月第1版）。",
+          "words": [
+            {
+              "word": "dining hall",
+              "meaning": "饭厅"
+            },
+            {
+              "word": "grass",
+              "meaning": "草坪"
+            },
+            {
+              "word": "gym",
+              "meaning": "体育馆"
+            },
+            {
+              "word": "ago",
+              "meaning": "以前"
+            },
+            {
+              "word": "cycling",
+              "meaning": "骑自行车运动（或活动）"
+            },
+            {
+              "word": "go cycling",
+              "meaning": "去骑自行车"
+            },
+            {
+              "word": "ice-skate",
+              "meaning": "滑冰"
+            },
+            {
+              "word": "badminton",
+              "meaning": "羽毛球运动"
+            },
+            {
+              "word": "star",
+              "meaning": "星"
+            },
+            {
+              "word": "easy",
+              "meaning": "容易的"
+            },
+            {
+              "word": "look up",
+              "meaning": "（在词典中或通过电脑）查阅"
+            },
+            {
+              "word": "Internet",
+              "meaning": "互联网"
+            },
+            {
+              "word": "different",
+              "meaning": "不同的"
+            },
+            {
+              "word": "active",
+              "meaning": "积极的；活跃的"
+            },
+            {
+              "word": "race",
+              "meaning": "赛跑"
+            },
+            {
+              "word": "nothing",
+              "meaning": "没有什么"
+            },
+            {
+              "word": "thought",
+              "meaning": "（think 的过去式）想"
+            },
+            {
+              "word": "felt",
+              "meaning": "（feel 的过去式）感觉"
+            },
+            {
+              "word": "cheetah",
+              "meaning": "猎豹"
+            },
+            {
+              "word": "trip",
+              "meaning": "绊倒"
+            },
+            {
+              "word": "woke",
+              "meaning": "（wake 的过去式）醒"
+            },
+            {
+              "word": "dream",
+              "meaning": "梦"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

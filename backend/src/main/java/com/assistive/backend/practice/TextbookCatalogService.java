@@ -29,21 +29,54 @@ public class TextbookCatalogService {
         this.jdbc = jdbc;
     }
 
-    public void seedIfEmpty() {
-        long existing = jdbc.sql("SELECT COUNT(*) FROM textbook_subject").query(Long.class).single();
-        if (existing > 0) {
-            return;
-        }
+    /**
+     * 按 catalog.json 补上还没有的册。科目、版本按 code 复用。
+     * 年级和上下册已经在库里的，整册跳过，不改课次、词语和 id。
+     */
+    public void seedMissing() {
         JsonNode root = readCatalog();
         for (JsonNode book : root.path("books")) {
-            long subjectId = insertSubject(book.path("subject"));
-            long editionId = insertEdition(subjectId, book.path("edition"));
-            long volumeId = insertVolume(editionId, book.path("volume"));
+            long subjectId = findOrCreateSubject(book.path("subject"));
+            long editionId = findOrCreateEdition(subjectId, book.path("edition"));
+            JsonNode volume = book.path("volume");
+            if (volumeExists(editionId, volume)) {
+                continue;
+            }
+            long volumeId = insertVolume(editionId, volume);
             int order = 1;
             for (JsonNode lesson : book.path("lessons")) {
                 insertLesson(volumeId, lesson, order++);
             }
         }
+    }
+
+    private long findOrCreateSubject(JsonNode node) {
+        String code = node.path("code").asString();
+        var found = jdbc.sql("SELECT id FROM textbook_subject WHERE code = :code")
+                .param("code", code).query(Long.class).optional();
+        if (found.isPresent()) {
+            return found.get();
+        }
+        return insertSubject(node);
+    }
+
+    private long findOrCreateEdition(long subjectId, JsonNode node) {
+        String code = node.path("code").asString();
+        var found = jdbc.sql("SELECT id FROM textbook_edition WHERE code = :code")
+                .param("code", code).query(Long.class).optional();
+        if (found.isPresent()) {
+            return found.get();
+        }
+        return insertEdition(subjectId, node);
+    }
+
+    private boolean volumeExists(long editionId, JsonNode node) {
+        Integer count = jdbc.sql("""
+                SELECT COUNT(*) FROM textbook_volume
+                WHERE edition_id = :editionId AND grade = :grade AND term = :term
+                """).param("editionId", editionId).param("grade", node.path("grade").asInt())
+                .param("term", node.path("term").asString()).query(Integer.class).single();
+        return count != null && count > 0;
     }
 
     /**
