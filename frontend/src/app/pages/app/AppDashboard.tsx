@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Play, Database, BrainCircuit, Terminal, History, FileBarChart, Smartphone, CheckCircle2, CircleDashed, ArrowRight } from 'lucide-react';
+import { Play, Database, BrainCircuit, Terminal, History, FileBarChart, Smartphone, CheckCircle2, CircleDashed, ArrowRight, PieChart } from 'lucide-react';
 import { Link } from 'react-router';
 import { RecentPractice } from '../../learning/RecentPractice';
 import { dateLabel, useResource } from '../../learning/api';
@@ -48,6 +48,12 @@ export const AppDashboard = () => {
       desc: "按知识点查看正确率、错因分布，并按错因给出补救推荐。",
       icon: <FileBarChart className="w-5 h-5" />,
       path: "/app/reports"
+    },
+    {
+      title: "家长报告",
+      desc: "看这个账号最近 7 天、30 天或全部的正确率、错因、还没掌握的词，以及拍照批改的分数。",
+      icon: <PieChart className="w-5 h-5" />,
+      path: "/app/parent-report"
     },
     {
       title: "设备绑定",

@@ -315,6 +315,33 @@ export type LessonTaskSummary = {
   playedCount: number; wordCount: number; gradingStatus: string; createdAt: string;
 };
 
+export type ParentDay = { date: string; answered: number; correct: number; accuracy: number };
+export type ParentSubject = {
+  code: string; name: string; sessionCount: number; answered: number; correct: number; accuracy: number | null;
+};
+export type ParentLesson = {
+  lessonId: string | null; subjectCode: string; subjectName: string; title: string; label: string;
+  answered: number; correct: number; accuracy: number | null;
+};
+export type ParentGrade = {
+  taskId: string; lessonId: string; subjectCode: string; subjectName: string; title: string; label: string;
+  score: number; comment: string; gradedAt: string | null; correct: number; total: number;
+};
+export type ParentWord = {
+  spelling: string; writing: string; wrongCount: number; attemptCount: number; lastWrong: boolean;
+  source: string; lessonId: string | null; lessonTitle: string; lessonLabel: string;
+  subjectCode: string; subjectName: string;
+};
+export type LessonAction = {
+  lessonId: string; title: string; label: string; subjectCode: string; mode: string; words: string[];
+};
+export type ParentReport = {
+  range: string; rangeLabel: string; fromDate: string; toDate: string; empty: boolean;
+  sessionCount: number; remedialCount: number; answered: number; correct: number; accuracy: number;
+  summary: string; daily: ParentDay[]; subjects: ParentSubject[]; lessons: ParentLesson[];
+  gradingHistory: ParentGrade[]; causes: CauseCount[]; unmastered: ParentWord[]; lessonActions: LessonAction[];
+};
+
 export const practicePath = (id: string) => `/app/practice?sessionId=${id}`;
 export const sessionEndpoint = (id: string) => `/api/practice/sessions/${encodeURIComponent(id)}`;
 export const accuracy = (correct: number, total: number) => total ? `${(100 * correct / total).toFixed(1)}%` : '—';
