@@ -177,7 +177,7 @@ export const LessonPage = () => {
                 setLessonId(next?.lessons[0]?.id ?? null);
               }} className={selectClass}>
                 {(edition?.volumes || []).map(item => (
-                  <option key={item.id} value={item.id}>{item.grade}年级{item.term}册{item.verified ? '' : ' · 待核对'}</option>
+                  <option key={item.id} value={item.id}>{item.title}{item.verified ? '' : ' · 待核对'}</option>
                 ))}
               </select>
             </Field>
