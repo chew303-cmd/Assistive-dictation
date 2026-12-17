@@ -306,7 +306,7 @@ export type TextbookLessonDetail = {
 };
 export type LessonWordProgress = { index: number; word: string; meaning: string; played: boolean; current: boolean };
 export type LessonTask = {
-  taskId: string; sessionId: string; lessonId: string; subjectCode: string; mode: 'READ_ONLY' | 'VOICE';
+  taskId: string; sessionId: string; lessonId: string | null; subjectCode: string; mode: 'READ_ONLY' | 'VOICE';
   status: string; currentIndex: number; playedCount: number; wordCount: number; textbookLabel: string;
   command: string; listensForAnswer: boolean; gradingStatus: string; words: LessonWordProgress[];
 };

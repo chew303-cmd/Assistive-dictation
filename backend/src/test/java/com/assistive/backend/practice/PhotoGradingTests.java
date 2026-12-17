@@ -116,6 +116,61 @@ class PhotoGradingTests {
     }
 
     @Test
+    void customWrongWordsGradeIntoRecordsAndParentReport() throws Exception {
+        long lessonId = lessonId("yuwen", "草原");
+        HttpResult started = send("POST", "/api/lesson-tasks",
+                "{\"lessonId\":" + lessonId + ",\"title\":\"本次错词重练\",\"words\":[\"绿毯\",\"线条\",\"绿毯\"]}", auth());
+        assertEquals(200, started.status(), started.body().toString());
+        assertEquals(2, started.body().path("data").path("wordCount").asInt());
+        assertEquals("绿毯", started.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("线条", started.body().path("data").path("words").get(1).path("word").asText());
+        String taskId = started.body().path("data").path("taskId").asText();
+        HttpResult finished = send("POST", "/api/lesson-tasks/" + taskId + "/command", "{\"action\":\"finish\"}", auth());
+        assertEquals("FINISHED", finished.body().path("data").path("status").asText());
+
+        HttpResult graded = upload("/api/grading/tasks/" + taskId);
+        assertEquals(200, graded.status(), graded.body().toString());
+        JsonNode data = graded.body().path("data");
+        assertEquals(50.0, data.path("score").asDouble(), 0.05);
+        assertEquals(2, data.path("words").size());
+        assertEquals("绿毯", data.path("words").get(0).path("expected").asText());
+        assertTrue(data.path("words").get(0).path("correct").asBoolean());
+        assertEquals("线条", data.path("words").get(1).path("expected").asText());
+        assertEquals("线", data.path("words").get(1).path("recognized").asText());
+        assertFalse(data.path("words").get(1).path("correct").asBoolean());
+        assertTrue(data.path("comment").asText().contains("写对了 1 个"));
+
+        HttpResult attempts = send("GET", "/api/practice/attempts", "", auth());
+        JsonNode blanket = find(attempts.body().path("data"), "绿毯");
+        assertEquals("PHOTO", blanket.path("source").asText());
+        assertTrue(blanket.path("correct").asBoolean());
+        JsonNode line = find(attempts.body().path("data"), "线条");
+        assertEquals("PHOTO", line.path("source").asText());
+        assertFalse(line.path("correct").asBoolean());
+
+        HttpResult report = send("GET", "/api/practice/parent-report?range=all", "", auth());
+        assertEquals(200, report.status(), report.body().toString());
+        JsonNode point = null;
+        for (JsonNode item : report.body().path("data").path("gradingHistory")) {
+            if (taskId.equals(item.path("taskId").asText())) {
+                point = item;
+            }
+        }
+        assertTrue(point != null, report.body().toString());
+        assertEquals(50.0, point.path("score").asDouble(), 0.05);
+        assertEquals(1, point.path("correct").asInt());
+        assertEquals(2, point.path("total").asInt());
+        boolean listed = false;
+        for (JsonNode word : report.body().path("data").path("unmastered")) {
+            if ("线条".equals(word.path("spelling").asText())) {
+                listed = true;
+                assertEquals("PHOTO", word.path("source").asText());
+            }
+        }
+        assertTrue(listed, report.body().path("data").path("unmastered").toString());
+    }
+
+    @Test
     void emptyLessonSaysTheFamilyCanAddWords() throws Exception {
         long lessonId = lessonId("yuwen", "金色的鱼钩");
         HttpResult detail = send("GET", "/api/textbooks/lessons/" + lessonId, "", auth());

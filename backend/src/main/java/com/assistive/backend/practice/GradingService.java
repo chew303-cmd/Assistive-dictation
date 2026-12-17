@@ -220,7 +220,9 @@ public class GradingService {
                 Long.toString(sheet.sessionId()), sheet.label(), sheet.status(), sheet.score(),
                 sheet.comment() == null ? "" : sheet.comment(), message == null ? "" : message, words,
                 photos.stream().map(photo -> new PhotoView(Long.toString(photo.id()),
-                        "/api/grading/photos/" + photo.id())).toList());
+                        "/api/grading/photos/" + photo.id())).toList(),
+                sheet.subjectCode() == null ? "" : sheet.subjectCode(),
+                sheet.lessonId() == null ? "" : Long.toString(sheet.lessonId()));
     }
 
     private List<Item> items(long sessionId) {
@@ -232,14 +234,20 @@ public class GradingService {
 
     private Sheet sheet(long userId, long taskId) {
         return jdbc.sql("""
-                SELECT s.id, s.task_id, s.session_id, s.status, s.score, s.comment, t.textbook_label, t.status AS task_status
+                SELECT s.id, s.task_id, s.session_id, s.status, s.score, s.comment, t.textbook_label,
+                       t.status AS task_status, t.subject_code, t.lesson_id
                 FROM grading_sheet s
                 JOIN lesson_task t ON t.id = s.task_id
                 WHERE s.task_id = :taskId AND s.user_id = :userId
-                """).param("taskId", taskId).param("userId", userId).query((rs, row) -> new Sheet(
-                rs.getLong("id"), rs.getLong("task_id"), rs.getLong("session_id"), rs.getString("status"),
-                rs.getObject("score") == null ? null : rs.getDouble("score"), rs.getString("comment"),
-                rs.getString("textbook_label"), rs.getString("task_status"))).optional()
+                """).param("taskId", taskId).param("userId", userId).query((rs, row) -> {
+                    long lesson = rs.getLong("lesson_id");
+                    Long lessonId = rs.wasNull() ? null : lesson;
+                    return new Sheet(
+                            rs.getLong("id"), rs.getLong("task_id"), rs.getLong("session_id"), rs.getString("status"),
+                            rs.getObject("score") == null ? null : rs.getDouble("score"), rs.getString("comment"),
+                            rs.getString("textbook_label"), rs.getString("task_status"), rs.getString("subject_code"),
+                            lessonId);
+                }).optional()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到这轮听写的批改"));
     }
 
@@ -265,7 +273,8 @@ public class GradingService {
     }
 
     public record GradeView(String taskId, String sheetId, String sessionId, String textbookLabel, String status,
-                            Double score, String comment, String message, List<WordMark> words, List<PhotoView> photos) {
+                            Double score, String comment, String message, List<WordMark> words, List<PhotoView> photos,
+                            String subjectCode, String lessonId) {
     }
 
     public record WordMark(int position, String expected, String recognized, boolean correct, String detail,
@@ -279,7 +288,7 @@ public class GradingService {
     }
 
     private record Sheet(long id, long taskId, long sessionId, String status, Double score, String comment,
-                         String label, String taskStatus) {
+                         String label, String taskStatus, String subjectCode, Long lessonId) {
     }
 
     private record Item(long id, int position, String expected) {

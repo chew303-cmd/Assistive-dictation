@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Link, useOutletContext } from 'react-router';
+import { Link, useNavigate, useOutletContext } from 'react-router';
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { errorText, post, useResource } from '../../learning/api';
-import type { LessonAction, ParentReport, User } from '../../learning/api';
+import type { LessonAction, ParentReport, ParentWord, User } from '../../learning/api';
 import { Issue, Loading } from '../../learning/Shared';
 
 const ranges = [
@@ -19,6 +19,7 @@ const sourceLabel: Record<string, string> = {
 
 export const ParentReportPage = () => {
   const account = useOutletContext<User>();
+  const navigate = useNavigate();
   const [range, setRange] = useState<(typeof ranges)[number]['id']>('7d');
   const report = useResource<ParentReport>(`/api/practice/parent-report?range=${range}`);
   const [busy, setBusy] = useState('');
@@ -26,6 +27,29 @@ export const ParentReportPage = () => {
   const [actionError, setActionError] = useState('');
   const data = report.data;
   const name = account?.nickname || account?.username || '当前账号';
+  const wrongGroups = data && !data.empty ? retryGroups(data.unmastered) : [];
+
+  async function retryWrong(group: RetryGroup) {
+    if (busy) return;
+    setBusy(group.code);
+    setNotice('');
+    setActionError('');
+    try {
+      const body: { words: string[]; mode: string; subjectCode: string; title: string; lessonId?: number } = {
+        words: group.words,
+        mode: group.code === 'english' ? 'VOICE' : 'READ_ONLY',
+        subjectCode: group.code,
+        title: `${group.name}错词重练`,
+      };
+      if (group.lessonId) body.lessonId = Number(group.lessonId);
+      await post('/api/lesson-tasks', body);
+      navigate('/app/lesson');
+    } catch (caught) {
+      setActionError(errorText(caught));
+    } finally {
+      setBusy('');
+    }
+  }
 
   async function assign(action: LessonAction) {
     if (busy) return;
@@ -34,7 +58,7 @@ export const ParentReportPage = () => {
     setActionError('');
     try {
       await post('/api/lesson-tasks', { lessonId: Number(action.lessonId), mode: action.mode });
-      setNotice(`已把「${action.title}」整课交给绑定的设备。设备连上或说「开始听写」后会开始念。这一下发的是整课，不能只挑还没掌握的词。`);
+      setNotice(`已把「${action.title}」整课交给绑定的设备。设备连上或说「开始听写」后会开始念。`);
     } catch (caught) {
       setActionError(errorText(caught));
     } finally {
@@ -204,9 +228,27 @@ export const ParentReportPage = () => {
               ))}
             </ul>
           )}
+          {wrongGroups.length > 0 && (
+            <div className="mt-5 space-y-3">
+              <p className="text-[13px] text-[#6E6E73]">只把下面这些还没掌握的词交给设备。语文和英语分开下发。</p>
+              {wrongGroups.map(group => {
+                const label = wrongGroups.length > 1 ? `只重练${group.name}错词` : '只重练这些错词';
+                return (
+                  <div key={group.code} className="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <button type="button" disabled={busy === group.code}
+                      className="px-4 py-2 bg-[#1D1D1F] text-white rounded-[8px] text-[13px] font-bold disabled:opacity-50"
+                      onClick={() => retryWrong(group)}>
+                      {busy === group.code ? '正在下发…' : label}
+                    </button>
+                    <span className="text-[13px] text-[#6E6E73]">{group.name} · {preview(group.words)}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
           {data.lessonActions.length > 0 && (
             <div className="mt-5 space-y-3">
-              <p className="text-[13px] text-[#6E6E73]">按现有接口，只能把这些词所在的整课再交给设备，不能单独挑词。</p>
+              <p className="text-[13px] text-[#6E6E73]">也可以把这些词所在的整课再交给设备。</p>
               {data.lessonActions.map(action => (
                 <div key={action.lessonId} className="flex flex-col sm:flex-row sm:items-center gap-3">
                   <button type="button" disabled={busy === action.lessonId}
@@ -221,8 +263,7 @@ export const ParentReportPage = () => {
           )}
           {data.unmastered.some(word => !word.lessonId) && (
             <p className="text-[13px] text-[#6E6E73] mt-4">
-              没有课文的词来自词表练习或设备词表。现有接口不能把这几个词单独下发。
-              <Link to="/app/lesson" className="ml-2 font-bold underline">去按课听写</Link>
+              没有课文的词来自词表练习或设备词表，会和同一科目的错词一起重练。
             </p>
           )}
           {notice && <p className="text-[14px] mt-4">{notice}</p>}
@@ -267,6 +308,33 @@ function percent(value: number | null) {
 function dayLabel(value: string) {
   const [, month, day] = value.split('-');
   return `${Number(month)}/${Number(day)}`;
+}
+
+type RetryGroup = { code: string; name: string; words: string[]; lessonId: string | null };
+
+function retryGroups(words: ParentWord[]): RetryGroup[] {
+  const buckets = new Map<string, ParentWord[]>();
+  for (const word of words) {
+    const code = word.subjectCode === 'english' || word.subjectCode === 'yuwen'
+      ? word.subjectCode
+      : (/[A-Za-z]/.test(word.spelling) ? 'english' : 'yuwen');
+    const list = buckets.get(code) ?? [];
+    list.push(word);
+    buckets.set(code, list);
+  }
+  return [...buckets.entries()].map(([code, list]) => {
+    const spellings: string[] = [];
+    const seen = new Set<string>();
+    for (const word of list) {
+      const key = word.spelling.trim().toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      spellings.push(word.spelling.trim());
+    }
+    const lessonIds = [...new Set(list.map(word => word.lessonId).filter((id): id is string => Boolean(id)))];
+    const lessonId = lessonIds.length === 1 && list.every(word => word.lessonId === lessonIds[0]) ? lessonIds[0] : null;
+    return { code, name: code === 'yuwen' ? '语文' : '英语', words: spellings, lessonId };
+  }).filter(group => group.words.length > 0);
 }
 
 function preview(words: string[]) {

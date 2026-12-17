@@ -10,16 +10,24 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Types;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
  * 网页发起按课听写，设备来领。判分仍走 PracticeService。语文和「只念不答」不收语音作答。
  * 每一轮同时留下一份待拍照批改的词语清单。
+ * 不传 words 时仍念整课。传入 words 时只念勾选的词，或跨课的一组错词。
  */
 @Service
 @Transactional
@@ -35,6 +43,7 @@ public class LessonTaskService {
     private static final Set<String> COMMANDS = Set.of("PAUSE", "RESUME", "REPEAT", "FINISH");
     private static final Set<String> EVENTS = Set.of("word_played", "paused", "resumed", "repeated", "finished");
     private static final String UNCLASSIFIED = "unclassified";
+    private static final int MAX_WORDS = 50;
 
     private final JdbcClient jdbc;
     private final TextbookCatalogService textbooks;
@@ -49,13 +58,83 @@ public class LessonTaskService {
         this.practice = practice;
     }
 
-    public TaskView start(long userId, long lessonId, String requestedMode) {
+    public TaskView start(long userId, Long lessonId, String requestedMode, List<String> words, String title,
+                          String subjectCode) {
+        if (words == null) {
+            return startWhole(userId, lessonId == null ? 0 : lessonId, requestedMode);
+        }
+        List<String> requested = normalizeWords(words);
+        if (requested.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "请至少选择一个词");
+        }
+        if (lessonId != null && lessonId > 0) {
+            return startSubset(userId, lessonId, requestedMode, subjectCode, title, requested);
+        }
+        return startAcross(userId, requestedMode, subjectCode, title, requested);
+    }
+
+    private TaskView startWhole(long userId, long lessonId, String requestedMode) {
         LessonMeta lesson = textbooks.meta(lessonId);
         List<WordRow> words = textbooks.words(lessonId);
         if (words.isEmpty()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "这一课的词语表是空的，先核对教材后再听写");
         }
         String mode = modeOf(lesson.subjectCode(), requestedMode);
+        String deviceId = requireDevice(userId);
+        long sessionId = createSession(userId, lesson.id(), lesson.shortLabel(), lesson.textbookLabel(), mode,
+                lesson.subjectCode(), words);
+        return insertTask(userId, deviceId, lesson.id(), sessionId, lesson.subjectCode(), mode, lesson.textbookLabel());
+    }
+
+    private TaskView startSubset(long userId, long lessonId, String requestedMode, String subjectCode, String title,
+                                 List<String> requested) {
+        LessonMeta lesson = textbooks.meta(lessonId);
+        if (!blank(subjectCode) && !lesson.subjectCode().equalsIgnoreCase(subjectCode.strip())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "这些词和所选科目不一致");
+        }
+        Map<String, WordRow> byKey = new LinkedHashMap<>();
+        for (WordRow word : textbooks.words(lessonId)) {
+            byKey.putIfAbsent(keyOf(word.word()), word);
+        }
+        List<WordRow> chosen = new ArrayList<>();
+        for (String text : requested) {
+            WordRow found = byKey.get(keyOf(text));
+            if (found == null) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "「" + text + "」不在这一课里");
+            }
+            chosen.add(found);
+        }
+        String mode = modeOf(lesson.subjectCode(), requestedMode);
+        String deviceId = requireDevice(userId);
+        String label = blank(title) ? lesson.textbookLabel() : fit(title, 200);
+        String unitName = blank(title) ? lesson.shortLabel() : fit(title, 80);
+        long sessionId = createSession(userId, lesson.id(), unitName, label, mode, lesson.subjectCode(), chosen);
+        return insertTask(userId, deviceId, lesson.id(), sessionId, lesson.subjectCode(), mode, label);
+    }
+
+    private TaskView startAcross(long userId, String requestedMode, String rawSubject, String title,
+                                 List<String> requested) {
+        String subject = subjectOf(rawSubject);
+        String mode = modeOf(subject, requestedMode);
+        String deviceId = requireDevice(userId);
+        Map<String, CatalogHit> known = lookup(subject);
+        List<WordRow> chosen = new ArrayList<>();
+        for (String text : requested) {
+            CatalogHit hit = known.get(keyOf(text));
+            if (hit == null) {
+                chosen.add(new WordRow(0, text, "", false));
+            } else {
+                chosen.add(new WordRow(0, hit.word(), hit.meaning() == null ? "" : hit.meaning(), false));
+            }
+        }
+        String heading = blank(title) ? "错词重练" : title.strip();
+        String subjectName = "yuwen".equals(subject) ? "语文" : "英语";
+        String label = fit(subjectName + " · " + heading, 200);
+        long sessionId = createSession(userId, null, heading, label, mode, subject, chosen);
+        return insertTask(userId, deviceId, null, sessionId, subject, mode, label);
+    }
+
+    private String requireDevice(long userId) {
         var binding = bindings.current(userId);
         if (!binding.bound() || binding.deviceId() == null || binding.deviceId().isBlank()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
@@ -68,7 +147,11 @@ public class LessonTaskService {
         if (active > 0) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "已经有一轮按课听写还没结束");
         }
-        long sessionId = createSession(userId, lesson, mode, words);
+        return binding.deviceId();
+    }
+
+    private TaskView insertTask(long userId, String deviceId, Long lessonId, long sessionId, String subject,
+                                String mode, String label) {
         LocalDateTime now = now();
         GeneratedKeyHolder key = new GeneratedKeyHolder();
         jdbc.sql("""
@@ -78,15 +161,16 @@ public class LessonTaskService {
                 VALUES
                     (:userId, :deviceId, :lessonId, :sessionId, :subject, :mode, 'PENDING',
                      0, 0, 'NONE', :label, :now, :now)
-                """).param("userId", userId).param("deviceId", binding.deviceId()).param("lessonId", lessonId)
-                .param("sessionId", sessionId).param("subject", lesson.subjectCode()).param("mode", mode)
-                .param("label", lesson.textbookLabel()).param("now", now).update(key, "id");
+                """).param("userId", userId).param("deviceId", deviceId)
+                .param("lessonId", lessonId, Types.BIGINT).param("sessionId", sessionId)
+                .param("subject", subject).param("mode", mode).param("label", label).param("now", now)
+                .update(key, "id");
         long taskId = key.getKey().longValue();
         jdbc.sql("""
                 INSERT INTO grading_sheet (task_id, session_id, user_id, lesson_id, status, created_at)
                 VALUES (:taskId, :sessionId, :userId, :lessonId, 'AWAITING_PHOTO', :now)
                 """).param("taskId", taskId).param("sessionId", sessionId).param("userId", userId)
-                .param("lessonId", lessonId).param("now", now).update();
+                .param("lessonId", lessonId, Types.BIGINT).param("now", now).update();
         return view(taskId);
     }
 
@@ -109,7 +193,7 @@ public class LessonTaskService {
     public List<TaskSummary> history(long userId) {
         return jdbc.sql("""
                 SELECT t.id, t.session_id, t.textbook_label, t.mode, t.status, t.played_count,
-                       (SELECT COUNT(*) FROM textbook_word w WHERE w.lesson_id = t.lesson_id) AS word_count,
+                       (SELECT COUNT(*) FROM practice_item i WHERE i.session_id = t.session_id) AS word_count,
                        g.status AS grading_status, t.created_at
                 FROM lesson_task t
                 LEFT JOIN grading_sheet g ON g.task_id = t.id
@@ -196,7 +280,7 @@ public class LessonTaskService {
             }
             return view(taskId);
         }
-        int wordCount = wordCount(row.lessonId());
+        int wordCount = wordCount(row.sessionId());
         int safeIndex = Math.max(0, Math.min(index, Math.max(0, wordCount - 1)));
         LocalDateTime now = now();
         int played = row.playedCount();
@@ -253,24 +337,24 @@ public class LessonTaskService {
         return practice.gradeLessonItem(row.userId(), row.sessionId(), itemId, answer, asrText, process);
     }
 
-    private long createSession(long userId, LessonMeta lesson, String mode, List<WordRow> words) {
+    private long createSession(long userId, Long lessonId, String unitName, String label, String mode,
+                               String subject, List<WordRow> words) {
         long unitId = lessonUnitId();
         ensureUnclassified();
         long wordId = placeholderWord(unitId);
         LocalDateTime now = now();
-        String unitName = fit(lesson.shortLabel(), 80);
         GeneratedKeyHolder key = new GeneratedKeyHolder();
         jdbc.sql("""
                 INSERT INTO practice_session
                     (user_id, unit_id, unit_name, created_at, lesson_id, textbook_label, answer_mode)
                 VALUES (:userId, :unitId, :unitName, :created, :lessonId, :label, :mode)
-                """).param("userId", userId).param("unitId", unitId).param("unitName", unitName)
-                .param("created", now).param("lessonId", lesson.id()).param("label", fit(lesson.textbookLabel(), 200))
-                .param("mode", mode).update(key, "id");
+                """).param("userId", userId).param("unitId", unitId).param("unitName", fit(unitName, 80))
+                .param("created", now).param("lessonId", lessonId, Types.BIGINT)
+                .param("label", fit(label, 200)).param("mode", mode).update(key, "id");
         long sessionId = key.getKey().longValue();
         int position = 1;
         for (WordRow word : words) {
-            String prompt = promptOf(lesson.subjectCode(), word);
+            String prompt = promptOf(subject, word);
             jdbc.sql("""
                     INSERT INTO practice_item
                         (session_id, word_id, position, prompt, expected_spelling, knowledge_code, source)
@@ -319,7 +403,7 @@ public class LessonTaskService {
 
     private TaskRow owned(long userId, long taskId) {
         return jdbc.sql(TASK_SQL + " WHERE id = :id AND user_id = :userId FOR UPDATE")
-                .param("id", taskId).param("userId", userId).query(TaskRow.class).optional()
+                .param("id", taskId).param("userId", userId).query(this::mapTask).optional()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到这轮按课听写"));
     }
 
@@ -329,7 +413,7 @@ public class LessonTaskService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "缺少设备 ID");
         }
         TaskRow row = jdbc.sql(TASK_SQL + " WHERE id = :id FOR UPDATE")
-                .param("id", taskId).query(TaskRow.class).optional()
+                .param("id", taskId).query(this::mapTask).optional()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "找不到这轮按课听写"));
         if (!row.deviceId().equals(key)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "这轮听写不属于这台设备");
@@ -338,17 +422,18 @@ public class LessonTaskService {
     }
 
     private TaskView view(long taskId) {
-        TaskRow row = jdbc.sql(TASK_SQL + " WHERE id = :id").param("id", taskId).query(TaskRow.class).single();
+        TaskRow row = jdbc.sql(TASK_SQL + " WHERE id = :id").param("id", taskId).query(this::mapTask).single();
         return view(row);
     }
 
     private TaskView view(TaskRow row) {
-        List<WordRow> words = textbooks.words(row.lessonId());
-        List<WordProgress> progress = new java.util.ArrayList<>();
+        List<SnapshotWord> words = snapshot(row.sessionId());
+        List<WordProgress> progress = new ArrayList<>();
         for (int i = 0; i < words.size(); i++) {
-            WordRow word = words.get(i);
-            progress.add(new WordProgress(i, word.word(), word.meaning(), i < row.playedCount(),
-                    i == row.currentIndex() && OPEN.contains(row.status())));
+            SnapshotWord word = words.get(i);
+            String spelling = word.spelling() == null ? "" : word.spelling();
+            progress.add(new WordProgress(i, spelling, meaningOf(row.subjectCode(), spelling, word.prompt()),
+                    i < row.playedCount(), i == row.currentIndex() && OPEN.contains(row.status())));
         }
         String grading = jdbc.sql("SELECT status FROM grading_sheet WHERE task_id = :id")
                 .param("id", row.id()).query(String.class).optional().orElse("");
@@ -358,9 +443,92 @@ public class LessonTaskService {
                 row.command(), listens, grading, progress);
     }
 
-    private int wordCount(long lessonId) {
-        return jdbc.sql("SELECT COUNT(*) FROM textbook_word WHERE lesson_id = :id")
-                .param("id", lessonId).query(Integer.class).single();
+    private int wordCount(long sessionId) {
+        return jdbc.sql("SELECT COUNT(*) FROM practice_item WHERE session_id = :id")
+                .param("id", sessionId).query(Integer.class).single();
+    }
+
+    private List<SnapshotWord> snapshot(long sessionId) {
+        return jdbc.sql("""
+                SELECT expected_spelling, prompt FROM practice_item
+                WHERE session_id = :sessionId ORDER BY position
+                """).param("sessionId", sessionId)
+                .query((rs, row) -> new SnapshotWord(rs.getString("expected_spelling"), rs.getString("prompt")))
+                .list();
+    }
+
+    private Map<String, CatalogHit> lookup(String subject) {
+        Map<String, CatalogHit> found = new LinkedHashMap<>();
+        jdbc.sql("""
+                SELECT w.word, w.meaning
+                FROM textbook_word w
+                JOIN textbook_lesson l ON l.id = w.lesson_id
+                JOIN textbook_volume v ON v.id = l.volume_id
+                JOIN textbook_edition e ON e.id = v.edition_id
+                JOIN textbook_subject s ON s.id = e.subject_id
+                WHERE s.code = :subject
+                ORDER BY w.id
+                """).param("subject", subject)
+                .query((rs, row) -> new CatalogHit(rs.getString("word"), rs.getString("meaning")))
+                .list()
+                .forEach(hit -> found.putIfAbsent(keyOf(hit.word()), hit));
+        return found;
+    }
+
+    private static List<String> normalizeWords(List<String> words) {
+        if (words.size() > MAX_WORDS) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "一次最多 50 个词");
+        }
+        List<String> out = new ArrayList<>();
+        Set<String> seen = new LinkedHashSet<>();
+        for (String raw : words) {
+            if (raw == null) {
+                continue;
+            }
+            String text = raw.strip();
+            if (text.isEmpty()) {
+                continue;
+            }
+            if (text.length() > 64) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "有个词太长");
+            }
+            if (seen.add(keyOf(text))) {
+                out.add(text);
+            }
+        }
+        return out;
+    }
+
+    private static String meaningOf(String subject, String spelling, String prompt) {
+        if ("yuwen".equals(subject) || prompt == null || prompt.isBlank() || prompt.equals(spelling)) {
+            return "";
+        }
+        return prompt;
+    }
+
+    private static String subjectOf(String raw) {
+        String text = raw == null ? "" : raw.strip().toLowerCase(Locale.ROOT);
+        if ("yuwen".equals(text) || "english".equals(text)) {
+            return text;
+        }
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "科目只能是语文或英语");
+    }
+
+    private static String keyOf(String word) {
+        return word == null ? "" : word.strip().toLowerCase(Locale.ROOT);
+    }
+
+    private static boolean blank(String value) {
+        return value == null || value.isBlank();
+    }
+
+    private TaskRow mapTask(ResultSet rs, int row) throws SQLException {
+        long lesson = rs.getLong("lesson_id");
+        Long lessonId = rs.wasNull() ? null : lesson;
+        return new TaskRow(rs.getLong("id"), rs.getLong("user_id"), rs.getString("device_id"), lessonId,
+                rs.getLong("session_id"), rs.getString("subject_code"), rs.getString("mode"), rs.getString("status"),
+                rs.getInt("current_index"), rs.getInt("played_count"), rs.getString("command"),
+                rs.getString("textbook_label"));
     }
 
     private long lessonUnitId() {
@@ -466,9 +634,15 @@ public class LessonTaskService {
                               int playedCount, int wordCount, String gradingStatus, Instant createdAt) {
     }
 
-    private record TaskRow(long id, long userId, String deviceId, long lessonId, long sessionId, String subjectCode,
+    private record TaskRow(long id, long userId, String deviceId, Long lessonId, long sessionId, String subjectCode,
                            String mode, String status, int currentIndex, int playedCount, String command,
                            String textbookLabel) {
+    }
+
+    private record SnapshotWord(String spelling, String prompt) {
+    }
+
+    private record CatalogHit(String word, String meaning) {
     }
 
     private record HistoryRow(long id, long sessionId, String textbookLabel, String mode, String status,

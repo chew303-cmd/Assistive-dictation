@@ -23,6 +23,24 @@ def test_lesson_title_drops_the_numeric_code():
     assert "01 草原" not in player.start()
 
 
+def test_retry_list_without_a_lesson_speaks_only_those_words():
+    player = LessonPlayer.from_task({
+        "taskId": "15",
+        "mode": "READ_ONLY",
+        "subjectCode": "yuwen",
+        "textbookLabel": "语文 · 错词重练",
+        "words": [{"word": "线条", "meaning": ""}, {"word": "绿毯", "meaning": ""}],
+    })
+    spoken = player.start()
+    assert "错词重练" in spoken
+    assert "线条" in spoken
+    assert "绿毯" not in spoken
+    assert player.listens_for_answer is False
+    nxt = player.advance()
+    assert "绿毯" in nxt
+    assert "草原" not in spoken
+
+
 def test_chinese_reads_twice_and_ignores_answers():
     player = _chinese()
     opening = player.start()

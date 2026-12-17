@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, useParams } from 'react-router';
-import { auth, errorText, put, request, upload } from '../../learning/api';
+import { Link, useNavigate, useParams } from 'react-router';
+import { auth, errorText, post, put, request, upload } from '../../learning/api';
 import { Issue, Loading } from '../../learning/Shared';
 
 type WordMark = {
@@ -21,10 +21,13 @@ type Grade = {
   comment: string;
   words: WordMark[];
   photos: Photo[];
+  subjectCode?: string;
+  lessonId?: string | null;
 };
 
 export const GradingPage = () => {
   const { taskId } = useParams();
+  const navigate = useNavigate();
   const [grade, setGrade] = useState<Grade | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -89,6 +92,32 @@ export const GradingPage = () => {
       });
       setGrade(next);
       setDrafts(next.words.map(item => item.recognized));
+    } catch (caught) {
+      setError(errorText(caught));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function retryWrong() {
+    if (!grade || busy) return;
+    const words = [...new Set(grade.words.filter(word => !word.correct).map(word => word.expected.trim()).filter(Boolean))];
+    if (!words.length) return;
+    const subject = grade.subjectCode === 'english' || grade.subjectCode === 'yuwen'
+      ? grade.subjectCode
+      : (words.some(word => /[A-Za-z]/.test(word)) ? 'english' : 'yuwen');
+    setBusy(true);
+    setError('');
+    try {
+      const body: { words: string[]; subjectCode: string; mode: string; title: string; lessonId?: number } = {
+        words,
+        subjectCode: subject,
+        mode: subject === 'english' ? 'VOICE' : 'READ_ONLY',
+        title: '本次错词重练',
+      };
+      if (grade.lessonId) body.lessonId = Number(grade.lessonId);
+      await post('/api/lesson-tasks', body);
+      navigate('/app/lesson');
     } catch (caught) {
       setError(errorText(caught));
     } finally {
@@ -179,6 +208,12 @@ export const GradingPage = () => {
               </li>
             ))}
           </ul>
+          {grade.status === 'GRADED' && grade.words.some(word => !word.correct) && (
+            <button type="button" disabled={busy} onClick={retryWrong}
+              className="mt-4 px-4 py-2 bg-[#1D1D1F] text-white rounded-[8px] text-[13px] font-bold disabled:opacity-50">
+              {busy ? '请稍候…' : '只重练本次错词'}
+            </button>
+          )}
           {grade.status === 'GRADED' && !!photos.length && (
             <div className="mt-5">
               <h2 className="text-[14px] font-bold mb-2">原图</h2>
