@@ -147,7 +147,8 @@ class LessonTaskTests {
         assertEquals("tongbian", chinese.path("editions").get(0).path("code").asText());
         assertEquals(1, english.path("editions").size());
         assertEquals("pep-grade3", english.path("editions").get(0).path("code").asText());
-        assertVolumeTitles(chinese, "三年级上册", "三年级下册", "四年级上册", "四年级下册",
+        assertVolumeTitles(chinese, "一年级上册", "一年级下册", "二年级上册", "二年级下册",
+                "三年级上册", "三年级下册", "四年级上册", "四年级下册",
                 "五年级上册", "五年级下册", "六年级上册", "六年级下册");
         assertVolumeTitles(english, "三年级上册", "三年级下册", "四年级上册", "四年级下册",
                 "五年级上册", "五年级下册", "六年级上册", "六年级下册");
@@ -349,6 +350,131 @@ class LessonTaskTests {
         Integer volumes = jdbc.sql("SELECT COUNT(*) FROM textbook_volume").query(Integer.class).single();
         catalogService.seedMissing();
         assertEquals(volumes, jdbc.sql("SELECT COUNT(*) FROM textbook_volume").query(Integer.class).single());
+    }
+
+    @Test
+    void gradesOneAndTwoImportWithoutChangingOlderVolumes() throws Exception {
+        HttpResult tree = get("/api/textbooks/tree", auth());
+        JsonNode subjects = tree.body().path("data");
+        JsonNode chinese = findCode(subjects, "yuwen");
+        JsonNode english = findCode(subjects, "english");
+        assertVolumeTitles(chinese, "一年级上册", "一年级下册", "二年级上册", "二年级下册",
+                "三年级上册", "三年级下册", "四年级上册", "四年级下册",
+                "五年级上册", "五年级下册", "六年级上册", "六年级下册");
+        assertVolumeTitles(english, "三年级上册", "三年级下册", "四年级上册", "四年级下册",
+                "五年级上册", "五年级下册", "六年级上册", "六年级下册");
+
+        assertEquals(100, wordCount(volume(chinese, 1, "上")));
+        assertEquals(200, wordCount(volume(chinese, 1, "下")));
+        assertEquals(242, wordCount(volume(chinese, 2, "上")));
+        assertEquals(297, wordCount(volume(chinese, 2, "下")));
+        assertEquals(14, emptyLessons(volume(chinese, 1, "上")));
+        assertEquals(0, emptyLessons(volume(chinese, 1, "下")));
+        assertEquals(0, emptyLessons(volume(chinese, 2, "上")));
+        assertEquals(0, emptyLessons(volume(chinese, 2, "下")));
+
+        assertEquals(282, wordCount(volume(chinese, 3, "上")));
+        assertEquals(275, wordCount(volume(chinese, 3, "下")));
+        assertEquals(270, wordCount(volume(chinese, 4, "上")));
+        assertEquals(224, wordCount(volume(chinese, 4, "下")));
+        assertEquals(257, wordCount(volume(chinese, 5, "上")));
+        assertEquals(155, wordCount(volume(chinese, 5, "下")));
+        assertEquals(177, wordCount(volume(chinese, 6, "下")));
+        assertEquals(19, get("/api/textbooks/lessons/" + lessonIn(chinese, 6, "上", "草原"), auth())
+                .body().path("data").path("words").size());
+        assertEquals(64, wordCount(volume(english, 3, "上")));
+        assertEquals(104, wordCount(volume(english, 4, "下")));
+        assertEquals(131, wordCount(volume(english, 5, "上")));
+        assertEquals(91, wordCount(volume(english, 6, "下")));
+
+        JsonNode first = volume(chinese, 1, "上");
+        assertEquals(40, first.path("lessons").size());
+        assertEquals("识01", first.path("lessons").get(0).path("code").asText());
+        assertEquals("天地人", first.path("lessons").get(0).path("title").asText());
+        assertEquals("拼01", first.path("lessons").get(6).path("code").asText());
+        assertEquals("a o e", first.path("lessons").get(6).path("title").asText());
+        assertEquals("01", lessonByCode(first, "01").path("code").asText());
+        assertEquals("秋天", lessonByCode(first, "01").path("title").asText());
+        assertEquals("园八", first.path("lessons").get(39).path("code").asText());
+        HttpResult blank = get("/api/textbooks/lessons/" + first.path("lessons").get(0).path("id").asLong(), auth());
+        assertEquals(0, blank.body().path("data").path("words").size());
+        assertTrue(blank.body().path("data").path("sourceNote").asText().contains("没有"));
+        HttpResult pinyin = get("/api/textbooks/lessons/" + lessonByCode(first, "拼01").path("id").asLong(), auth());
+        assertEquals(0, pinyin.body().path("data").path("words").size());
+        HttpResult earth = get("/api/textbooks/lessons/" + lessonByCode(first, "识02").path("id").asLong(), auth());
+        assertEquals(4, earth.body().path("data").path("words").size());
+        assertEquals("一", earth.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("上", earth.body().path("data").path("words").get(3).path("word").asText());
+        assertFalse(earth.body().path("data").path("verified").asBoolean());
+        assertFalse(earth.body().path("data").path("words").get(0).path("verified").asBoolean());
+        assertTrue(earth.body().path("data").path("sourceNote").asText().contains("写字表"));
+        assertTrue(earth.body().path("data").path("sourceNote").asText().contains("补充"));
+        assertTrue(earth.body().path("data").path("sourceNote").asText().contains("待核对"));
+        HttpResult autumn = get("/api/textbooks/lessons/" + lessonByCode(first, "01").path("id").asLong(), auth());
+        assertEquals("了", autumn.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("大", autumn.body().path("data").path("words").get(3).path("word").asText());
+        HttpResult yard = get("/api/textbooks/lessons/" + lessonByCode(first, "园八").path("id").asLong(), auth());
+        assertEquals("语文园地八", yard.body().path("data").path("title").asText());
+        assertEquals("工", yard.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("厂", yard.body().path("data").path("words").get(1).path("word").asText());
+
+        JsonNode second = volume(chinese, 1, "下");
+        assertEquals(29, second.path("lessons").size());
+        assertEquals("识01", second.path("lessons").get(0).path("code").asText());
+        assertEquals("春夏秋冬", second.path("lessons").get(0).path("title").asText());
+        assertEquals("21", second.path("lessons").get(28).path("code").asText());
+        assertEquals("小壁虎借尾巴", second.path("lessons").get(28).path("title").asText());
+        HttpResult spring = get("/api/textbooks/lessons/" + second.path("lessons").get(0).path("id").asLong(), auth());
+        assertEquals(7, spring.body().path("data").path("words").size());
+        assertEquals("春", spring.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("入", spring.body().path("data").path("words").get(6).path("word").asText());
+        assertTrue(spring.body().path("data").path("sourceNote").asText().contains("2016年11月第1版"));
+        HttpResult tail = get("/api/textbooks/lessons/" + lessonIn(chinese, 1, "下", "小壁虎借尾巴"), auth());
+        assertEquals("捉", tail.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("房", tail.body().path("data").path("words").get(6).path("word").asText());
+
+        JsonNode upper = volume(chinese, 2, "上");
+        assertEquals(28, upper.path("lessons").size());
+        assertEquals("01", upper.path("lessons").get(0).path("code").asText());
+        assertEquals("小蝌蚪找妈妈", upper.path("lessons").get(0).path("title").asText());
+        assertEquals("识01", upper.path("lessons").get(3).path("code").asText());
+        assertEquals("场景歌", upper.path("lessons").get(3).path("title").asText());
+        assertEquals("04", upper.path("lessons").get(7).path("code").asText());
+        assertEquals("24", upper.path("lessons").get(27).path("code").asText());
+        HttpResult tadpole = get("/api/textbooks/lessons/" + upper.path("lessons").get(0).path("id").asLong(), auth());
+        assertEquals(8, tadpole.body().path("data").path("words").size());
+        assertEquals("看见", tadpole.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("孩子", tadpole.body().path("data").path("words").get(7).path("word").asText());
+        assertFalse(tadpole.body().path("data").path("verified").asBoolean());
+        assertTrue(tadpole.body().path("data").path("sourceNote").asText().contains("词语表"));
+        assertTrue(tadpole.body().path("data").path("sourceNote").asText().contains("待核对"));
+        HttpResult poem = get("/api/textbooks/lessons/" + lessonByCode(upper, "08").path("id").asLong(), auth());
+        assertEquals("古诗二首", poem.body().path("data").path("title").asText());
+        assertEquals(9, poem.body().path("data").path("words").size());
+        assertEquals("依", poem.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("川", poem.body().path("data").path("words").get(8).path("word").asText());
+        assertTrue(poem.body().path("data").path("sourceNote").asText().contains("写字表"));
+        HttpResult laterPoem = get("/api/textbooks/lessons/" + lessonByCode(upper, "19").path("id").asLong(), auth());
+        assertEquals("茫", laterPoem.body().path("data").path("words").get(7).path("word").asText());
+
+        JsonNode lower = volume(chinese, 2, "下");
+        assertEquals(29, lower.path("lessons").size());
+        assertEquals("古诗二首", lower.path("lessons").get(0).path("title").asText());
+        assertEquals("识03", lessonByCode(lower, "识03").path("code").asText());
+        assertEquals("“贝”的故事", lessonByCode(lower, "识03").path("title").asText());
+        HttpResult opening = get("/api/textbooks/lessons/" + lower.path("lessons").get(0).path("id").asLong(), auth());
+        assertEquals(8, opening.body().path("data").path("words").size());
+        assertEquals("诗", opening.body().path("data").path("words").get(0).path("word").asText());
+        assertEquals("剪", opening.body().path("data").path("words").get(7).path("word").asText());
+        assertTrue(opening.body().path("data").path("sourceNote").asText().contains("写字表"));
+        assertTrue(opening.body().path("data").path("sourceNote").asText().contains("2017年12月第1版"));
+        HttpResult seek = get("/api/textbooks/lessons/" + lessonIn(chinese, 2, "下", "找春天"), auth());
+        assertEquals("春天", seek.body().path("data").path("words").get(0).path("word").asText());
+        assertTrue(seek.body().path("data").path("sourceNote").asText().contains("词语表"));
+        HttpResult shell = get("/api/textbooks/lessons/" + lessonByCode(lower, "识03").path("id").asLong(), auth());
+        assertEquals("贝壳", shell.body().path("data").path("words").get(1).path("word").asText());
+        HttpResult nine = get("/api/textbooks/lessons/" + lessonIn(chinese, 2, "下", "羿射九日"), auth());
+        assertEquals("生机", nine.body().path("data").path("words").get(11).path("word").asText());
     }
 
     @Test
@@ -684,6 +810,15 @@ class LessonTaskTests {
             }
         }
         throw new AssertionError("没有这册: " + grade + term);
+    }
+
+    private static JsonNode lessonByCode(JsonNode volumeNode, String code) {
+        for (JsonNode lesson : volumeNode.path("lessons")) {
+            if (code.equals(lesson.path("code").asText())) {
+                return lesson;
+            }
+        }
+        throw new AssertionError("没有课次 " + code);
     }
 
     private static long lessonIn(JsonNode subject, int grade, String term, String title) {

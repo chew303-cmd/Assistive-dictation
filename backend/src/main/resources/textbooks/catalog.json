@@ -12901,6 +12901,4310 @@
           ]
         }
       ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 1,
+        "term": "上",
+        "title": "一年级上册",
+        "sort": 11
+      },
+      "lessons": [
+        {
+          "code": "识01",
+          "title": "天地人",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "识02",
+          "title": "金木水火土",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "一",
+              "meaning": ""
+            },
+            {
+              "word": "二",
+              "meaning": ""
+            },
+            {
+              "word": "三",
+              "meaning": ""
+            },
+            {
+              "word": "上",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识03",
+          "title": "口耳目",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "口",
+              "meaning": ""
+            },
+            {
+              "word": "目",
+              "meaning": ""
+            },
+            {
+              "word": "耳",
+              "meaning": ""
+            },
+            {
+              "word": "手",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识04",
+          "title": "日月水火",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "日",
+              "meaning": ""
+            },
+            {
+              "word": "田",
+              "meaning": ""
+            },
+            {
+              "word": "禾",
+              "meaning": ""
+            },
+            {
+              "word": "火",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识05",
+          "title": "对韵歌",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "虫",
+              "meaning": ""
+            },
+            {
+              "word": "云",
+              "meaning": ""
+            },
+            {
+              "word": "山",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "园一",
+          "title": "语文园地一",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "八",
+              "meaning": ""
+            },
+            {
+              "word": "十",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "拼01",
+          "title": "a o e",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼02",
+          "title": "i u ü y w",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼03",
+          "title": "b p m f",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼04",
+          "title": "d t n l",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼05",
+          "title": "g k h",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼06",
+          "title": "j q x",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼07",
+          "title": "z c s",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼08",
+          "title": "zh ch sh r",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼09",
+          "title": "ai ei ui",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼10",
+          "title": "ao ou iu",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼11",
+          "title": "ie üe er",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼12",
+          "title": "an en in un ün",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "拼13",
+          "title": "ang eng ing ong",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "01",
+          "title": "秋天",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "了",
+              "meaning": ""
+            },
+            {
+              "word": "子",
+              "meaning": ""
+            },
+            {
+              "word": "人",
+              "meaning": ""
+            },
+            {
+              "word": "大",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "小小的船",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "月",
+              "meaning": ""
+            },
+            {
+              "word": "儿",
+              "meaning": ""
+            },
+            {
+              "word": "头",
+              "meaning": ""
+            },
+            {
+              "word": "里",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "江南",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "可",
+              "meaning": ""
+            },
+            {
+              "word": "东",
+              "meaning": ""
+            },
+            {
+              "word": "西",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "title": "四季",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "天",
+              "meaning": ""
+            },
+            {
+              "word": "四",
+              "meaning": ""
+            },
+            {
+              "word": "是",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "园四",
+          "title": "语文园地四",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "女",
+              "meaning": ""
+            },
+            {
+              "word": "开",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识06",
+          "title": "画",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "水",
+              "meaning": ""
+            },
+            {
+              "word": "去",
+              "meaning": ""
+            },
+            {
+              "word": "来",
+              "meaning": ""
+            },
+            {
+              "word": "不",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识07",
+          "title": "大小多少",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "小",
+              "meaning": ""
+            },
+            {
+              "word": "少",
+              "meaning": ""
+            },
+            {
+              "word": "牛",
+              "meaning": ""
+            },
+            {
+              "word": "果",
+              "meaning": ""
+            },
+            {
+              "word": "鸟",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识08",
+          "title": "小书包",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "早",
+              "meaning": ""
+            },
+            {
+              "word": "书",
+              "meaning": ""
+            },
+            {
+              "word": "刀",
+              "meaning": ""
+            },
+            {
+              "word": "尺",
+              "meaning": ""
+            },
+            {
+              "word": "本",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识09",
+          "title": "日月明",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "木",
+              "meaning": ""
+            },
+            {
+              "word": "林",
+              "meaning": ""
+            },
+            {
+              "word": "土",
+              "meaning": ""
+            },
+            {
+              "word": "力",
+              "meaning": ""
+            },
+            {
+              "word": "心",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识10",
+          "title": "升国旗",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "中",
+              "meaning": ""
+            },
+            {
+              "word": "五",
+              "meaning": ""
+            },
+            {
+              "word": "立",
+              "meaning": ""
+            },
+            {
+              "word": "正",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "title": "影子",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "在",
+              "meaning": ""
+            },
+            {
+              "word": "后",
+              "meaning": ""
+            },
+            {
+              "word": "我",
+              "meaning": ""
+            },
+            {
+              "word": "好",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "比尾巴",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "长",
+              "meaning": ""
+            },
+            {
+              "word": "比",
+              "meaning": ""
+            },
+            {
+              "word": "巴",
+              "meaning": ""
+            },
+            {
+              "word": "把",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "青蛙写诗",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "下",
+              "meaning": ""
+            },
+            {
+              "word": "个",
+              "meaning": ""
+            },
+            {
+              "word": "雨",
+              "meaning": ""
+            },
+            {
+              "word": "们",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "雨点儿",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "问",
+              "meaning": ""
+            },
+            {
+              "word": "有",
+              "meaning": ""
+            },
+            {
+              "word": "半",
+              "meaning": ""
+            },
+            {
+              "word": "从",
+              "meaning": ""
+            },
+            {
+              "word": "你",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "09",
+          "title": "明天要远足",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "才",
+              "meaning": ""
+            },
+            {
+              "word": "明",
+              "meaning": ""
+            },
+            {
+              "word": "同",
+              "meaning": ""
+            },
+            {
+              "word": "学",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "大还是小",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "自",
+              "meaning": ""
+            },
+            {
+              "word": "己",
+              "meaning": ""
+            },
+            {
+              "word": "门",
+              "meaning": ""
+            },
+            {
+              "word": "衣",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "项链",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "白",
+              "meaning": ""
+            },
+            {
+              "word": "的",
+              "meaning": ""
+            },
+            {
+              "word": "又",
+              "meaning": ""
+            },
+            {
+              "word": "和",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "雪地里的小画家",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "竹",
+              "meaning": ""
+            },
+            {
+              "word": "牙",
+              "meaning": ""
+            },
+            {
+              "word": "马",
+              "meaning": ""
+            },
+            {
+              "word": "用",
+              "meaning": ""
+            },
+            {
+              "word": "几",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": "乌鸦喝水",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "只",
+              "meaning": ""
+            },
+            {
+              "word": "石",
+              "meaning": ""
+            },
+            {
+              "word": "出",
+              "meaning": ""
+            },
+            {
+              "word": "见",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "小蜗牛",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "对",
+              "meaning": ""
+            },
+            {
+              "word": "妈",
+              "meaning": ""
+            },
+            {
+              "word": "全",
+              "meaning": ""
+            },
+            {
+              "word": "回",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "园八",
+          "title": "语文园地八",
+          "note": "补充，待核对。来自统编版一年级上册（后记2016年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "工",
+              "meaning": ""
+            },
+            {
+              "word": "厂",
+              "meaning": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 1,
+        "term": "下",
+        "title": "一年级下册",
+        "sort": 12
+      },
+      "lessons": [
+        {
+          "code": "识01",
+          "title": "春夏秋冬",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "春",
+              "meaning": ""
+            },
+            {
+              "word": "冬",
+              "meaning": ""
+            },
+            {
+              "word": "风",
+              "meaning": ""
+            },
+            {
+              "word": "雪",
+              "meaning": ""
+            },
+            {
+              "word": "花",
+              "meaning": ""
+            },
+            {
+              "word": "飞",
+              "meaning": ""
+            },
+            {
+              "word": "入",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识02",
+          "title": "姓氏歌",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "姓",
+              "meaning": ""
+            },
+            {
+              "word": "什",
+              "meaning": ""
+            },
+            {
+              "word": "么",
+              "meaning": ""
+            },
+            {
+              "word": "双",
+              "meaning": ""
+            },
+            {
+              "word": "国",
+              "meaning": ""
+            },
+            {
+              "word": "王",
+              "meaning": ""
+            },
+            {
+              "word": "方",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识03",
+          "title": "小青蛙",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "青",
+              "meaning": ""
+            },
+            {
+              "word": "清",
+              "meaning": ""
+            },
+            {
+              "word": "气",
+              "meaning": ""
+            },
+            {
+              "word": "晴",
+              "meaning": ""
+            },
+            {
+              "word": "情",
+              "meaning": ""
+            },
+            {
+              "word": "请",
+              "meaning": ""
+            },
+            {
+              "word": "生",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识04",
+          "title": "猜字谜",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "字",
+              "meaning": ""
+            },
+            {
+              "word": "左",
+              "meaning": ""
+            },
+            {
+              "word": "右",
+              "meaning": ""
+            },
+            {
+              "word": "红",
+              "meaning": ""
+            },
+            {
+              "word": "时",
+              "meaning": ""
+            },
+            {
+              "word": "动",
+              "meaning": ""
+            },
+            {
+              "word": "万",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "01",
+          "title": "吃水不忘挖井人",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "吃",
+              "meaning": ""
+            },
+            {
+              "word": "叫",
+              "meaning": ""
+            },
+            {
+              "word": "主",
+              "meaning": ""
+            },
+            {
+              "word": "江",
+              "meaning": ""
+            },
+            {
+              "word": "住",
+              "meaning": ""
+            },
+            {
+              "word": "没",
+              "meaning": ""
+            },
+            {
+              "word": "以",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "我多想去看看",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "多",
+              "meaning": ""
+            },
+            {
+              "word": "会",
+              "meaning": ""
+            },
+            {
+              "word": "走",
+              "meaning": ""
+            },
+            {
+              "word": "北",
+              "meaning": ""
+            },
+            {
+              "word": "京",
+              "meaning": ""
+            },
+            {
+              "word": "广",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "一个接一个",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "过",
+              "meaning": ""
+            },
+            {
+              "word": "各",
+              "meaning": ""
+            },
+            {
+              "word": "种",
+              "meaning": ""
+            },
+            {
+              "word": "样",
+              "meaning": ""
+            },
+            {
+              "word": "伙",
+              "meaning": ""
+            },
+            {
+              "word": "伴",
+              "meaning": ""
+            },
+            {
+              "word": "这",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "title": "四个太阳",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "太",
+              "meaning": ""
+            },
+            {
+              "word": "阳",
+              "meaning": ""
+            },
+            {
+              "word": "校",
+              "meaning": ""
+            },
+            {
+              "word": "金",
+              "meaning": ""
+            },
+            {
+              "word": "秋",
+              "meaning": ""
+            },
+            {
+              "word": "因",
+              "meaning": ""
+            },
+            {
+              "word": "为",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "title": "小公鸡和小鸭子",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "他",
+              "meaning": ""
+            },
+            {
+              "word": "地",
+              "meaning": ""
+            },
+            {
+              "word": "河",
+              "meaning": ""
+            },
+            {
+              "word": "说",
+              "meaning": ""
+            },
+            {
+              "word": "也",
+              "meaning": ""
+            },
+            {
+              "word": "听",
+              "meaning": ""
+            },
+            {
+              "word": "哥",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "树和喜鹊",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "单",
+              "meaning": ""
+            },
+            {
+              "word": "居",
+              "meaning": ""
+            },
+            {
+              "word": "招",
+              "meaning": ""
+            },
+            {
+              "word": "呼",
+              "meaning": ""
+            },
+            {
+              "word": "快",
+              "meaning": ""
+            },
+            {
+              "word": "乐",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "怎么都快乐",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "玩",
+              "meaning": ""
+            },
+            {
+              "word": "很",
+              "meaning": ""
+            },
+            {
+              "word": "当",
+              "meaning": ""
+            },
+            {
+              "word": "音",
+              "meaning": ""
+            },
+            {
+              "word": "讲",
+              "meaning": ""
+            },
+            {
+              "word": "行",
+              "meaning": ""
+            },
+            {
+              "word": "许",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "静夜思",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "思",
+              "meaning": ""
+            },
+            {
+              "word": "床",
+              "meaning": ""
+            },
+            {
+              "word": "前",
+              "meaning": ""
+            },
+            {
+              "word": "光",
+              "meaning": ""
+            },
+            {
+              "word": "低",
+              "meaning": ""
+            },
+            {
+              "word": "故",
+              "meaning": ""
+            },
+            {
+              "word": "乡",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "09",
+          "title": "夜色",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "色",
+              "meaning": ""
+            },
+            {
+              "word": "外",
+              "meaning": ""
+            },
+            {
+              "word": "看",
+              "meaning": ""
+            },
+            {
+              "word": "爸",
+              "meaning": ""
+            },
+            {
+              "word": "晚",
+              "meaning": ""
+            },
+            {
+              "word": "笑",
+              "meaning": ""
+            },
+            {
+              "word": "再",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "端午粽",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "午",
+              "meaning": ""
+            },
+            {
+              "word": "节",
+              "meaning": ""
+            },
+            {
+              "word": "叶",
+              "meaning": ""
+            },
+            {
+              "word": "米",
+              "meaning": ""
+            },
+            {
+              "word": "真",
+              "meaning": ""
+            },
+            {
+              "word": "分",
+              "meaning": ""
+            },
+            {
+              "word": "豆",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "彩虹",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "那",
+              "meaning": ""
+            },
+            {
+              "word": "着",
+              "meaning": ""
+            },
+            {
+              "word": "到",
+              "meaning": ""
+            },
+            {
+              "word": "高",
+              "meaning": ""
+            },
+            {
+              "word": "兴",
+              "meaning": ""
+            },
+            {
+              "word": "千",
+              "meaning": ""
+            },
+            {
+              "word": "成",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识05",
+          "title": "动物儿歌",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "间",
+              "meaning": ""
+            },
+            {
+              "word": "迷",
+              "meaning": ""
+            },
+            {
+              "word": "造",
+              "meaning": ""
+            },
+            {
+              "word": "运",
+              "meaning": ""
+            },
+            {
+              "word": "池",
+              "meaning": ""
+            },
+            {
+              "word": "欢",
+              "meaning": ""
+            },
+            {
+              "word": "网",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识06",
+          "title": "古对今",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "古",
+              "meaning": ""
+            },
+            {
+              "word": "凉",
+              "meaning": ""
+            },
+            {
+              "word": "细",
+              "meaning": ""
+            },
+            {
+              "word": "夕",
+              "meaning": ""
+            },
+            {
+              "word": "李",
+              "meaning": ""
+            },
+            {
+              "word": "语",
+              "meaning": ""
+            },
+            {
+              "word": "香",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识07",
+          "title": "操场上",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "打",
+              "meaning": ""
+            },
+            {
+              "word": "拍",
+              "meaning": ""
+            },
+            {
+              "word": "跑",
+              "meaning": ""
+            },
+            {
+              "word": "足",
+              "meaning": ""
+            },
+            {
+              "word": "声",
+              "meaning": ""
+            },
+            {
+              "word": "身",
+              "meaning": ""
+            },
+            {
+              "word": "体",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识08",
+          "title": "人之初",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "之",
+              "meaning": ""
+            },
+            {
+              "word": "相",
+              "meaning": ""
+            },
+            {
+              "word": "近",
+              "meaning": ""
+            },
+            {
+              "word": "习",
+              "meaning": ""
+            },
+            {
+              "word": "远",
+              "meaning": ""
+            },
+            {
+              "word": "玉",
+              "meaning": ""
+            },
+            {
+              "word": "义",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "古诗二首",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "首",
+              "meaning": ""
+            },
+            {
+              "word": "采",
+              "meaning": ""
+            },
+            {
+              "word": "无",
+              "meaning": ""
+            },
+            {
+              "word": "树",
+              "meaning": ""
+            },
+            {
+              "word": "爱",
+              "meaning": ""
+            },
+            {
+              "word": "尖",
+              "meaning": ""
+            },
+            {
+              "word": "角",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": "荷叶圆圆",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "亮",
+              "meaning": ""
+            },
+            {
+              "word": "机",
+              "meaning": ""
+            },
+            {
+              "word": "台",
+              "meaning": ""
+            },
+            {
+              "word": "放",
+              "meaning": ""
+            },
+            {
+              "word": "鱼",
+              "meaning": ""
+            },
+            {
+              "word": "朵",
+              "meaning": ""
+            },
+            {
+              "word": "美",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "要下雨了",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "直",
+              "meaning": ""
+            },
+            {
+              "word": "呀",
+              "meaning": ""
+            },
+            {
+              "word": "边",
+              "meaning": ""
+            },
+            {
+              "word": "呢",
+              "meaning": ""
+            },
+            {
+              "word": "吗",
+              "meaning": ""
+            },
+            {
+              "word": "吧",
+              "meaning": ""
+            },
+            {
+              "word": "加",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "文具的家",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "文",
+              "meaning": ""
+            },
+            {
+              "word": "次",
+              "meaning": ""
+            },
+            {
+              "word": "找",
+              "meaning": ""
+            },
+            {
+              "word": "平",
+              "meaning": ""
+            },
+            {
+              "word": "办",
+              "meaning": ""
+            },
+            {
+              "word": "让",
+              "meaning": ""
+            },
+            {
+              "word": "包",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "16",
+          "title": "一分钟",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "钟",
+              "meaning": ""
+            },
+            {
+              "word": "丁",
+              "meaning": ""
+            },
+            {
+              "word": "元",
+              "meaning": ""
+            },
+            {
+              "word": "共",
+              "meaning": ""
+            },
+            {
+              "word": "已",
+              "meaning": ""
+            },
+            {
+              "word": "经",
+              "meaning": ""
+            },
+            {
+              "word": "坐",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "动物王国开大会",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "要",
+              "meaning": ""
+            },
+            {
+              "word": "连",
+              "meaning": ""
+            },
+            {
+              "word": "百",
+              "meaning": ""
+            },
+            {
+              "word": "还",
+              "meaning": ""
+            },
+            {
+              "word": "舌",
+              "meaning": ""
+            },
+            {
+              "word": "点",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "小猴子下山",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "块",
+              "meaning": ""
+            },
+            {
+              "word": "非",
+              "meaning": ""
+            },
+            {
+              "word": "常",
+              "meaning": ""
+            },
+            {
+              "word": "往",
+              "meaning": ""
+            },
+            {
+              "word": "瓜",
+              "meaning": ""
+            },
+            {
+              "word": "进",
+              "meaning": ""
+            },
+            {
+              "word": "空",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "棉花姑娘",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "病",
+              "meaning": ""
+            },
+            {
+              "word": "医",
+              "meaning": ""
+            },
+            {
+              "word": "别",
+              "meaning": ""
+            },
+            {
+              "word": "干",
+              "meaning": ""
+            },
+            {
+              "word": "奇",
+              "meaning": ""
+            },
+            {
+              "word": "七",
+              "meaning": ""
+            },
+            {
+              "word": "星",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "咕咚",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "吓",
+              "meaning": ""
+            },
+            {
+              "word": "怕",
+              "meaning": ""
+            },
+            {
+              "word": "跟",
+              "meaning": ""
+            },
+            {
+              "word": "家",
+              "meaning": ""
+            },
+            {
+              "word": "羊",
+              "meaning": ""
+            },
+            {
+              "word": "象",
+              "meaning": ""
+            },
+            {
+              "word": "都",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "21",
+          "title": "小壁虎借尾巴",
+          "note": "补充，待核对。来自统编版一年级下册（2016年11月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "捉",
+              "meaning": ""
+            },
+            {
+              "word": "条",
+              "meaning": ""
+            },
+            {
+              "word": "爬",
+              "meaning": ""
+            },
+            {
+              "word": "姐",
+              "meaning": ""
+            },
+            {
+              "word": "您",
+              "meaning": ""
+            },
+            {
+              "word": "草",
+              "meaning": ""
+            },
+            {
+              "word": "房",
+              "meaning": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 2,
+        "term": "上",
+        "title": "二年级上册",
+        "sort": 21
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "小蝌蚪找妈妈",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "看见",
+              "meaning": ""
+            },
+            {
+              "word": "哪里",
+              "meaning": ""
+            },
+            {
+              "word": "那边",
+              "meaning": ""
+            },
+            {
+              "word": "头顶",
+              "meaning": ""
+            },
+            {
+              "word": "眼睛",
+              "meaning": ""
+            },
+            {
+              "word": "雪白",
+              "meaning": ""
+            },
+            {
+              "word": "肚皮",
+              "meaning": ""
+            },
+            {
+              "word": "孩子",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "我是什么",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "天空",
+              "meaning": ""
+            },
+            {
+              "word": "傍晚",
+              "meaning": ""
+            },
+            {
+              "word": "人们",
+              "meaning": ""
+            },
+            {
+              "word": "冬天",
+              "meaning": ""
+            },
+            {
+              "word": "花朵",
+              "meaning": ""
+            },
+            {
+              "word": "平常",
+              "meaning": ""
+            },
+            {
+              "word": "江河",
+              "meaning": ""
+            },
+            {
+              "word": "海洋",
+              "meaning": ""
+            },
+            {
+              "word": "田地",
+              "meaning": ""
+            },
+            {
+              "word": "工作",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "植物妈妈有办法",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "办法",
+              "meaning": ""
+            },
+            {
+              "word": "如果",
+              "meaning": ""
+            },
+            {
+              "word": "长大",
+              "meaning": ""
+            },
+            {
+              "word": "四海为家",
+              "meaning": ""
+            },
+            {
+              "word": "娃娃",
+              "meaning": ""
+            },
+            {
+              "word": "只要",
+              "meaning": ""
+            },
+            {
+              "word": "皮毛",
+              "meaning": ""
+            },
+            {
+              "word": "那里",
+              "meaning": ""
+            },
+            {
+              "word": "知识",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识01",
+          "title": "场景歌",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "花园",
+              "meaning": ""
+            },
+            {
+              "word": "石桥",
+              "meaning": ""
+            },
+            {
+              "word": "队旗",
+              "meaning": ""
+            },
+            {
+              "word": "铜号",
+              "meaning": ""
+            },
+            {
+              "word": "红领巾",
+              "meaning": ""
+            },
+            {
+              "word": "欢笑",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识02",
+          "title": "树之歌",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "杨树",
+              "meaning": ""
+            },
+            {
+              "word": "树叶",
+              "meaning": ""
+            },
+            {
+              "word": "枫树",
+              "meaning": ""
+            },
+            {
+              "word": "松柏",
+              "meaning": ""
+            },
+            {
+              "word": "木棉",
+              "meaning": ""
+            },
+            {
+              "word": "水杉",
+              "meaning": ""
+            },
+            {
+              "word": "化石",
+              "meaning": ""
+            },
+            {
+              "word": "金桂",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识03",
+          "title": "拍手歌",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "写字",
+              "meaning": ""
+            },
+            {
+              "word": "丛林",
+              "meaning": ""
+            },
+            {
+              "word": "深处",
+              "meaning": ""
+            },
+            {
+              "word": "竹林",
+              "meaning": ""
+            },
+            {
+              "word": "熊猫",
+              "meaning": ""
+            },
+            {
+              "word": "朋友",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识04",
+          "title": "田家四季歌",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "四季",
+              "meaning": ""
+            },
+            {
+              "word": "农事",
+              "meaning": ""
+            },
+            {
+              "word": "月光",
+              "meaning": ""
+            },
+            {
+              "word": "辛苦",
+              "meaning": ""
+            },
+            {
+              "word": "棉衣",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "title": "曹冲称象",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "一同",
+              "meaning": ""
+            },
+            {
+              "word": "柱子",
+              "meaning": ""
+            },
+            {
+              "word": "一边",
+              "meaning": ""
+            },
+            {
+              "word": "到底",
+              "meaning": ""
+            },
+            {
+              "word": "秤杆",
+              "meaning": ""
+            },
+            {
+              "word": "力气",
+              "meaning": ""
+            },
+            {
+              "word": "出来",
+              "meaning": ""
+            },
+            {
+              "word": "船身",
+              "meaning": ""
+            },
+            {
+              "word": "石头",
+              "meaning": ""
+            },
+            {
+              "word": "地方",
+              "meaning": ""
+            },
+            {
+              "word": "果然",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "title": "玲玲的画",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "评奖",
+              "meaning": ""
+            },
+            {
+              "word": "时间",
+              "meaning": ""
+            },
+            {
+              "word": "报纸",
+              "meaning": ""
+            },
+            {
+              "word": "来不及",
+              "meaning": ""
+            },
+            {
+              "word": "事情",
+              "meaning": ""
+            },
+            {
+              "word": "坏事",
+              "meaning": ""
+            },
+            {
+              "word": "好事",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "一封信",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "出国",
+              "meaning": ""
+            },
+            {
+              "word": "今天",
+              "meaning": ""
+            },
+            {
+              "word": "圆珠笔",
+              "meaning": ""
+            },
+            {
+              "word": "开心",
+              "meaning": ""
+            },
+            {
+              "word": "以前",
+              "meaning": ""
+            },
+            {
+              "word": "还有",
+              "meaning": ""
+            },
+            {
+              "word": "台灯",
+              "meaning": ""
+            },
+            {
+              "word": "这时",
+              "meaning": ""
+            },
+            {
+              "word": "阳光",
+              "meaning": ""
+            },
+            {
+              "word": "电影",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "妈妈睡了",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "明亮",
+              "meaning": ""
+            },
+            {
+              "word": "故事",
+              "meaning": ""
+            },
+            {
+              "word": "头发",
+              "meaning": ""
+            },
+            {
+              "word": "窗外",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "古诗二首",
+          "note": "补充，待核对。来自统编版二年级上册（后记2017年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "依",
+              "meaning": ""
+            },
+            {
+              "word": "尽",
+              "meaning": ""
+            },
+            {
+              "word": "黄",
+              "meaning": ""
+            },
+            {
+              "word": "层",
+              "meaning": ""
+            },
+            {
+              "word": "照",
+              "meaning": ""
+            },
+            {
+              "word": "炉",
+              "meaning": ""
+            },
+            {
+              "word": "烟",
+              "meaning": ""
+            },
+            {
+              "word": "挂",
+              "meaning": ""
+            },
+            {
+              "word": "川",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "09",
+          "title": "黄山奇石",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "黄山",
+              "meaning": ""
+            },
+            {
+              "word": "南部",
+              "meaning": ""
+            },
+            {
+              "word": "那些",
+              "meaning": ""
+            },
+            {
+              "word": "山顶",
+              "meaning": ""
+            },
+            {
+              "word": "一动不动",
+              "meaning": ""
+            },
+            {
+              "word": "云海",
+              "meaning": ""
+            },
+            {
+              "word": "巨石",
+              "meaning": ""
+            },
+            {
+              "word": "前方",
+              "meaning": ""
+            },
+            {
+              "word": "每当",
+              "meaning": ""
+            },
+            {
+              "word": "金光闪闪",
+              "meaning": ""
+            },
+            {
+              "word": "它们",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "日月潭",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "群山",
+              "meaning": ""
+            },
+            {
+              "word": "树木",
+              "meaning": ""
+            },
+            {
+              "word": "名胜古迹",
+              "meaning": ""
+            },
+            {
+              "word": "中央",
+              "meaning": ""
+            },
+            {
+              "word": "美丽",
+              "meaning": ""
+            },
+            {
+              "word": "灯光",
+              "meaning": ""
+            },
+            {
+              "word": "中午",
+              "meaning": ""
+            },
+            {
+              "word": "展现",
+              "meaning": ""
+            },
+            {
+              "word": "风光",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "葡萄沟",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "出产",
+              "meaning": ""
+            },
+            {
+              "word": "水果",
+              "meaning": ""
+            },
+            {
+              "word": "月份",
+              "meaning": ""
+            },
+            {
+              "word": "山坡",
+              "meaning": ""
+            },
+            {
+              "word": "枝叶",
+              "meaning": ""
+            },
+            {
+              "word": "展开",
+              "meaning": ""
+            },
+            {
+              "word": "五光十色",
+              "meaning": ""
+            },
+            {
+              "word": "好客",
+              "meaning": ""
+            },
+            {
+              "word": "老乡",
+              "meaning": ""
+            },
+            {
+              "word": "城市",
+              "meaning": ""
+            },
+            {
+              "word": "空气",
+              "meaning": ""
+            },
+            {
+              "word": "水分",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "坐井观天",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "坐井观天",
+              "meaning": ""
+            },
+            {
+              "word": "井沿",
+              "meaning": ""
+            },
+            {
+              "word": "回答",
+              "meaning": ""
+            },
+            {
+              "word": "口渴",
+              "meaning": ""
+            },
+            {
+              "word": "大话",
+              "meaning": ""
+            },
+            {
+              "word": "井口",
+              "meaning": ""
+            },
+            {
+              "word": "无边无际",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": "寒号鸟",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "山脚",
+              "meaning": ""
+            },
+            {
+              "word": "当作",
+              "meaning": ""
+            },
+            {
+              "word": "前面",
+              "meaning": ""
+            },
+            {
+              "word": "晴朗",
+              "meaning": ""
+            },
+            {
+              "word": "枯草",
+              "meaning": ""
+            },
+            {
+              "word": "正好",
+              "meaning": ""
+            },
+            {
+              "word": "清早",
+              "meaning": ""
+            },
+            {
+              "word": "现在",
+              "meaning": ""
+            },
+            {
+              "word": "将来",
+              "meaning": ""
+            },
+            {
+              "word": "难过",
+              "meaning": ""
+            },
+            {
+              "word": "大雪纷飞",
+              "meaning": ""
+            },
+            {
+              "word": "枝头",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "我要的是葫芦",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "从前",
+              "meaning": ""
+            },
+            {
+              "word": "细长",
+              "meaning": ""
+            },
+            {
+              "word": "可爱",
+              "meaning": ""
+            },
+            {
+              "word": "每天",
+              "meaning": ""
+            },
+            {
+              "word": "自言自语",
+              "meaning": ""
+            },
+            {
+              "word": "南瓜",
+              "meaning": ""
+            },
+            {
+              "word": "邻居",
+              "meaning": ""
+            },
+            {
+              "word": "奇怪",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "八角楼上",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "八角楼",
+              "meaning": ""
+            },
+            {
+              "word": "深夜",
+              "meaning": ""
+            },
+            {
+              "word": "军衣",
+              "meaning": ""
+            },
+            {
+              "word": "星星之火",
+              "meaning": ""
+            },
+            {
+              "word": "沉思",
+              "meaning": ""
+            },
+            {
+              "word": "胜利",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "16",
+          "title": "朱德的扁担",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "扁担",
+              "meaning": ""
+            },
+            {
+              "word": "同志",
+              "meaning": ""
+            },
+            {
+              "word": "带领",
+              "meaning": ""
+            },
+            {
+              "word": "队伍",
+              "meaning": ""
+            },
+            {
+              "word": "会师",
+              "meaning": ""
+            },
+            {
+              "word": "红军",
+              "meaning": ""
+            },
+            {
+              "word": "来回",
+              "meaning": ""
+            },
+            {
+              "word": "战士",
+              "meaning": ""
+            },
+            {
+              "word": "白天",
+              "meaning": ""
+            },
+            {
+              "word": "起来",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "难忘的泼水节",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "难忘",
+              "meaning": ""
+            },
+            {
+              "word": "泼水节",
+              "meaning": ""
+            },
+            {
+              "word": "一年一度",
+              "meaning": ""
+            },
+            {
+              "word": "四面八方",
+              "meaning": ""
+            },
+            {
+              "word": "龙船",
+              "meaning": ""
+            },
+            {
+              "word": "花炮",
+              "meaning": ""
+            },
+            {
+              "word": "欢呼",
+              "meaning": ""
+            },
+            {
+              "word": "人群",
+              "meaning": ""
+            },
+            {
+              "word": "欢乐",
+              "meaning": ""
+            },
+            {
+              "word": "开始",
+              "meaning": ""
+            },
+            {
+              "word": "柏树枝",
+              "meaning": ""
+            },
+            {
+              "word": "多么",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "刘胡兰",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "年轻",
+              "meaning": ""
+            },
+            {
+              "word": "村子",
+              "meaning": ""
+            },
+            {
+              "word": "知道",
+              "meaning": ""
+            },
+            {
+              "word": "广场",
+              "meaning": ""
+            },
+            {
+              "word": "民兵",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "古诗二首",
+          "note": "补充，待核对。来自统编版二年级上册（后记2017年7月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "危",
+              "meaning": ""
+            },
+            {
+              "word": "敢",
+              "meaning": ""
+            },
+            {
+              "word": "惊",
+              "meaning": ""
+            },
+            {
+              "word": "阴",
+              "meaning": ""
+            },
+            {
+              "word": "似",
+              "meaning": ""
+            },
+            {
+              "word": "野",
+              "meaning": ""
+            },
+            {
+              "word": "苍",
+              "meaning": ""
+            },
+            {
+              "word": "茫",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "雾在哪里",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "于是",
+              "meaning": ""
+            },
+            {
+              "word": "无论",
+              "meaning": ""
+            },
+            {
+              "word": "船只",
+              "meaning": ""
+            },
+            {
+              "word": "连同",
+              "meaning": ""
+            },
+            {
+              "word": "岸边",
+              "meaning": ""
+            },
+            {
+              "word": "同时",
+              "meaning": ""
+            },
+            {
+              "word": "房屋",
+              "meaning": ""
+            },
+            {
+              "word": "一切",
+              "meaning": ""
+            },
+            {
+              "word": "不久",
+              "meaning": ""
+            },
+            {
+              "word": "出现",
+              "meaning": ""
+            },
+            {
+              "word": "散步",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "21",
+          "title": "雪孩子",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "空地",
+              "meaning": ""
+            },
+            {
+              "word": "唱歌",
+              "meaning": ""
+            },
+            {
+              "word": "回家",
+              "meaning": ""
+            },
+            {
+              "word": "赶快",
+              "meaning": ""
+            },
+            {
+              "word": "旁边",
+              "meaning": ""
+            },
+            {
+              "word": "火星",
+              "meaning": ""
+            },
+            {
+              "word": "连忙",
+              "meaning": ""
+            },
+            {
+              "word": "浑身",
+              "meaning": ""
+            },
+            {
+              "word": "时候",
+              "meaning": ""
+            },
+            {
+              "word": "谢谢",
+              "meaning": ""
+            },
+            {
+              "word": "水汽",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "22",
+          "title": "狐假虎威",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "食物",
+              "meaning": ""
+            },
+            {
+              "word": "身边",
+              "meaning": ""
+            },
+            {
+              "word": "为什么",
+              "meaning": ""
+            },
+            {
+              "word": "爪子",
+              "meaning": ""
+            },
+            {
+              "word": "面前",
+              "meaning": ""
+            },
+            {
+              "word": "神气活现",
+              "meaning": ""
+            },
+            {
+              "word": "野猪",
+              "meaning": ""
+            },
+            {
+              "word": "往常",
+              "meaning": ""
+            },
+            {
+              "word": "身后",
+              "meaning": ""
+            },
+            {
+              "word": "信以为真",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "title": "纸船和风筝",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "纸船",
+              "meaning": ""
+            },
+            {
+              "word": "松果",
+              "meaning": ""
+            },
+            {
+              "word": "纸条",
+              "meaning": ""
+            },
+            {
+              "word": "可是",
+              "meaning": ""
+            },
+            {
+              "word": "但是",
+              "meaning": ""
+            },
+            {
+              "word": "屋顶",
+              "meaning": ""
+            },
+            {
+              "word": "和好",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "24",
+          "title": "风娃娃",
+          "note": "待核对。来自统编版二年级上册（后记2017年7月）书后词语表。",
+          "words": [
+            {
+              "word": "田野",
+              "meaning": ""
+            },
+            {
+              "word": "风车",
+              "meaning": ""
+            },
+            {
+              "word": "飞快",
+              "meaning": ""
+            },
+            {
+              "word": "秧苗",
+              "meaning": ""
+            },
+            {
+              "word": "不住",
+              "meaning": ""
+            },
+            {
+              "word": "点头",
+              "meaning": ""
+            },
+            {
+              "word": "急忙",
+              "meaning": ""
+            },
+            {
+              "word": "伤心",
+              "meaning": ""
+            },
+            {
+              "word": "路边",
+              "meaning": ""
+            },
+            {
+              "word": "生气",
+              "meaning": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 2,
+        "term": "下",
+        "title": "二年级下册",
+        "sort": 22
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "古诗二首",
+          "note": "补充，待核对。来自统编版二年级下册（2017年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "诗",
+              "meaning": ""
+            },
+            {
+              "word": "童",
+              "meaning": ""
+            },
+            {
+              "word": "趁",
+              "meaning": ""
+            },
+            {
+              "word": "碧",
+              "meaning": ""
+            },
+            {
+              "word": "妆",
+              "meaning": ""
+            },
+            {
+              "word": "绿",
+              "meaning": ""
+            },
+            {
+              "word": "丝",
+              "meaning": ""
+            },
+            {
+              "word": "剪",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "找春天",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "春天",
+              "meaning": ""
+            },
+            {
+              "word": "寻找",
+              "meaning": ""
+            },
+            {
+              "word": "姑娘",
+              "meaning": ""
+            },
+            {
+              "word": "仔细",
+              "meaning": ""
+            },
+            {
+              "word": "野花",
+              "meaning": ""
+            },
+            {
+              "word": "柳枝",
+              "meaning": ""
+            },
+            {
+              "word": "秋千",
+              "meaning": ""
+            },
+            {
+              "word": "桃花",
+              "meaning": ""
+            },
+            {
+              "word": "杏花",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "开满鲜花的小路",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "鲜花",
+              "meaning": ""
+            },
+            {
+              "word": "邮递员",
+              "meaning": ""
+            },
+            {
+              "word": "先生",
+              "meaning": ""
+            },
+            {
+              "word": "原来",
+              "meaning": ""
+            },
+            {
+              "word": "大叔",
+              "meaning": ""
+            },
+            {
+              "word": "邮局",
+              "meaning": ""
+            },
+            {
+              "word": "太太",
+              "meaning": ""
+            },
+            {
+              "word": "做客",
+              "meaning": ""
+            },
+            {
+              "word": "惊奇",
+              "meaning": ""
+            },
+            {
+              "word": "快活",
+              "meaning": ""
+            },
+            {
+              "word": "美好",
+              "meaning": ""
+            },
+            {
+              "word": "礼物",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "title": "邓小平爷爷植树",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "爷爷",
+              "meaning": ""
+            },
+            {
+              "word": "植树",
+              "meaning": ""
+            },
+            {
+              "word": "碧空如洗",
+              "meaning": ""
+            },
+            {
+              "word": "万里无云",
+              "meaning": ""
+            },
+            {
+              "word": "公园",
+              "meaning": ""
+            },
+            {
+              "word": "格外",
+              "meaning": ""
+            },
+            {
+              "word": "引人注目",
+              "meaning": ""
+            },
+            {
+              "word": "已经",
+              "meaning": ""
+            },
+            {
+              "word": "汗珠",
+              "meaning": ""
+            },
+            {
+              "word": "休息",
+              "meaning": ""
+            },
+            {
+              "word": "树苗",
+              "meaning": ""
+            },
+            {
+              "word": "小心",
+              "meaning": ""
+            },
+            {
+              "word": "笔直",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "title": "雷锋叔叔，你在哪里",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "叔叔",
+              "meaning": ""
+            },
+            {
+              "word": "足迹",
+              "meaning": ""
+            },
+            {
+              "word": "昨天",
+              "meaning": ""
+            },
+            {
+              "word": "迷路",
+              "meaning": ""
+            },
+            {
+              "word": "温暖",
+              "meaning": ""
+            },
+            {
+              "word": "春风",
+              "meaning": ""
+            },
+            {
+              "word": "爱心",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "千人糕",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "也许",
+              "meaning": ""
+            },
+            {
+              "word": "桌子",
+              "meaning": ""
+            },
+            {
+              "word": "平时",
+              "meaning": ""
+            },
+            {
+              "word": "难道",
+              "meaning": ""
+            },
+            {
+              "word": "味道",
+              "meaning": ""
+            },
+            {
+              "word": "就是",
+              "meaning": ""
+            },
+            {
+              "word": "农民",
+              "meaning": ""
+            },
+            {
+              "word": "加工",
+              "meaning": ""
+            },
+            {
+              "word": "种子",
+              "meaning": ""
+            },
+            {
+              "word": "农具",
+              "meaning": ""
+            },
+            {
+              "word": "甜菜",
+              "meaning": ""
+            },
+            {
+              "word": "工具",
+              "meaning": ""
+            },
+            {
+              "word": "劳动",
+              "meaning": ""
+            },
+            {
+              "word": "经过",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "一匹出色的马",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "出色",
+              "meaning": ""
+            },
+            {
+              "word": "妹妹",
+              "meaning": ""
+            },
+            {
+              "word": "河水",
+              "meaning": ""
+            },
+            {
+              "word": "碧绿",
+              "meaning": ""
+            },
+            {
+              "word": "波纹",
+              "meaning": ""
+            },
+            {
+              "word": "河岸",
+              "meaning": ""
+            },
+            {
+              "word": "柳叶",
+              "meaning": ""
+            },
+            {
+              "word": "非常",
+              "meaning": ""
+            },
+            {
+              "word": "景色",
+              "meaning": ""
+            },
+            {
+              "word": "恋恋不舍",
+              "meaning": ""
+            },
+            {
+              "word": "柳树",
+              "meaning": ""
+            },
+            {
+              "word": "枝条",
+              "meaning": ""
+            },
+            {
+              "word": "高兴",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识01",
+          "title": "神州谣",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "神州",
+              "meaning": ""
+            },
+            {
+              "word": "中华",
+              "meaning": ""
+            },
+            {
+              "word": "山川",
+              "meaning": ""
+            },
+            {
+              "word": "黄河",
+              "meaning": ""
+            },
+            {
+              "word": "长江",
+              "meaning": ""
+            },
+            {
+              "word": "长城",
+              "meaning": ""
+            },
+            {
+              "word": "台湾岛",
+              "meaning": ""
+            },
+            {
+              "word": "海峡",
+              "meaning": ""
+            },
+            {
+              "word": "民族",
+              "meaning": ""
+            },
+            {
+              "word": "情谊",
+              "meaning": ""
+            },
+            {
+              "word": "奋发",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识02",
+          "title": "传统节日",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "节日",
+              "meaning": ""
+            },
+            {
+              "word": "春节",
+              "meaning": ""
+            },
+            {
+              "word": "花灯",
+              "meaning": ""
+            },
+            {
+              "word": "清明节",
+              "meaning": ""
+            },
+            {
+              "word": "先人",
+              "meaning": ""
+            },
+            {
+              "word": "龙舟",
+              "meaning": ""
+            },
+            {
+              "word": "中秋",
+              "meaning": ""
+            },
+            {
+              "word": "转眼",
+              "meaning": ""
+            },
+            {
+              "word": "团圆",
+              "meaning": ""
+            },
+            {
+              "word": "热闹",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识03",
+          "title": "“贝”的故事",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "动物",
+              "meaning": ""
+            },
+            {
+              "word": "贝壳",
+              "meaning": ""
+            },
+            {
+              "word": "自己",
+              "meaning": ""
+            },
+            {
+              "word": "身体",
+              "meaning": ""
+            },
+            {
+              "word": "甲骨文",
+              "meaning": ""
+            },
+            {
+              "word": "样子",
+              "meaning": ""
+            },
+            {
+              "word": "可以",
+              "meaning": ""
+            },
+            {
+              "word": "钱币",
+              "meaning": ""
+            },
+            {
+              "word": "钱财",
+              "meaning": ""
+            },
+            {
+              "word": "有关",
+              "meaning": ""
+            },
+            {
+              "word": "比如",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "识04",
+          "title": "中国美食",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "美食",
+              "meaning": ""
+            },
+            {
+              "word": "红烧",
+              "meaning": ""
+            },
+            {
+              "word": "茄子",
+              "meaning": ""
+            },
+            {
+              "word": "烤鸭",
+              "meaning": ""
+            },
+            {
+              "word": "羊肉",
+              "meaning": ""
+            },
+            {
+              "word": "蛋炒饭",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "彩色的梦",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "彩色",
+              "meaning": ""
+            },
+            {
+              "word": "脚尖",
+              "meaning": ""
+            },
+            {
+              "word": "森林",
+              "meaning": ""
+            },
+            {
+              "word": "雪松",
+              "meaning": ""
+            },
+            {
+              "word": "歌声",
+              "meaning": ""
+            },
+            {
+              "word": "苹果",
+              "meaning": ""
+            },
+            {
+              "word": "精灵",
+              "meaning": ""
+            },
+            {
+              "word": "季节",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "09",
+          "title": "枫树上的喜鹊",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "好像",
+              "meaning": ""
+            },
+            {
+              "word": "一直",
+              "meaning": ""
+            },
+            {
+              "word": "说话",
+              "meaning": ""
+            },
+            {
+              "word": "童话",
+              "meaning": ""
+            },
+            {
+              "word": "称呼",
+              "meaning": ""
+            },
+            {
+              "word": "对岸",
+              "meaning": ""
+            },
+            {
+              "word": "发现",
+              "meaning": ""
+            },
+            {
+              "word": "弟弟",
+              "meaning": ""
+            },
+            {
+              "word": "游戏",
+              "meaning": ""
+            },
+            {
+              "word": "发明",
+              "meaning": ""
+            },
+            {
+              "word": "字母",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "沙滩上的童话",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "周围",
+              "meaning": ""
+            },
+            {
+              "word": "补充",
+              "meaning": ""
+            },
+            {
+              "word": "公主",
+              "meaning": ""
+            },
+            {
+              "word": "伙伴",
+              "meaning": ""
+            },
+            {
+              "word": "飞机",
+              "meaning": ""
+            },
+            {
+              "word": "地道",
+              "meaning": ""
+            },
+            {
+              "word": "火药",
+              "meaning": ""
+            },
+            {
+              "word": "合力",
+              "meaning": ""
+            },
+            {
+              "word": "忘记",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "我是一只小虫子",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "屁股",
+              "meaning": ""
+            },
+            {
+              "word": "苍耳",
+              "meaning": ""
+            },
+            {
+              "word": "留神",
+              "meaning": ""
+            },
+            {
+              "word": "只是",
+              "meaning": ""
+            },
+            {
+              "word": "干净",
+              "meaning": ""
+            },
+            {
+              "word": "从来",
+              "meaning": ""
+            },
+            {
+              "word": "幸运",
+              "meaning": ""
+            },
+            {
+              "word": "快乐",
+              "meaning": ""
+            },
+            {
+              "word": "使劲",
+              "meaning": ""
+            },
+            {
+              "word": "夜晚",
+              "meaning": ""
+            },
+            {
+              "word": "听见",
+              "meaning": ""
+            },
+            {
+              "word": "草地",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "寓言二则",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "亡羊补牢",
+              "meaning": ""
+            },
+            {
+              "word": "劝告",
+              "meaning": ""
+            },
+            {
+              "word": "禾苗",
+              "meaning": ""
+            },
+            {
+              "word": "筋疲力尽",
+              "meaning": ""
+            },
+            {
+              "word": "明白",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": "画杨桃",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "图画",
+              "meaning": ""
+            },
+            {
+              "word": "老师",
+              "meaning": ""
+            },
+            {
+              "word": "讲桌",
+              "meaning": ""
+            },
+            {
+              "word": "同学",
+              "meaning": ""
+            },
+            {
+              "word": "座位",
+              "meaning": ""
+            },
+            {
+              "word": "教室",
+              "meaning": ""
+            },
+            {
+              "word": "哈哈大笑",
+              "meaning": ""
+            },
+            {
+              "word": "五角星",
+              "meaning": ""
+            },
+            {
+              "word": "然后",
+              "meaning": ""
+            },
+            {
+              "word": "画纸",
+              "meaning": ""
+            },
+            {
+              "word": "神情",
+              "meaning": ""
+            },
+            {
+              "word": "角度",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "小马过河",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "愿意",
+              "meaning": ""
+            },
+            {
+              "word": "麦子",
+              "meaning": ""
+            },
+            {
+              "word": "为难",
+              "meaning": ""
+            },
+            {
+              "word": "四周",
+              "meaning": ""
+            },
+            {
+              "word": "伯伯",
+              "meaning": ""
+            },
+            {
+              "word": "立刻",
+              "meaning": ""
+            },
+            {
+              "word": "突然",
+              "meaning": ""
+            },
+            {
+              "word": "吃惊",
+              "meaning": ""
+            },
+            {
+              "word": "认真",
+              "meaning": ""
+            },
+            {
+              "word": "脚步",
+              "meaning": ""
+            },
+            {
+              "word": "难为情",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "古诗二首",
+          "note": "补充，待核对。来自统编版二年级下册（2017年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "湖",
+              "meaning": ""
+            },
+            {
+              "word": "莲",
+              "meaning": ""
+            },
+            {
+              "word": "穷",
+              "meaning": ""
+            },
+            {
+              "word": "荷",
+              "meaning": ""
+            },
+            {
+              "word": "绝",
+              "meaning": ""
+            },
+            {
+              "word": "含",
+              "meaning": ""
+            },
+            {
+              "word": "岭",
+              "meaning": ""
+            },
+            {
+              "word": "吴",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "16",
+          "title": "雷雨",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "雷雨",
+              "meaning": ""
+            },
+            {
+              "word": "乌云",
+              "meaning": ""
+            },
+            {
+              "word": "闪电",
+              "meaning": ""
+            },
+            {
+              "word": "雷声",
+              "meaning": ""
+            },
+            {
+              "word": "房子",
+              "meaning": ""
+            },
+            {
+              "word": "窗户",
+              "meaning": ""
+            },
+            {
+              "word": "清新",
+              "meaning": ""
+            },
+            {
+              "word": "迎面",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "要是你在野外迷了路",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "野外",
+              "meaning": ""
+            },
+            {
+              "word": "大自然",
+              "meaning": ""
+            },
+            {
+              "word": "天然",
+              "meaning": ""
+            },
+            {
+              "word": "指南针",
+              "meaning": ""
+            },
+            {
+              "word": "帮助",
+              "meaning": ""
+            },
+            {
+              "word": "方向",
+              "meaning": ""
+            },
+            {
+              "word": "向导",
+              "meaning": ""
+            },
+            {
+              "word": "指点",
+              "meaning": ""
+            },
+            {
+              "word": "北极星",
+              "meaning": ""
+            },
+            {
+              "word": "永远",
+              "meaning": ""
+            },
+            {
+              "word": "黑夜",
+              "meaning": ""
+            },
+            {
+              "word": "帮忙",
+              "meaning": ""
+            },
+            {
+              "word": "特别",
+              "meaning": ""
+            },
+            {
+              "word": "积雪",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "太空生活趣事多",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "太空",
+              "meaning": ""
+            },
+            {
+              "word": "生活",
+              "meaning": ""
+            },
+            {
+              "word": "别处",
+              "meaning": ""
+            },
+            {
+              "word": "活动",
+              "meaning": ""
+            },
+            {
+              "word": "主要",
+              "meaning": ""
+            },
+            {
+              "word": "方便",
+              "meaning": ""
+            },
+            {
+              "word": "杯子",
+              "meaning": ""
+            },
+            {
+              "word": "喝水",
+              "meaning": ""
+            },
+            {
+              "word": "使用",
+              "meaning": ""
+            },
+            {
+              "word": "洗澡",
+              "meaning": ""
+            },
+            {
+              "word": "容易",
+              "meaning": ""
+            },
+            {
+              "word": "浴桶",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "大象的耳朵",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "大象",
+              "meaning": ""
+            },
+            {
+              "word": "耳朵",
+              "meaning": ""
+            },
+            {
+              "word": "扇子",
+              "meaning": ""
+            },
+            {
+              "word": "遇到",
+              "meaning": ""
+            },
+            {
+              "word": "兔子",
+              "meaning": ""
+            },
+            {
+              "word": "毛病",
+              "meaning": ""
+            },
+            {
+              "word": "后来",
+              "meaning": ""
+            },
+            {
+              "word": "不安",
+              "meaning": ""
+            },
+            {
+              "word": "头痛",
+              "meaning": ""
+            },
+            {
+              "word": "最后",
+              "meaning": ""
+            },
+            {
+              "word": "人家",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "蜘蛛开店",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "决定",
+              "meaning": ""
+            },
+            {
+              "word": "商店",
+              "meaning": ""
+            },
+            {
+              "word": "工夫",
+              "meaning": ""
+            },
+            {
+              "word": "终于",
+              "meaning": ""
+            },
+            {
+              "word": "围巾",
+              "meaning": ""
+            },
+            {
+              "word": "星期",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "21",
+          "title": "青蛙卖泥塘",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "青蛙",
+              "meaning": ""
+            },
+            {
+              "word": "草籽",
+              "meaning": ""
+            },
+            {
+              "word": "野鸭",
+              "meaning": ""
+            },
+            {
+              "word": "泉水",
+              "meaning": ""
+            },
+            {
+              "word": "竹子",
+              "meaning": ""
+            },
+            {
+              "word": "应该",
+              "meaning": ""
+            },
+            {
+              "word": "花丛",
+              "meaning": ""
+            },
+            {
+              "word": "尽情",
+              "meaning": ""
+            },
+            {
+              "word": "道路",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "22",
+          "title": "小毛虫",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "毛虫",
+              "meaning": ""
+            },
+            {
+              "word": "叶子",
+              "meaning": ""
+            },
+            {
+              "word": "目光",
+              "meaning": ""
+            },
+            {
+              "word": "周游",
+              "meaning": ""
+            },
+            {
+              "word": "纺织",
+              "meaning": ""
+            },
+            {
+              "word": "编织",
+              "meaning": ""
+            },
+            {
+              "word": "怎样",
+              "meaning": ""
+            },
+            {
+              "word": "声音",
+              "meaning": ""
+            },
+            {
+              "word": "色彩",
+              "meaning": ""
+            },
+            {
+              "word": "花纹",
+              "meaning": ""
+            },
+            {
+              "word": "消失",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "title": "祖先的摇篮",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "祖先",
+              "meaning": ""
+            },
+            {
+              "word": "原始",
+              "meaning": ""
+            },
+            {
+              "word": "意思",
+              "meaning": ""
+            },
+            {
+              "word": "浓绿",
+              "meaning": ""
+            },
+            {
+              "word": "一望无边",
+              "meaning": ""
+            },
+            {
+              "word": "蓝天",
+              "meaning": ""
+            },
+            {
+              "word": "野果",
+              "meaning": ""
+            },
+            {
+              "word": "野兔",
+              "meaning": ""
+            },
+            {
+              "word": "赛跑",
+              "meaning": ""
+            },
+            {
+              "word": "回忆",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "24",
+          "title": "当世界年纪还小的时候",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "世界",
+              "meaning": ""
+            },
+            {
+              "word": "学习",
+              "meaning": ""
+            },
+            {
+              "word": "成功",
+              "meaning": ""
+            },
+            {
+              "word": "月亮",
+              "meaning": ""
+            },
+            {
+              "word": "主意",
+              "meaning": ""
+            },
+            {
+              "word": "反反复复",
+              "meaning": ""
+            },
+            {
+              "word": "变化",
+              "meaning": ""
+            },
+            {
+              "word": "方式",
+              "meaning": ""
+            },
+            {
+              "word": "简单",
+              "meaning": ""
+            },
+            {
+              "word": "自由",
+              "meaning": ""
+            },
+            {
+              "word": "生长",
+              "meaning": ""
+            },
+            {
+              "word": "相当",
+              "meaning": ""
+            },
+            {
+              "word": "结局",
+              "meaning": ""
+            },
+            {
+              "word": "开头",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "25",
+          "title": "羿射九日",
+          "note": "待核对。来自统编版二年级下册（2017年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "光明",
+              "meaning": ""
+            },
+            {
+              "word": "觉得",
+              "meaning": ""
+            },
+            {
+              "word": "值日",
+              "meaning": ""
+            },
+            {
+              "word": "人类",
+              "meaning": ""
+            },
+            {
+              "word": "艰难",
+              "meaning": ""
+            },
+            {
+              "word": "决心",
+              "meaning": ""
+            },
+            {
+              "word": "苦海",
+              "meaning": ""
+            },
+            {
+              "word": "炎热",
+              "meaning": ""
+            },
+            {
+              "word": "害怕",
+              "meaning": ""
+            },
+            {
+              "word": "从此",
+              "meaning": ""
+            },
+            {
+              "word": "花草树木",
+              "meaning": ""
+            },
+            {
+              "word": "生机",
+              "meaning": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
