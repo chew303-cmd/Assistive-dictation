@@ -6336,6 +6336,6571 @@
           ]
         }
       ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 3,
+        "term": "上",
+        "title": "三年级上册",
+        "sort": 31
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "大青树下的小学",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "早晨",
+              "meaning": ""
+            },
+            {
+              "word": "穿戴",
+              "meaning": ""
+            },
+            {
+              "word": "鲜艳",
+              "meaning": ""
+            },
+            {
+              "word": "服装",
+              "meaning": ""
+            },
+            {
+              "word": "打扮",
+              "meaning": ""
+            },
+            {
+              "word": "敬爱",
+              "meaning": ""
+            },
+            {
+              "word": "国旗",
+              "meaning": ""
+            },
+            {
+              "word": "敬礼",
+              "meaning": ""
+            },
+            {
+              "word": "安静",
+              "meaning": ""
+            },
+            {
+              "word": "树枝",
+              "meaning": ""
+            },
+            {
+              "word": "好奇",
+              "meaning": ""
+            },
+            {
+              "word": "孔雀",
+              "meaning": ""
+            },
+            {
+              "word": "招引",
+              "meaning": ""
+            },
+            {
+              "word": "粗壮",
+              "meaning": ""
+            },
+            {
+              "word": "枝干",
+              "meaning": ""
+            },
+            {
+              "word": "影子",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "花的学校",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "阵雨",
+              "meaning": ""
+            },
+            {
+              "word": "荒野",
+              "meaning": ""
+            },
+            {
+              "word": "跳舞",
+              "meaning": ""
+            },
+            {
+              "word": "狂欢",
+              "meaning": ""
+            },
+            {
+              "word": "功课",
+              "meaning": ""
+            },
+            {
+              "word": "放假",
+              "meaning": ""
+            },
+            {
+              "word": "互相",
+              "meaning": ""
+            },
+            {
+              "word": "狂风",
+              "meaning": ""
+            },
+            {
+              "word": "急急忙忙",
+              "meaning": ""
+            },
+            {
+              "word": "自然",
+              "meaning": ""
+            },
+            {
+              "word": "能够",
+              "meaning": ""
+            },
+            {
+              "word": "双臂",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "不懂就要问",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "04",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版三年级上册（后记2018年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "寒",
+              "meaning": ""
+            },
+            {
+              "word": "径",
+              "meaning": ""
+            },
+            {
+              "word": "斜",
+              "meaning": ""
+            },
+            {
+              "word": "霜",
+              "meaning": ""
+            },
+            {
+              "word": "赠",
+              "meaning": ""
+            },
+            {
+              "word": "盖",
+              "meaning": ""
+            },
+            {
+              "word": "菊",
+              "meaning": ""
+            },
+            {
+              "word": "残",
+              "meaning": ""
+            },
+            {
+              "word": "君",
+              "meaning": ""
+            },
+            {
+              "word": "橙",
+              "meaning": ""
+            },
+            {
+              "word": "送",
+              "meaning": ""
+            },
+            {
+              "word": "挑",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "05",
+          "title": "铺满金色巴掌的水泥道",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "水泥",
+              "meaning": ""
+            },
+            {
+              "word": "放晴",
+              "meaning": ""
+            },
+            {
+              "word": "明朗",
+              "meaning": ""
+            },
+            {
+              "word": "亮晶晶",
+              "meaning": ""
+            },
+            {
+              "word": "金黄",
+              "meaning": ""
+            },
+            {
+              "word": "雨珠",
+              "meaning": ""
+            },
+            {
+              "word": "院墙",
+              "meaning": ""
+            },
+            {
+              "word": "落叶",
+              "meaning": ""
+            },
+            {
+              "word": "闪闪发光",
+              "meaning": ""
+            },
+            {
+              "word": "尽头",
+              "meaning": ""
+            },
+            {
+              "word": "平展",
+              "meaning": ""
+            },
+            {
+              "word": "排列",
+              "meaning": ""
+            },
+            {
+              "word": "规则",
+              "meaning": ""
+            },
+            {
+              "word": "歌唱",
+              "meaning": ""
+            },
+            {
+              "word": "迟到",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "秋天的雨",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "清凉",
+              "meaning": ""
+            },
+            {
+              "word": "留意",
+              "meaning": ""
+            },
+            {
+              "word": "颜料",
+              "meaning": ""
+            },
+            {
+              "word": "枫叶",
+              "meaning": ""
+            },
+            {
+              "word": "邮票",
+              "meaning": ""
+            },
+            {
+              "word": "果树",
+              "meaning": ""
+            },
+            {
+              "word": "菊花",
+              "meaning": ""
+            },
+            {
+              "word": "仙子",
+              "meaning": ""
+            },
+            {
+              "word": "气味",
+              "meaning": ""
+            },
+            {
+              "word": "香甜",
+              "meaning": ""
+            },
+            {
+              "word": "香味",
+              "meaning": ""
+            },
+            {
+              "word": "加紧",
+              "meaning": ""
+            },
+            {
+              "word": "过冬",
+              "meaning": ""
+            },
+            {
+              "word": "丰收",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "听听，秋的声音",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "08",
+          "title": "卖火柴的小女孩",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "火柴",
+              "meaning": ""
+            },
+            {
+              "word": "围裙",
+              "meaning": ""
+            },
+            {
+              "word": "可怜",
+              "meaning": ""
+            },
+            {
+              "word": "哪怕",
+              "meaning": ""
+            },
+            {
+              "word": "暖和",
+              "meaning": ""
+            },
+            {
+              "word": "蜡烛",
+              "meaning": ""
+            },
+            {
+              "word": "亮光",
+              "meaning": ""
+            },
+            {
+              "word": "忽然",
+              "meaning": ""
+            },
+            {
+              "word": "地板",
+              "meaning": ""
+            },
+            {
+              "word": "烛光",
+              "meaning": ""
+            },
+            {
+              "word": "温和",
+              "meaning": ""
+            },
+            {
+              "word": "赶紧",
+              "meaning": ""
+            },
+            {
+              "word": "痛苦",
+              "meaning": ""
+            },
+            {
+              "word": "清晨",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "09",
+          "title": "那一定会很好",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "10",
+          "title": "在牛肚子里旅行",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "旅行",
+              "meaning": ""
+            },
+            {
+              "word": "要好",
+              "meaning": ""
+            },
+            {
+              "word": "咱们",
+              "meaning": ""
+            },
+            {
+              "word": "草堆",
+              "meaning": ""
+            },
+            {
+              "word": "作声",
+              "meaning": ""
+            },
+            {
+              "word": "偷偷",
+              "meaning": ""
+            },
+            {
+              "word": "答应",
+              "meaning": ""
+            },
+            {
+              "word": "做梦",
+              "meaning": ""
+            },
+            {
+              "word": "来得及",
+              "meaning": ""
+            },
+            {
+              "word": "救命",
+              "meaning": ""
+            },
+            {
+              "word": "拼命",
+              "meaning": ""
+            },
+            {
+              "word": "大吃一惊",
+              "meaning": ""
+            },
+            {
+              "word": "消化",
+              "meaning": ""
+            },
+            {
+              "word": "当然",
+              "meaning": ""
+            },
+            {
+              "word": "几乎",
+              "meaning": ""
+            },
+            {
+              "word": "知觉",
+              "meaning": ""
+            },
+            {
+              "word": "光亮",
+              "meaning": ""
+            },
+            {
+              "word": "眼泪",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "一块奶酪",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "12",
+          "title": "总也倒不了的老屋",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "变成",
+              "meaning": ""
+            },
+            {
+              "word": "门板",
+              "meaning": ""
+            },
+            {
+              "word": "准备",
+              "meaning": ""
+            },
+            {
+              "word": "暴风雨",
+              "meaning": ""
+            },
+            {
+              "word": "安心",
+              "meaning": ""
+            },
+            {
+              "word": "睡觉",
+              "meaning": ""
+            },
+            {
+              "word": "主人",
+              "meaning": ""
+            },
+            {
+              "word": "墙壁",
+              "meaning": ""
+            },
+            {
+              "word": "母鸡",
+              "meaning": ""
+            },
+            {
+              "word": "注意",
+              "meaning": ""
+            },
+            {
+              "word": "根本",
+              "meaning": ""
+            },
+            {
+              "word": "蜘蛛",
+              "meaning": ""
+            },
+            {
+              "word": "漂亮",
+              "meaning": ""
+            },
+            {
+              "word": "因此",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": "胡萝卜先生的长胡子",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "14",
+          "title": "小狗学叫",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "15",
+          "title": "搭船的鸟",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "母亲",
+              "meaning": ""
+            },
+            {
+              "word": "外祖父",
+              "meaning": ""
+            },
+            {
+              "word": "雨点",
+              "meaning": ""
+            },
+            {
+              "word": "船夫",
+              "meaning": ""
+            },
+            {
+              "word": "用力",
+              "meaning": ""
+            },
+            {
+              "word": "船头",
+              "meaning": ""
+            },
+            {
+              "word": "羽毛",
+              "meaning": ""
+            },
+            {
+              "word": "翠绿",
+              "meaning": ""
+            },
+            {
+              "word": "静悄悄",
+              "meaning": ""
+            },
+            {
+              "word": "翠鸟",
+              "meaning": ""
+            },
+            {
+              "word": "捕鱼",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "16",
+          "title": "金色的草地",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "窗前",
+              "meaning": ""
+            },
+            {
+              "word": "蒲公英",
+              "meaning": ""
+            },
+            {
+              "word": "盛开",
+              "meaning": ""
+            },
+            {
+              "word": "玩耍",
+              "meaning": ""
+            },
+            {
+              "word": "一本正经",
+              "meaning": ""
+            },
+            {
+              "word": "绒毛",
+              "meaning": ""
+            },
+            {
+              "word": "假装",
+              "meaning": ""
+            },
+            {
+              "word": "哈欠",
+              "meaning": ""
+            },
+            {
+              "word": "钓鱼",
+              "meaning": ""
+            },
+            {
+              "word": "观察",
+              "meaning": ""
+            },
+            {
+              "word": "合拢",
+              "meaning": ""
+            },
+            {
+              "word": "手掌",
+              "meaning": ""
+            },
+            {
+              "word": "有趣",
+              "meaning": ""
+            },
+            {
+              "word": "喜爱",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版三年级上册（后记2018年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "断",
+              "meaning": ""
+            },
+            {
+              "word": "楚",
+              "meaning": ""
+            },
+            {
+              "word": "至",
+              "meaning": ""
+            },
+            {
+              "word": "孤",
+              "meaning": ""
+            },
+            {
+              "word": "帆",
+              "meaning": ""
+            },
+            {
+              "word": "饮",
+              "meaning": ""
+            },
+            {
+              "word": "初",
+              "meaning": ""
+            },
+            {
+              "word": "镜",
+              "meaning": ""
+            },
+            {
+              "word": "未",
+              "meaning": ""
+            },
+            {
+              "word": "磨",
+              "meaning": ""
+            },
+            {
+              "word": "遥",
+              "meaning": ""
+            },
+            {
+              "word": "银",
+              "meaning": ""
+            },
+            {
+              "word": "盘",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "富饶的西沙群岛",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "位于",
+              "meaning": ""
+            },
+            {
+              "word": "部分",
+              "meaning": ""
+            },
+            {
+              "word": "风景",
+              "meaning": ""
+            },
+            {
+              "word": "优美",
+              "meaning": ""
+            },
+            {
+              "word": "物产",
+              "meaning": ""
+            },
+            {
+              "word": "丰富",
+              "meaning": ""
+            },
+            {
+              "word": "相互",
+              "meaning": ""
+            },
+            {
+              "word": "交错",
+              "meaning": ""
+            },
+            {
+              "word": "成群结队",
+              "meaning": ""
+            },
+            {
+              "word": "游动",
+              "meaning": ""
+            },
+            {
+              "word": "堆积",
+              "meaning": ""
+            },
+            {
+              "word": "宝贵",
+              "meaning": ""
+            },
+            {
+              "word": "肥料",
+              "meaning": ""
+            },
+            {
+              "word": "祖国",
+              "meaning": ""
+            },
+            {
+              "word": "事业",
+              "meaning": ""
+            },
+            {
+              "word": "发展",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "海滨小城",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "海滨",
+              "meaning": ""
+            },
+            {
+              "word": "街道",
+              "meaning": ""
+            },
+            {
+              "word": "交界",
+              "meaning": ""
+            },
+            {
+              "word": "来来往往",
+              "meaning": ""
+            },
+            {
+              "word": "渔民",
+              "meaning": ""
+            },
+            {
+              "word": "遍地",
+              "meaning": ""
+            },
+            {
+              "word": "远处",
+              "meaning": ""
+            },
+            {
+              "word": "汽笛",
+              "meaning": ""
+            },
+            {
+              "word": "船队",
+              "meaning": ""
+            },
+            {
+              "word": "满载",
+              "meaning": ""
+            },
+            {
+              "word": "银光闪闪",
+              "meaning": ""
+            },
+            {
+              "word": "靠岸",
+              "meaning": ""
+            },
+            {
+              "word": "初夏",
+              "meaning": ""
+            },
+            {
+              "word": "散发",
+              "meaning": ""
+            },
+            {
+              "word": "除了",
+              "meaning": ""
+            },
+            {
+              "word": "整洁",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "美丽的小兴安岭",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "东北",
+              "meaning": ""
+            },
+            {
+              "word": "脑袋",
+              "meaning": ""
+            },
+            {
+              "word": "严严实实",
+              "meaning": ""
+            },
+            {
+              "word": "挡住",
+              "meaning": ""
+            },
+            {
+              "word": "视线",
+              "meaning": ""
+            },
+            {
+              "word": "花坛",
+              "meaning": ""
+            },
+            {
+              "word": "显得",
+              "meaning": ""
+            },
+            {
+              "word": "苍翠",
+              "meaning": ""
+            },
+            {
+              "word": "飞舞",
+              "meaning": ""
+            },
+            {
+              "word": "名贵",
+              "meaning": ""
+            },
+            {
+              "word": "药材",
+              "meaning": ""
+            },
+            {
+              "word": "雪花",
+              "meaning": ""
+            },
+            {
+              "word": "巨大",
+              "meaning": ""
+            },
+            {
+              "word": "宝库",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "21",
+          "title": "大自然的声音",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "美妙",
+              "meaning": ""
+            },
+            {
+              "word": "音乐家",
+              "meaning": ""
+            },
+            {
+              "word": "演奏",
+              "meaning": ""
+            },
+            {
+              "word": "感受",
+              "meaning": ""
+            },
+            {
+              "word": "激动",
+              "meaning": ""
+            },
+            {
+              "word": "合奏",
+              "meaning": ""
+            },
+            {
+              "word": "乐曲",
+              "meaning": ""
+            },
+            {
+              "word": "充满",
+              "meaning": ""
+            },
+            {
+              "word": "乐器",
+              "meaning": ""
+            },
+            {
+              "word": "雨滴",
+              "meaning": ""
+            },
+            {
+              "word": "滴答",
+              "meaning": ""
+            },
+            {
+              "word": "所有",
+              "meaning": ""
+            },
+            {
+              "word": "河流",
+              "meaning": ""
+            },
+            {
+              "word": "轻快",
+              "meaning": ""
+            },
+            {
+              "word": "告诉",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "22",
+          "title": "读不完的大书",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "高远",
+              "meaning": ""
+            },
+            {
+              "word": "沉思",
+              "meaning": ""
+            },
+            {
+              "word": "麻雀",
+              "meaning": ""
+            },
+            {
+              "word": "蚂蚁",
+              "meaning": ""
+            },
+            {
+              "word": "搬家",
+              "meaning": ""
+            },
+            {
+              "word": "井然",
+              "meaning": ""
+            },
+            {
+              "word": "勇敢",
+              "meaning": ""
+            },
+            {
+              "word": "精神",
+              "meaning": ""
+            },
+            {
+              "word": "趣味",
+              "meaning": ""
+            },
+            {
+              "word": "鲜美",
+              "meaning": ""
+            },
+            {
+              "word": "如同",
+              "meaning": ""
+            },
+            {
+              "word": "温柔",
+              "meaning": ""
+            },
+            {
+              "word": "摇摆",
+              "meaning": ""
+            },
+            {
+              "word": "倒影",
+              "meaning": ""
+            },
+            {
+              "word": "无穷",
+              "meaning": ""
+            },
+            {
+              "word": "无尽",
+              "meaning": ""
+            },
+            {
+              "word": "乐趣",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "title": "父亲、树林和鸟",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "父亲",
+              "meaning": ""
+            },
+            {
+              "word": "童年",
+              "meaning": ""
+            },
+            {
+              "word": "雾蒙蒙",
+              "meaning": ""
+            },
+            {
+              "word": "轻声",
+              "meaning": ""
+            },
+            {
+              "word": "生怕",
+              "meaning": ""
+            },
+            {
+              "word": "惊动",
+              "meaning": ""
+            },
+            {
+              "word": "气息",
+              "meaning": ""
+            },
+            {
+              "word": "总是",
+              "meaning": ""
+            },
+            {
+              "word": "抖动",
+              "meaning": ""
+            },
+            {
+              "word": "露水",
+              "meaning": ""
+            },
+            {
+              "word": "呼吸",
+              "meaning": ""
+            },
+            {
+              "word": "时刻",
+              "meaning": ""
+            },
+            {
+              "word": "猎人",
+              "meaning": ""
+            },
+            {
+              "word": "翅膀",
+              "meaning": ""
+            },
+            {
+              "word": "沉重",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "24",
+          "title": "司马光",
+          "note": "补充，待核对。来自统编版三年级上册（后记2018年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "司",
+              "meaning": ""
+            },
+            {
+              "word": "庭",
+              "meaning": ""
+            },
+            {
+              "word": "登",
+              "meaning": ""
+            },
+            {
+              "word": "跌",
+              "meaning": ""
+            },
+            {
+              "word": "众",
+              "meaning": ""
+            },
+            {
+              "word": "弃",
+              "meaning": ""
+            },
+            {
+              "word": "持",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "25",
+          "title": "灰雀",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "郊外",
+              "meaning": ""
+            },
+            {
+              "word": "养病",
+              "meaning": ""
+            },
+            {
+              "word": "跳动",
+              "meaning": ""
+            },
+            {
+              "word": "欢快",
+              "meaning": ""
+            },
+            {
+              "word": "谷粒",
+              "meaning": ""
+            },
+            {
+              "word": "男孩",
+              "meaning": ""
+            },
+            {
+              "word": "或者",
+              "meaning": ""
+            },
+            {
+              "word": "严寒",
+              "meaning": ""
+            },
+            {
+              "word": "本来",
+              "meaning": ""
+            },
+            {
+              "word": "可惜",
+              "meaning": ""
+            },
+            {
+              "word": "肯定",
+              "meaning": ""
+            },
+            {
+              "word": "诚实",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "26",
+          "title": "手术台就是阵地",
+          "note": "待核对。来自统编版三年级上册（后记2018年6月）书后词语表。",
+          "words": [
+            {
+              "word": "手术台",
+              "meaning": ""
+            },
+            {
+              "word": "阵地",
+              "meaning": ""
+            },
+            {
+              "word": "战斗",
+              "meaning": ""
+            },
+            {
+              "word": "打响",
+              "meaning": ""
+            },
+            {
+              "word": "气焰",
+              "meaning": ""
+            },
+            {
+              "word": "刚刚",
+              "meaning": ""
+            },
+            {
+              "word": "不断",
+              "meaning": ""
+            },
+            {
+              "word": "激烈",
+              "meaning": ""
+            },
+            {
+              "word": "眼球",
+              "meaning": ""
+            },
+            {
+              "word": "血丝",
+              "meaning": ""
+            },
+            {
+              "word": "烟雾",
+              "meaning": ""
+            },
+            {
+              "word": "仍然",
+              "meaning": ""
+            },
+            {
+              "word": "取出",
+              "meaning": ""
+            },
+            {
+              "word": "匆匆",
+              "meaning": ""
+            },
+            {
+              "word": "离开",
+              "meaning": ""
+            },
+            {
+              "word": "危险",
+              "meaning": ""
+            },
+            {
+              "word": "转告",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "27",
+          "title": "一个粗瓷大碗",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 3,
+        "term": "下",
+        "title": "三年级下册",
+        "sort": 32
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版三年级下册（2018年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "融",
+              "meaning": ""
+            },
+            {
+              "word": "燕",
+              "meaning": ""
+            },
+            {
+              "word": "鸳",
+              "meaning": ""
+            },
+            {
+              "word": "鸯",
+              "meaning": ""
+            },
+            {
+              "word": "惠",
+              "meaning": ""
+            },
+            {
+              "word": "崇",
+              "meaning": ""
+            },
+            {
+              "word": "芦",
+              "meaning": ""
+            },
+            {
+              "word": "芽",
+              "meaning": ""
+            },
+            {
+              "word": "梅",
+              "meaning": ""
+            },
+            {
+              "word": "溪",
+              "meaning": ""
+            },
+            {
+              "word": "泛",
+              "meaning": ""
+            },
+            {
+              "word": "减",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "燕子",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "乌黑",
+              "meaning": ""
+            },
+            {
+              "word": "活泼",
+              "meaning": ""
+            },
+            {
+              "word": "春日",
+              "meaning": ""
+            },
+            {
+              "word": "轻风",
+              "meaning": ""
+            },
+            {
+              "word": "吹拂",
+              "meaning": ""
+            },
+            {
+              "word": "洒落",
+              "meaning": ""
+            },
+            {
+              "word": "赶集",
+              "meaning": ""
+            },
+            {
+              "word": "聚拢",
+              "meaning": ""
+            },
+            {
+              "word": "形成",
+              "meaning": ""
+            },
+            {
+              "word": "加入",
+              "meaning": ""
+            },
+            {
+              "word": "春光",
+              "meaning": ""
+            },
+            {
+              "word": "湖面",
+              "meaning": ""
+            },
+            {
+              "word": "偶尔",
+              "meaning": ""
+            },
+            {
+              "word": "闲散",
+              "meaning": ""
+            },
+            {
+              "word": "纤细",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "荷花",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "荷花",
+              "meaning": ""
+            },
+            {
+              "word": "清香",
+              "meaning": ""
+            },
+            {
+              "word": "圆盘",
+              "meaning": ""
+            },
+            {
+              "word": "花瓣",
+              "meaning": ""
+            },
+            {
+              "word": "莲蓬",
+              "meaning": ""
+            },
+            {
+              "word": "破裂",
+              "meaning": ""
+            },
+            {
+              "word": "姿势",
+              "meaning": ""
+            },
+            {
+              "word": "眼前",
+              "meaning": ""
+            },
+            {
+              "word": "本领",
+              "meaning": ""
+            },
+            {
+              "word": "仿佛",
+              "meaning": ""
+            },
+            {
+              "word": "随风",
+              "meaning": ""
+            },
+            {
+              "word": "飘动",
+              "meaning": ""
+            },
+            {
+              "word": "舞蹈",
+              "meaning": ""
+            },
+            {
+              "word": "停止",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "title": "昆虫备忘录",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "05",
+          "title": "守株待兔",
+          "note": "补充，待核对。来自统编版三年级下册（2018年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "守",
+              "meaning": ""
+            },
+            {
+              "word": "株",
+              "meaning": ""
+            },
+            {
+              "word": "待",
+              "meaning": ""
+            },
+            {
+              "word": "宋",
+              "meaning": ""
+            },
+            {
+              "word": "耕",
+              "meaning": ""
+            },
+            {
+              "word": "触",
+              "meaning": ""
+            },
+            {
+              "word": "颈",
+              "meaning": ""
+            },
+            {
+              "word": "释",
+              "meaning": ""
+            },
+            {
+              "word": "其",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "陶罐和铁罐",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "国王",
+              "meaning": ""
+            },
+            {
+              "word": "骄傲",
+              "meaning": ""
+            },
+            {
+              "word": "傲慢",
+              "meaning": ""
+            },
+            {
+              "word": "谦虚",
+              "meaning": ""
+            },
+            {
+              "word": "懦弱",
+              "meaning": ""
+            },
+            {
+              "word": "神气",
+              "meaning": ""
+            },
+            {
+              "word": "住嘴",
+              "meaning": ""
+            },
+            {
+              "word": "相提并论",
+              "meaning": ""
+            },
+            {
+              "word": "王朝",
+              "meaning": ""
+            },
+            {
+              "word": "尘土",
+              "meaning": ""
+            },
+            {
+              "word": "惊讶",
+              "meaning": ""
+            },
+            {
+              "word": "光洁",
+              "meaning": ""
+            },
+            {
+              "word": "美观",
+              "meaning": ""
+            },
+            {
+              "word": "古代",
+              "meaning": ""
+            },
+            {
+              "word": "价值",
+              "meaning": ""
+            },
+            {
+              "word": "动手",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "鹿角和鹿腿",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "池塘",
+              "meaning": ""
+            },
+            {
+              "word": "痛快",
+              "meaning": ""
+            },
+            {
+              "word": "倒映",
+              "meaning": ""
+            },
+            {
+              "word": "欣赏",
+              "meaning": ""
+            },
+            {
+              "word": "匀称",
+              "meaning": ""
+            },
+            {
+              "word": "精美",
+              "meaning": ""
+            },
+            {
+              "word": "别致",
+              "meaning": ""
+            },
+            {
+              "word": "没精打采",
+              "meaning": ""
+            },
+            {
+              "word": "机灵",
+              "meaning": ""
+            },
+            {
+              "word": "哎呀",
+              "meaning": ""
+            },
+            {
+              "word": "狮子",
+              "meaning": ""
+            },
+            {
+              "word": "机会",
+              "meaning": ""
+            },
+            {
+              "word": "叹气",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "池子与河流",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "09",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版三年级下册（2018年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "符",
+              "meaning": ""
+            },
+            {
+              "word": "欲",
+              "meaning": ""
+            },
+            {
+              "word": "魂",
+              "meaning": ""
+            },
+            {
+              "word": "借",
+              "meaning": ""
+            },
+            {
+              "word": "酒",
+              "meaning": ""
+            },
+            {
+              "word": "何",
+              "meaning": ""
+            },
+            {
+              "word": "牧",
+              "meaning": ""
+            },
+            {
+              "word": "兄",
+              "meaning": ""
+            },
+            {
+              "word": "独",
+              "meaning": ""
+            },
+            {
+              "word": "异",
+              "meaning": ""
+            },
+            {
+              "word": "佳",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "纸的发明",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "造纸术",
+              "meaning": ""
+            },
+            {
+              "word": "伟大",
+              "meaning": ""
+            },
+            {
+              "word": "记录",
+              "meaning": ""
+            },
+            {
+              "word": "保存",
+              "meaning": ""
+            },
+            {
+              "word": "大约",
+              "meaning": ""
+            },
+            {
+              "word": "吸收",
+              "meaning": ""
+            },
+            {
+              "word": "经验",
+              "meaning": ""
+            },
+            {
+              "word": "原料",
+              "meaning": ""
+            },
+            {
+              "word": "满足",
+              "meaning": ""
+            },
+            {
+              "word": "朝鲜",
+              "meaning": ""
+            },
+            {
+              "word": "半岛",
+              "meaning": ""
+            },
+            {
+              "word": "日本",
+              "meaning": ""
+            },
+            {
+              "word": "阿拉伯",
+              "meaning": ""
+            },
+            {
+              "word": "欧洲",
+              "meaning": ""
+            },
+            {
+              "word": "社会",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "赵州桥",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "赵州桥",
+              "meaning": ""
+            },
+            {
+              "word": "石匠",
+              "meaning": ""
+            },
+            {
+              "word": "设计",
+              "meaning": ""
+            },
+            {
+              "word": "创举",
+              "meaning": ""
+            },
+            {
+              "word": "冲击",
+              "meaning": ""
+            },
+            {
+              "word": "节省",
+              "meaning": ""
+            },
+            {
+              "word": "不但",
+              "meaning": ""
+            },
+            {
+              "word": "而且",
+              "meaning": ""
+            },
+            {
+              "word": "各自",
+              "meaning": ""
+            },
+            {
+              "word": "似乎",
+              "meaning": ""
+            },
+            {
+              "word": "体现",
+              "meaning": ""
+            },
+            {
+              "word": "人民",
+              "meaning": ""
+            },
+            {
+              "word": "智慧",
+              "meaning": ""
+            },
+            {
+              "word": "才干",
+              "meaning": ""
+            },
+            {
+              "word": "历史",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "一幅名扬中外的画",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "13",
+          "title": "花钟",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "争奇斗艳",
+              "meaning": ""
+            },
+            {
+              "word": "芬芳",
+              "meaning": ""
+            },
+            {
+              "word": "迷人",
+              "meaning": ""
+            },
+            {
+              "word": "艳丽",
+              "meaning": ""
+            },
+            {
+              "word": "睡莲",
+              "meaning": ""
+            },
+            {
+              "word": "醒来",
+              "meaning": ""
+            },
+            {
+              "word": "万寿菊",
+              "meaning": ""
+            },
+            {
+              "word": "欣然",
+              "meaning": ""
+            },
+            {
+              "word": "苏醒",
+              "meaning": ""
+            },
+            {
+              "word": "含笑",
+              "meaning": ""
+            },
+            {
+              "word": "展示",
+              "meaning": ""
+            },
+            {
+              "word": "昆虫",
+              "meaning": ""
+            },
+            {
+              "word": "修建",
+              "meaning": ""
+            },
+            {
+              "word": "组成",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "蜜蜂",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "蜜蜂",
+              "meaning": ""
+            },
+            {
+              "word": "辨认",
+              "meaning": ""
+            },
+            {
+              "word": "能力",
+              "meaning": ""
+            },
+            {
+              "word": "阻力",
+              "meaning": ""
+            },
+            {
+              "word": "将近",
+              "meaning": ""
+            },
+            {
+              "word": "包括",
+              "meaning": ""
+            },
+            {
+              "word": "检查",
+              "meaning": ""
+            },
+            {
+              "word": "迷失",
+              "meaning": ""
+            },
+            {
+              "word": "准确",
+              "meaning": ""
+            },
+            {
+              "word": "无误",
+              "meaning": ""
+            },
+            {
+              "word": "尽管",
+              "meaning": ""
+            },
+            {
+              "word": "沿途",
+              "meaning": ""
+            },
+            {
+              "word": "陌生",
+              "meaning": ""
+            },
+            {
+              "word": "确实",
+              "meaning": ""
+            },
+            {
+              "word": "记忆",
+              "meaning": ""
+            },
+            {
+              "word": "本能",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "小虾",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "16",
+          "title": "宇宙的另一边",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "宇宙",
+              "meaning": ""
+            },
+            {
+              "word": "星空",
+              "meaning": ""
+            },
+            {
+              "word": "流淌",
+              "meaning": ""
+            },
+            {
+              "word": "秘密",
+              "meaning": ""
+            },
+            {
+              "word": "楼梯",
+              "meaning": ""
+            },
+            {
+              "word": "相遇",
+              "meaning": ""
+            },
+            {
+              "word": "铃声",
+              "meaning": ""
+            },
+            {
+              "word": "万物",
+              "meaning": ""
+            },
+            {
+              "word": "乘法",
+              "meaning": ""
+            },
+            {
+              "word": "思绪",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "我变成了一棵树",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "形状",
+              "meaning": ""
+            },
+            {
+              "word": "狐狸",
+              "meaning": ""
+            },
+            {
+              "word": "担心",
+              "meaning": ""
+            },
+            {
+              "word": "丁零",
+              "meaning": ""
+            },
+            {
+              "word": "失望",
+              "meaning": ""
+            },
+            {
+              "word": "背包",
+              "meaning": ""
+            },
+            {
+              "word": "巧克力",
+              "meaning": ""
+            },
+            {
+              "word": "香肠",
+              "meaning": ""
+            },
+            {
+              "word": "面包",
+              "meaning": ""
+            },
+            {
+              "word": "花生",
+              "meaning": ""
+            },
+            {
+              "word": "牛奶",
+              "meaning": ""
+            },
+            {
+              "word": "继续",
+              "meaning": ""
+            },
+            {
+              "word": "饭菜",
+              "meaning": ""
+            },
+            {
+              "word": "排骨",
+              "meaning": ""
+            },
+            {
+              "word": "抬头",
+              "meaning": ""
+            },
+            {
+              "word": "麻烦",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "童年的水墨画",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "水墨画",
+              "meaning": ""
+            },
+            {
+              "word": "垂柳",
+              "meaning": ""
+            },
+            {
+              "word": "钓竿",
+              "meaning": ""
+            },
+            {
+              "word": "扑腾",
+              "meaning": ""
+            },
+            {
+              "word": "扇动",
+              "meaning": ""
+            },
+            {
+              "word": "戏耍",
+              "meaning": ""
+            },
+            {
+              "word": "拨动",
+              "meaning": ""
+            },
+            {
+              "word": "浪花",
+              "meaning": ""
+            },
+            {
+              "word": "葫芦",
+              "meaning": ""
+            },
+            {
+              "word": "松树",
+              "meaning": ""
+            },
+            {
+              "word": "清爽",
+              "meaning": ""
+            },
+            {
+              "word": "松针",
+              "meaning": ""
+            },
+            {
+              "word": "蘑菇",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "剃头大师",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "大师",
+              "meaning": ""
+            },
+            {
+              "word": "表弟",
+              "meaning": ""
+            },
+            {
+              "word": "胆小",
+              "meaning": ""
+            },
+            {
+              "word": "中药",
+              "meaning": ""
+            },
+            {
+              "word": "姑父",
+              "meaning": ""
+            },
+            {
+              "word": "理发",
+              "meaning": ""
+            },
+            {
+              "word": "欢迎",
+              "meaning": ""
+            },
+            {
+              "word": "仇人",
+              "meaning": ""
+            },
+            {
+              "word": "摆布",
+              "meaning": ""
+            },
+            {
+              "word": "双倍",
+              "meaning": ""
+            },
+            {
+              "word": "过年",
+              "meaning": ""
+            },
+            {
+              "word": "央求",
+              "meaning": ""
+            },
+            {
+              "word": "虽然",
+              "meaning": ""
+            },
+            {
+              "word": "天分",
+              "meaning": ""
+            },
+            {
+              "word": "电灯泡",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "肥皂泡",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "肥皂泡",
+              "meaning": ""
+            },
+            {
+              "word": "种类",
+              "meaning": ""
+            },
+            {
+              "word": "其中",
+              "meaning": ""
+            },
+            {
+              "word": "网球",
+              "meaning": ""
+            },
+            {
+              "word": "透明",
+              "meaning": ""
+            },
+            {
+              "word": "分裂",
+              "meaning": ""
+            },
+            {
+              "word": "形式",
+              "meaning": ""
+            },
+            {
+              "word": "圆满",
+              "meaning": ""
+            },
+            {
+              "word": "轻悠悠",
+              "meaning": ""
+            },
+            {
+              "word": "飞越",
+              "meaning": ""
+            },
+            {
+              "word": "婴儿",
+              "meaning": ""
+            },
+            {
+              "word": "目送",
+              "meaning": ""
+            },
+            {
+              "word": "希望",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "21",
+          "title": "我不能失信",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "22",
+          "title": "我们奇妙的世界",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "奇妙",
+              "meaning": ""
+            },
+            {
+              "word": "呈现",
+              "meaning": ""
+            },
+            {
+              "word": "变幻",
+              "meaning": ""
+            },
+            {
+              "word": "群星",
+              "meaning": ""
+            },
+            {
+              "word": "奇迹",
+              "meaning": ""
+            },
+            {
+              "word": "诱人",
+              "meaning": ""
+            },
+            {
+              "word": "圆润",
+              "meaning": ""
+            },
+            {
+              "word": "感叹",
+              "meaning": ""
+            },
+            {
+              "word": "光芒",
+              "meaning": ""
+            },
+            {
+              "word": "冰柱",
+              "meaning": ""
+            },
+            {
+              "word": "锋利",
+              "meaning": ""
+            },
+            {
+              "word": "刀剑",
+              "meaning": ""
+            },
+            {
+              "word": "普通",
+              "meaning": ""
+            },
+            {
+              "word": "模型",
+              "meaning": ""
+            },
+            {
+              "word": "存在",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "title": "海底世界",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "海底",
+              "meaning": ""
+            },
+            {
+              "word": "宁静",
+              "meaning": ""
+            },
+            {
+              "word": "器官",
+              "meaning": ""
+            },
+            {
+              "word": "行进",
+              "meaning": ""
+            },
+            {
+              "word": "海参",
+              "meaning": ""
+            },
+            {
+              "word": "攻击",
+              "meaning": ""
+            },
+            {
+              "word": "反推力",
+              "meaning": ""
+            },
+            {
+              "word": "迅速",
+              "meaning": ""
+            },
+            {
+              "word": "后退",
+              "meaning": ""
+            },
+            {
+              "word": "轮船",
+              "meaning": ""
+            },
+            {
+              "word": "长途",
+              "meaning": ""
+            },
+            {
+              "word": "石油",
+              "meaning": ""
+            },
+            {
+              "word": "天然气",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "24",
+          "title": "火烧云",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "火烧云",
+              "meaning": ""
+            },
+            {
+              "word": "晚饭",
+              "meaning": ""
+            },
+            {
+              "word": "胡子",
+              "meaning": ""
+            },
+            {
+              "word": "金灿灿",
+              "meaning": ""
+            },
+            {
+              "word": "凶猛",
+              "meaning": ""
+            },
+            {
+              "word": "接着",
+              "meaning": ""
+            },
+            {
+              "word": "威武",
+              "meaning": ""
+            },
+            {
+              "word": "镇静",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "25",
+          "title": "慢性子裁缝和急性子顾客",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "性子",
+              "meaning": ""
+            },
+            {
+              "word": "布料",
+              "meaning": ""
+            },
+            {
+              "word": "交货",
+              "meaning": ""
+            },
+            {
+              "word": "笑话",
+              "meaning": ""
+            },
+            {
+              "word": "大方",
+              "meaning": ""
+            },
+            {
+              "word": "夸奖",
+              "meaning": ""
+            },
+            {
+              "word": "道理",
+              "meaning": ""
+            },
+            {
+              "word": "实在",
+              "meaning": ""
+            },
+            {
+              "word": "提前",
+              "meaning": ""
+            },
+            {
+              "word": "服务",
+              "meaning": ""
+            },
+            {
+              "word": "衬衫",
+              "meaning": ""
+            },
+            {
+              "word": "负责",
+              "meaning": ""
+            },
+            {
+              "word": "名声",
+              "meaning": ""
+            },
+            {
+              "word": "手艺",
+              "meaning": ""
+            },
+            {
+              "word": "感动",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "26",
+          "title": "方帽子店",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "27",
+          "title": "漏",
+          "note": "待核对。来自统编版三年级下册（2018年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "里屋",
+              "meaning": ""
+            },
+            {
+              "word": "莫非",
+              "meaning": ""
+            },
+            {
+              "word": "厉害",
+              "meaning": ""
+            },
+            {
+              "word": "发抖",
+              "meaning": ""
+            },
+            {
+              "word": "松手",
+              "meaning": ""
+            },
+            {
+              "word": "跟前",
+              "meaning": ""
+            },
+            {
+              "word": "甘心",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "28",
+          "title": "枣核",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 4,
+        "term": "上",
+        "title": "四年级上册",
+        "sort": 41
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "观潮",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "奇观",
+              "meaning": ""
+            },
+            {
+              "word": "农历",
+              "meaning": ""
+            },
+            {
+              "word": "据说",
+              "meaning": ""
+            },
+            {
+              "word": "宽阔",
+              "meaning": ""
+            },
+            {
+              "word": "人山人海",
+              "meaning": ""
+            },
+            {
+              "word": "滚动",
+              "meaning": ""
+            },
+            {
+              "word": "顿时",
+              "meaning": ""
+            },
+            {
+              "word": "逐渐",
+              "meaning": ""
+            },
+            {
+              "word": "犹如",
+              "meaning": ""
+            },
+            {
+              "word": "齐头并进",
+              "meaning": ""
+            },
+            {
+              "word": "山崩地裂",
+              "meaning": ""
+            },
+            {
+              "word": "霎时",
+              "meaning": ""
+            },
+            {
+              "word": "余波",
+              "meaning": ""
+            },
+            {
+              "word": "依旧",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "走月亮",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "柔和",
+              "meaning": ""
+            },
+            {
+              "word": "鹅卵石",
+              "meaning": ""
+            },
+            {
+              "word": "河床",
+              "meaning": ""
+            },
+            {
+              "word": "新鲜",
+              "meaning": ""
+            },
+            {
+              "word": "修补",
+              "meaning": ""
+            },
+            {
+              "word": "坑坑洼洼",
+              "meaning": ""
+            },
+            {
+              "word": "庄稼",
+              "meaning": ""
+            },
+            {
+              "word": "风俗",
+              "meaning": ""
+            },
+            {
+              "word": "葡萄",
+              "meaning": ""
+            },
+            {
+              "word": "满意",
+              "meaning": ""
+            },
+            {
+              "word": "水稻",
+              "meaning": ""
+            },
+            {
+              "word": "成熟",
+              "meaning": ""
+            },
+            {
+              "word": "招待",
+              "meaning": ""
+            },
+            {
+              "word": "传说",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "现代诗二首",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "04",
+          "title": "繁星",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "05",
+          "title": "一个豆荚里的五粒豆",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "豌豆",
+              "meaning": ""
+            },
+            {
+              "word": "按照",
+              "meaning": ""
+            },
+            {
+              "word": "暖洋洋",
+              "meaning": ""
+            },
+            {
+              "word": "舒适",
+              "meaning": ""
+            },
+            {
+              "word": "黑暗",
+              "meaning": ""
+            },
+            {
+              "word": "恐怕",
+              "meaning": ""
+            },
+            {
+              "word": "僵硬",
+              "meaning": ""
+            },
+            {
+              "word": "丰满",
+              "meaning": ""
+            },
+            {
+              "word": "等待",
+              "meaning": ""
+            },
+            {
+              "word": "强壮",
+              "meaning": ""
+            },
+            {
+              "word": "虚弱",
+              "meaning": ""
+            },
+            {
+              "word": "耐心",
+              "meaning": ""
+            },
+            {
+              "word": "愉快",
+              "meaning": ""
+            },
+            {
+              "word": "兴奋",
+              "meaning": ""
+            },
+            {
+              "word": "曾经",
+              "meaning": ""
+            },
+            {
+              "word": "水沟",
+              "meaning": ""
+            },
+            {
+              "word": "感激",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "夜间飞行的秘密",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "蚊子",
+              "meaning": ""
+            },
+            {
+              "word": "即使",
+              "meaning": ""
+            },
+            {
+              "word": "灵巧",
+              "meaning": ""
+            },
+            {
+              "word": "科学家",
+              "meaning": ""
+            },
+            {
+              "word": "横七竖八",
+              "meaning": ""
+            },
+            {
+              "word": "绳子",
+              "meaning": ""
+            },
+            {
+              "word": "苍蝇",
+              "meaning": ""
+            },
+            {
+              "word": "证明",
+              "meaning": ""
+            },
+            {
+              "word": "研究",
+              "meaning": ""
+            },
+            {
+              "word": "雷达",
+              "meaning": ""
+            },
+            {
+              "word": "显示",
+              "meaning": ""
+            },
+            {
+              "word": "驾驶员",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "呼风唤雨的世纪",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "呼风唤雨",
+              "meaning": ""
+            },
+            {
+              "word": "世纪",
+              "meaning": ""
+            },
+            {
+              "word": "技术",
+              "meaning": ""
+            },
+            {
+              "word": "改变",
+              "meaning": ""
+            },
+            {
+              "word": "程度",
+              "meaning": ""
+            },
+            {
+              "word": "超过",
+              "meaning": ""
+            },
+            {
+              "word": "腾云驾雾",
+              "meaning": ""
+            },
+            {
+              "word": "幻想",
+              "meaning": ""
+            },
+            {
+              "word": "原子核",
+              "meaning": ""
+            },
+            {
+              "word": "奥秘",
+              "meaning": ""
+            },
+            {
+              "word": "日益",
+              "meaning": ""
+            },
+            {
+              "word": "联系",
+              "meaning": ""
+            },
+            {
+              "word": "物质",
+              "meaning": ""
+            },
+            {
+              "word": "哲学",
+              "meaning": ""
+            },
+            {
+              "word": "任何",
+              "meaning": ""
+            },
+            {
+              "word": "创造",
+              "meaning": ""
+            },
+            {
+              "word": "改善",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "蝴蝶的家",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "09",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版四年级上册（后记2019年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "暮",
+              "meaning": ""
+            },
+            {
+              "word": "吟",
+              "meaning": ""
+            },
+            {
+              "word": "题",
+              "meaning": ""
+            },
+            {
+              "word": "侧",
+              "meaning": ""
+            },
+            {
+              "word": "峰",
+              "meaning": ""
+            },
+            {
+              "word": "庐",
+              "meaning": ""
+            },
+            {
+              "word": "缘",
+              "meaning": ""
+            },
+            {
+              "word": "降",
+              "meaning": ""
+            },
+            {
+              "word": "费",
+              "meaning": ""
+            },
+            {
+              "word": "须",
+              "meaning": ""
+            },
+            {
+              "word": "逊",
+              "meaning": ""
+            },
+            {
+              "word": "输",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "爬山虎的脚",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "爬山虎",
+              "meaning": ""
+            },
+            {
+              "word": "操场",
+              "meaning": ""
+            },
+            {
+              "word": "嫩红",
+              "meaning": ""
+            },
+            {
+              "word": "舒服",
+              "meaning": ""
+            },
+            {
+              "word": "均匀",
+              "meaning": ""
+            },
+            {
+              "word": "重叠",
+              "meaning": ""
+            },
+            {
+              "word": "空隙",
+              "meaning": ""
+            },
+            {
+              "word": "叶柄",
+              "meaning": ""
+            },
+            {
+              "word": "反面",
+              "meaning": ""
+            },
+            {
+              "word": "触角",
+              "meaning": ""
+            },
+            {
+              "word": "弯曲",
+              "meaning": ""
+            },
+            {
+              "word": "细小",
+              "meaning": ""
+            },
+            {
+              "word": "痕迹",
+              "meaning": ""
+            },
+            {
+              "word": "瞧不起",
+              "meaning": ""
+            },
+            {
+              "word": "牢固",
+              "meaning": ""
+            },
+            {
+              "word": "休想",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "蟋蟀的住宅",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "住宅",
+              "meaning": ""
+            },
+            {
+              "word": "临时",
+              "meaning": ""
+            },
+            {
+              "word": "功夫",
+              "meaning": ""
+            },
+            {
+              "word": "随遇而安",
+              "meaning": ""
+            },
+            {
+              "word": "慎重",
+              "meaning": ""
+            },
+            {
+              "word": "选择",
+              "meaning": ""
+            },
+            {
+              "word": "住址",
+              "meaning": ""
+            },
+            {
+              "word": "优良",
+              "meaning": ""
+            },
+            {
+              "word": "洞穴",
+              "meaning": ""
+            },
+            {
+              "word": "大厅",
+              "meaning": ""
+            },
+            {
+              "word": "卧室",
+              "meaning": ""
+            },
+            {
+              "word": "专家",
+              "meaning": ""
+            },
+            {
+              "word": "平整",
+              "meaning": ""
+            },
+            {
+              "word": "清洁",
+              "meaning": ""
+            },
+            {
+              "word": "卫生",
+              "meaning": ""
+            },
+            {
+              "word": "疲劳",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "盘古开天地",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "睁眼",
+              "meaning": ""
+            },
+            {
+              "word": "黑乎乎",
+              "meaning": ""
+            },
+            {
+              "word": "翻身",
+              "meaning": ""
+            },
+            {
+              "word": "斧头",
+              "meaning": ""
+            },
+            {
+              "word": "缓缓",
+              "meaning": ""
+            },
+            {
+              "word": "上升",
+              "meaning": ""
+            },
+            {
+              "word": "下降",
+              "meaning": ""
+            },
+            {
+              "word": "精疲力竭",
+              "meaning": ""
+            },
+            {
+              "word": "血液",
+              "meaning": ""
+            },
+            {
+              "word": "奔流不息",
+              "meaning": ""
+            },
+            {
+              "word": "汗毛",
+              "meaning": ""
+            },
+            {
+              "word": "茂盛",
+              "meaning": ""
+            },
+            {
+              "word": "滋润",
+              "meaning": ""
+            },
+            {
+              "word": "雨露",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "13",
+          "title": "精卫填海",
+          "note": "补充，待核对。来自统编版四年级上册（后记2019年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "帝",
+              "meaning": ""
+            },
+            {
+              "word": "曰",
+              "meaning": ""
+            },
+            {
+              "word": "溺",
+              "meaning": ""
+            },
+            {
+              "word": "返",
+              "meaning": ""
+            },
+            {
+              "word": "衔",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "普罗米修斯",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "人间",
+              "meaning": ""
+            },
+            {
+              "word": "悲惨",
+              "meaning": ""
+            },
+            {
+              "word": "情景",
+              "meaning": ""
+            },
+            {
+              "word": "危害",
+              "meaning": ""
+            },
+            {
+              "word": "猛兽",
+              "meaning": ""
+            },
+            {
+              "word": "严厉",
+              "meaning": ""
+            },
+            {
+              "word": "敬佩",
+              "meaning": ""
+            },
+            {
+              "word": "悄悄",
+              "meaning": ""
+            },
+            {
+              "word": "坚定",
+              "meaning": ""
+            },
+            {
+              "word": "违抗",
+              "meaning": ""
+            },
+            {
+              "word": "狠心",
+              "meaning": ""
+            },
+            {
+              "word": "尖利",
+              "meaning": ""
+            },
+            {
+              "word": "著名",
+              "meaning": ""
+            },
+            {
+              "word": "愤愤不平",
+              "meaning": ""
+            },
+            {
+              "word": "获得",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "女娲补天",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "16",
+          "title": "麻雀",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "打猎",
+              "meaning": ""
+            },
+            {
+              "word": "猛烈",
+              "meaning": ""
+            },
+            {
+              "word": "无可奈何",
+              "meaning": ""
+            },
+            {
+              "word": "拍打",
+              "meaning": ""
+            },
+            {
+              "word": "嘴角",
+              "meaning": ""
+            },
+            {
+              "word": "分明",
+              "meaning": ""
+            },
+            {
+              "word": "牙齿",
+              "meaning": ""
+            },
+            {
+              "word": "绝望",
+              "meaning": ""
+            },
+            {
+              "word": "尖叫",
+              "meaning": ""
+            },
+            {
+              "word": "身躯",
+              "meaning": ""
+            },
+            {
+              "word": "掩护",
+              "meaning": ""
+            },
+            {
+              "word": "幼儿",
+              "meaning": ""
+            },
+            {
+              "word": "搏斗",
+              "meaning": ""
+            },
+            {
+              "word": "庞大",
+              "meaning": ""
+            },
+            {
+              "word": "安然",
+              "meaning": ""
+            },
+            {
+              "word": "强大",
+              "meaning": ""
+            },
+            {
+              "word": "力量",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "爬天都峰",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "假日",
+              "meaning": ""
+            },
+            {
+              "word": "云彩",
+              "meaning": ""
+            },
+            {
+              "word": "石级",
+              "meaning": ""
+            },
+            {
+              "word": "发颤",
+              "meaning": ""
+            },
+            {
+              "word": "年纪",
+              "meaning": ""
+            },
+            {
+              "word": "奋力",
+              "meaning": ""
+            },
+            {
+              "word": "猴子",
+              "meaning": ""
+            },
+            {
+              "word": "纪念",
+              "meaning": ""
+            },
+            {
+              "word": "辫子",
+              "meaning": ""
+            },
+            {
+              "word": "笑呵呵",
+              "meaning": ""
+            },
+            {
+              "word": "鼓舞",
+              "meaning": ""
+            },
+            {
+              "word": "居然",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "牛和鹅",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "甚至",
+              "meaning": ""
+            },
+            {
+              "word": "顽皮",
+              "meaning": ""
+            },
+            {
+              "word": "故意",
+              "meaning": ""
+            },
+            {
+              "word": "脖子",
+              "meaning": ""
+            },
+            {
+              "word": "扑打",
+              "meaning": ""
+            },
+            {
+              "word": "忙乱",
+              "meaning": ""
+            },
+            {
+              "word": "大概",
+              "meaning": ""
+            },
+            {
+              "word": "助威",
+              "meaning": ""
+            },
+            {
+              "word": "昏乱",
+              "meaning": ""
+            },
+            {
+              "word": "结实",
+              "meaning": ""
+            },
+            {
+              "word": "汉子",
+              "meaning": ""
+            },
+            {
+              "word": "可笑",
+              "meaning": ""
+            },
+            {
+              "word": "无缘无故",
+              "meaning": ""
+            },
+            {
+              "word": "平白",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "一只窝囊的大老虎",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "文艺",
+              "meaning": ""
+            },
+            {
+              "word": "表演",
+              "meaning": ""
+            },
+            {
+              "word": "班级",
+              "meaning": ""
+            },
+            {
+              "word": "角色",
+              "meaning": ""
+            },
+            {
+              "word": "殷切",
+              "meaning": ""
+            },
+            {
+              "word": "期待",
+              "meaning": ""
+            },
+            {
+              "word": "排练",
+              "meaning": ""
+            },
+            {
+              "word": "危机",
+              "meaning": ""
+            },
+            {
+              "word": "通情达理",
+              "meaning": ""
+            },
+            {
+              "word": "充分",
+              "meaning": ""
+            },
+            {
+              "word": "自信",
+              "meaning": ""
+            },
+            {
+              "word": "提示",
+              "meaning": ""
+            },
+            {
+              "word": "撤换",
+              "meaning": ""
+            },
+            {
+              "word": "紧张",
+              "meaning": ""
+            },
+            {
+              "word": "哄堂大笑",
+              "meaning": ""
+            },
+            {
+              "word": "砸锅",
+              "meaning": ""
+            },
+            {
+              "word": "至今",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "陀螺",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "冰天雪地",
+              "meaning": ""
+            },
+            {
+              "word": "否则",
+              "meaning": ""
+            },
+            {
+              "word": "旋转",
+              "meaning": ""
+            },
+            {
+              "word": "重整旗鼓",
+              "meaning": ""
+            },
+            {
+              "word": "况且",
+              "meaning": ""
+            },
+            {
+              "word": "得心应手",
+              "meaning": ""
+            },
+            {
+              "word": "椅子",
+              "meaning": ""
+            },
+            {
+              "word": "尤其",
+              "meaning": ""
+            },
+            {
+              "word": "手舞足蹈",
+              "meaning": ""
+            },
+            {
+              "word": "恨不得",
+              "meaning": ""
+            },
+            {
+              "word": "预料",
+              "meaning": ""
+            },
+            {
+              "word": "不动声色",
+              "meaning": ""
+            },
+            {
+              "word": "顽强",
+              "meaning": ""
+            },
+            {
+              "word": "溃败",
+              "meaning": ""
+            },
+            {
+              "word": "自豪",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "21",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版四年级上册（后记2019年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "塞",
+              "meaning": ""
+            },
+            {
+              "word": "秦",
+              "meaning": ""
+            },
+            {
+              "word": "征",
+              "meaning": ""
+            },
+            {
+              "word": "词",
+              "meaning": ""
+            },
+            {
+              "word": "催",
+              "meaning": ""
+            },
+            {
+              "word": "醉",
+              "meaning": ""
+            },
+            {
+              "word": "杰",
+              "meaning": ""
+            },
+            {
+              "word": "亦",
+              "meaning": ""
+            },
+            {
+              "word": "雄",
+              "meaning": ""
+            },
+            {
+              "word": "项",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "22",
+          "title": "为中华之崛起而读书",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "严肃",
+              "meaning": ""
+            },
+            {
+              "word": "默默",
+              "meaning": ""
+            },
+            {
+              "word": "清晰",
+              "meaning": ""
+            },
+            {
+              "word": "抱负",
+              "meaning": ""
+            },
+            {
+              "word": "胸怀",
+              "meaning": ""
+            },
+            {
+              "word": "赞叹",
+              "meaning": ""
+            },
+            {
+              "word": "表情",
+              "meaning": ""
+            },
+            {
+              "word": "忘怀",
+              "meaning": ""
+            },
+            {
+              "word": "果真",
+              "meaning": ""
+            },
+            {
+              "word": "非凡",
+              "meaning": ""
+            },
+            {
+              "word": "左顾右盼",
+              "meaning": ""
+            },
+            {
+              "word": "指望",
+              "meaning": ""
+            },
+            {
+              "word": "训斥",
+              "meaning": ""
+            },
+            {
+              "word": "体会",
+              "meaning": ""
+            },
+            {
+              "word": "分量",
+              "meaning": ""
+            },
+            {
+              "word": "响亮",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "title": "梅兰芳蓄须",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "24",
+          "title": "延安，我把你追寻",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "25",
+          "title": "王戎不取道旁李",
+          "note": "补充，待核对。来自统编版四年级上册（后记2019年6月）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "戎",
+              "meaning": ""
+            },
+            {
+              "word": "尝",
+              "meaning": ""
+            },
+            {
+              "word": "诸",
+              "meaning": ""
+            },
+            {
+              "word": "竞",
+              "meaning": ""
+            },
+            {
+              "word": "唯",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "26",
+          "title": "西门豹治邺",
+          "note": "待核对。来自统编版四年级上册（后记2019年6月）书后词语表。",
+          "words": [
+            {
+              "word": "管理",
+              "meaning": ""
+            },
+            {
+              "word": "人烟",
+              "meaning": ""
+            },
+            {
+              "word": "媳妇",
+              "meaning": ""
+            },
+            {
+              "word": "新娘",
+              "meaning": ""
+            },
+            {
+              "word": "眼睁睁",
+              "meaning": ""
+            },
+            {
+              "word": "干旱",
+              "meaning": ""
+            },
+            {
+              "word": "迎接",
+              "meaning": ""
+            },
+            {
+              "word": "徒弟",
+              "meaning": ""
+            },
+            {
+              "word": "面如土色",
+              "meaning": ""
+            },
+            {
+              "word": "求饶",
+              "meaning": ""
+            },
+            {
+              "word": "灌溉",
+              "meaning": ""
+            },
+            {
+              "word": "收成",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "27",
+          "title": "故事二则",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "yuwen",
+        "name": "语文",
+        "sort": 1
+      },
+      "edition": {
+        "code": "tongbian",
+        "name": "人教版（统编版）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 4,
+        "term": "下",
+        "title": "四年级下册",
+        "sort": 42
+      },
+      "lessons": [
+        {
+          "code": "01",
+          "title": "古诗词三首",
+          "note": "补充，待核对。来自统编版四年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "杂",
+              "meaning": ""
+            },
+            {
+              "word": "稀",
+              "meaning": ""
+            },
+            {
+              "word": "篱",
+              "meaning": ""
+            },
+            {
+              "word": "蜻",
+              "meaning": ""
+            },
+            {
+              "word": "蜓",
+              "meaning": ""
+            },
+            {
+              "word": "蝶",
+              "meaning": ""
+            },
+            {
+              "word": "宿",
+              "meaning": ""
+            },
+            {
+              "word": "徐",
+              "meaning": ""
+            },
+            {
+              "word": "疏",
+              "meaning": ""
+            },
+            {
+              "word": "茅",
+              "meaning": ""
+            },
+            {
+              "word": "檐",
+              "meaning": ""
+            },
+            {
+              "word": "翁",
+              "meaning": ""
+            },
+            {
+              "word": "笼",
+              "meaning": ""
+            },
+            {
+              "word": "赖",
+              "meaning": ""
+            },
+            {
+              "word": "剥",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "02",
+          "title": "乡下人家",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "屋檐",
+              "meaning": ""
+            },
+            {
+              "word": "构成",
+              "meaning": ""
+            },
+            {
+              "word": "装饰",
+              "meaning": ""
+            },
+            {
+              "word": "顺序",
+              "meaning": ""
+            },
+            {
+              "word": "华丽",
+              "meaning": ""
+            },
+            {
+              "word": "独特",
+              "meaning": ""
+            },
+            {
+              "word": "照例",
+              "meaning": ""
+            },
+            {
+              "word": "率领",
+              "meaning": ""
+            },
+            {
+              "word": "踏步",
+              "meaning": ""
+            },
+            {
+              "word": "倘若",
+              "meaning": ""
+            },
+            {
+              "word": "和谐",
+              "meaning": ""
+            },
+            {
+              "word": "催眠曲",
+              "meaning": ""
+            },
+            {
+              "word": "甜蜜",
+              "meaning": ""
+            },
+            {
+              "word": "梦乡",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "03",
+          "title": "天窗",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "慰藉",
+              "meaning": ""
+            },
+            {
+              "word": "扫荡",
+              "meaning": ""
+            },
+            {
+              "word": "威力",
+              "meaning": ""
+            },
+            {
+              "word": "锐利",
+              "meaning": ""
+            },
+            {
+              "word": "河滩",
+              "meaning": ""
+            },
+            {
+              "word": "帐子",
+              "meaning": ""
+            },
+            {
+              "word": "闪烁",
+              "meaning": ""
+            },
+            {
+              "word": "奇幻",
+              "meaning": ""
+            },
+            {
+              "word": "蝙蝠",
+              "meaning": ""
+            },
+            {
+              "word": "霸气",
+              "meaning": ""
+            },
+            {
+              "word": "猫头鹰",
+              "meaning": ""
+            },
+            {
+              "word": "复杂",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "04",
+          "title": "三月桃花水",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "05",
+          "title": "琥珀",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "怒吼",
+              "meaning": ""
+            },
+            {
+              "word": "松脂",
+              "meaning": ""
+            },
+            {
+              "word": "拂拭",
+              "meaning": ""
+            },
+            {
+              "word": "灰尘",
+              "meaning": ""
+            },
+            {
+              "word": "美餐",
+              "meaning": ""
+            },
+            {
+              "word": "晌午",
+              "meaning": ""
+            },
+            {
+              "word": "热辣辣",
+              "meaning": ""
+            },
+            {
+              "word": "淹没",
+              "meaning": ""
+            },
+            {
+              "word": "挣扎",
+              "meaning": ""
+            },
+            {
+              "word": "成千上万",
+              "meaning": ""
+            },
+            {
+              "word": "冲刷",
+              "meaning": ""
+            },
+            {
+              "word": "断绝",
+              "meaning": ""
+            },
+            {
+              "word": "推测",
+              "meaning": ""
+            },
+            {
+              "word": "详细",
+              "meaning": ""
+            },
+            {
+              "word": "情形",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "06",
+          "title": "飞向蓝天的恐龙",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "恐龙",
+              "meaning": ""
+            },
+            {
+              "word": "笨重",
+              "meaning": ""
+            },
+            {
+              "word": "迟钝",
+              "meaning": ""
+            },
+            {
+              "word": "鸽子",
+              "meaning": ""
+            },
+            {
+              "word": "凌空",
+              "meaning": ""
+            },
+            {
+              "word": "根据",
+              "meaning": ""
+            },
+            {
+              "word": "末期",
+              "meaning": ""
+            },
+            {
+              "word": "描绘",
+              "meaning": ""
+            },
+            {
+              "word": "隧道",
+              "meaning": ""
+            },
+            {
+              "word": "形态",
+              "meaning": ""
+            },
+            {
+              "word": "膨大",
+              "meaning": ""
+            },
+            {
+              "word": "前肢",
+              "meaning": ""
+            },
+            {
+              "word": "具备",
+              "meaning": ""
+            },
+            {
+              "word": "开辟",
+              "meaning": ""
+            },
+            {
+              "word": "脱离",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "07",
+          "title": "纳米技术就在我们身边",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "纳米",
+              "meaning": ""
+            },
+            {
+              "word": "无能为力",
+              "meaning": ""
+            },
+            {
+              "word": "拥有",
+              "meaning": ""
+            },
+            {
+              "word": "冰箱",
+              "meaning": ""
+            },
+            {
+              "word": "功能",
+              "meaning": ""
+            },
+            {
+              "word": "蔬菜",
+              "meaning": ""
+            },
+            {
+              "word": "材料",
+              "meaning": ""
+            },
+            {
+              "word": "钢铁",
+              "meaning": ""
+            },
+            {
+              "word": "隐形",
+              "meaning": ""
+            },
+            {
+              "word": "健康",
+              "meaning": ""
+            },
+            {
+              "word": "细胞",
+              "meaning": ""
+            },
+            {
+              "word": "疾病",
+              "meaning": ""
+            },
+            {
+              "word": "预防",
+              "meaning": ""
+            },
+            {
+              "word": "病灶",
+              "meaning": ""
+            },
+            {
+              "word": "需要",
+              "meaning": ""
+            },
+            {
+              "word": "深刻",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "08",
+          "title": "千年梦圆在今朝",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "09",
+          "title": "短诗三首",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "繁星",
+              "meaning": ""
+            },
+            {
+              "word": "藤萝",
+              "meaning": ""
+            },
+            {
+              "word": "波涛",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "10",
+          "title": "绿",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "墨绿",
+              "meaning": ""
+            },
+            {
+              "word": "嫩绿",
+              "meaning": ""
+            },
+            {
+              "word": "集中",
+              "meaning": ""
+            },
+            {
+              "word": "交叉",
+              "meaning": ""
+            },
+            {
+              "word": "教练",
+              "meaning": ""
+            },
+            {
+              "word": "指挥",
+              "meaning": ""
+            },
+            {
+              "word": "整齐",
+              "meaning": ""
+            },
+            {
+              "word": "节拍",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "11",
+          "title": "白桦",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "白桦",
+              "meaning": ""
+            },
+            {
+              "word": "毛茸茸",
+              "meaning": ""
+            },
+            {
+              "word": "潇洒",
+              "meaning": ""
+            },
+            {
+              "word": "朦胧",
+              "meaning": ""
+            },
+            {
+              "word": "寂静",
+              "meaning": ""
+            },
+            {
+              "word": "朝霞",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "12",
+          "title": "在天晴了的时候",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "13",
+          "title": "猫",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "呼唤",
+              "meaning": ""
+            },
+            {
+              "word": "响动",
+              "meaning": ""
+            },
+            {
+              "word": "尽职",
+              "meaning": ""
+            },
+            {
+              "word": "屏息",
+              "meaning": ""
+            },
+            {
+              "word": "稿纸",
+              "meaning": ""
+            },
+            {
+              "word": "梅花",
+              "meaning": ""
+            },
+            {
+              "word": "解闷",
+              "meaning": ""
+            },
+            {
+              "word": "勇猛",
+              "meaning": ""
+            },
+            {
+              "word": "满月",
+              "meaning": ""
+            },
+            {
+              "word": "淘气",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "14",
+          "title": "母鸡",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "讨厌",
+              "meaning": ""
+            },
+            {
+              "word": "理由",
+              "meaning": ""
+            },
+            {
+              "word": "心事",
+              "meaning": ""
+            },
+            {
+              "word": "反抗",
+              "meaning": ""
+            },
+            {
+              "word": "忠厚",
+              "meaning": ""
+            },
+            {
+              "word": "毒手",
+              "meaning": ""
+            },
+            {
+              "word": "成绩",
+              "meaning": ""
+            },
+            {
+              "word": "警戒",
+              "meaning": ""
+            },
+            {
+              "word": "预备",
+              "meaning": ""
+            },
+            {
+              "word": "汤圆",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "15",
+          "title": "白鹅",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "即将",
+              "meaning": ""
+            },
+            {
+              "word": "姿态",
+              "meaning": ""
+            },
+            {
+              "word": "高傲",
+              "meaning": ""
+            },
+            {
+              "word": "狂吠",
+              "meaning": ""
+            },
+            {
+              "word": "局促",
+              "meaning": ""
+            },
+            {
+              "word": "京剧",
+              "meaning": ""
+            },
+            {
+              "word": "一丝不苟",
+              "meaning": ""
+            },
+            {
+              "word": "譬如",
+              "meaning": ""
+            },
+            {
+              "word": "侍候",
+              "meaning": ""
+            },
+            {
+              "word": "饭馆",
+              "meaning": ""
+            },
+            {
+              "word": "附近",
+              "meaning": ""
+            },
+            {
+              "word": "脾气",
+              "meaning": ""
+            },
+            {
+              "word": "敏捷",
+              "meaning": ""
+            },
+            {
+              "word": "空空如也",
+              "meaning": ""
+            },
+            {
+              "word": "昂首",
+              "meaning": ""
+            },
+            {
+              "word": "供养",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "16",
+          "title": "海上日出",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "清静",
+              "meaning": ""
+            },
+            {
+              "word": "扩大",
+              "meaning": ""
+            },
+            {
+              "word": "范围",
+              "meaning": ""
+            },
+            {
+              "word": "努力",
+              "meaning": ""
+            },
+            {
+              "word": "刹那",
+              "meaning": ""
+            },
+            {
+              "word": "夺目",
+              "meaning": ""
+            },
+            {
+              "word": "分辨",
+              "meaning": ""
+            },
+            {
+              "word": "灿烂",
+              "meaning": ""
+            },
+            {
+              "word": "不仅",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "17",
+          "title": "记金华的双龙洞",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "杜鹃",
+              "meaning": ""
+            },
+            {
+              "word": "气势",
+              "meaning": ""
+            },
+            {
+              "word": "聚集",
+              "meaning": ""
+            },
+            {
+              "word": "拥挤",
+              "meaning": ""
+            },
+            {
+              "word": "心情",
+              "meaning": ""
+            },
+            {
+              "word": "脚跟",
+              "meaning": ""
+            },
+            {
+              "word": "移动",
+              "meaning": ""
+            },
+            {
+              "word": "昏暗",
+              "meaning": ""
+            },
+            {
+              "word": "挤压",
+              "meaning": ""
+            },
+            {
+              "word": "额角",
+              "meaning": ""
+            },
+            {
+              "word": "登陆",
+              "meaning": ""
+            },
+            {
+              "word": "宽广",
+              "meaning": ""
+            },
+            {
+              "word": "石钟乳",
+              "meaning": ""
+            },
+            {
+              "word": "石笋",
+              "meaning": ""
+            },
+            {
+              "word": "观赏",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "18",
+          "title": "文言文二则",
+          "note": "补充，待核对。来自统编版四年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "囊",
+              "meaning": ""
+            },
+            {
+              "word": "萤",
+              "meaning": ""
+            },
+            {
+              "word": "恭",
+              "meaning": ""
+            },
+            {
+              "word": "勤",
+              "meaning": ""
+            },
+            {
+              "word": "博",
+              "meaning": ""
+            },
+            {
+              "word": "贫",
+              "meaning": ""
+            },
+            {
+              "word": "焉",
+              "meaning": ""
+            },
+            {
+              "word": "逢",
+              "meaning": ""
+            },
+            {
+              "word": "卒",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "19",
+          "title": "小英雄雨来（节选）",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "芦花",
+              "meaning": ""
+            },
+            {
+              "word": "发愣",
+              "meaning": ""
+            },
+            {
+              "word": "铅笔",
+              "meaning": ""
+            },
+            {
+              "word": "枪栓",
+              "meaning": ""
+            },
+            {
+              "word": "胳膊",
+              "meaning": ""
+            },
+            {
+              "word": "劫难",
+              "meaning": ""
+            },
+            {
+              "word": "鬼脸",
+              "meaning": ""
+            },
+            {
+              "word": "戒指",
+              "meaning": ""
+            },
+            {
+              "word": "绸子",
+              "meaning": ""
+            },
+            {
+              "word": "敌人",
+              "meaning": ""
+            },
+            {
+              "word": "尸首",
+              "meaning": ""
+            },
+            {
+              "word": "防备",
+              "meaning": ""
+            },
+            {
+              "word": "慌忙",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "20",
+          "title": "我们家的男子汉",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "21",
+          "title": "芦花鞋",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "22",
+          "title": "古诗三首",
+          "note": "补充，待核对。来自统编版四年级下册（2019年12月第1版）写字表，不是书后词语表。",
+          "words": [
+            {
+              "word": "芙",
+              "meaning": ""
+            },
+            {
+              "word": "蓉",
+              "meaning": ""
+            },
+            {
+              "word": "洛",
+              "meaning": ""
+            },
+            {
+              "word": "壶",
+              "meaning": ""
+            },
+            {
+              "word": "雁",
+              "meaning": ""
+            },
+            {
+              "word": "砚",
+              "meaning": ""
+            },
+            {
+              "word": "乾",
+              "meaning": ""
+            },
+            {
+              "word": "坤",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "23",
+          "title": "“诺曼底号”遇难记",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "行驶",
+              "meaning": ""
+            },
+            {
+              "word": "凌晨",
+              "meaning": ""
+            },
+            {
+              "word": "窟窿",
+              "meaning": ""
+            },
+            {
+              "word": "混乱",
+              "meaning": ""
+            },
+            {
+              "word": "维持",
+              "meaning": ""
+            },
+            {
+              "word": "秩序",
+              "meaning": ""
+            },
+            {
+              "word": "岗位",
+              "meaning": ""
+            },
+            {
+              "word": "主宰",
+              "meaning": ""
+            },
+            {
+              "word": "调遣",
+              "meaning": ""
+            },
+            {
+              "word": "践行",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "24",
+          "title": "黄继光",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "25",
+          "title": "挑山工",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        },
+        {
+          "code": "26",
+          "title": "宝葫芦的秘密（节选）",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "介绍",
+              "meaning": ""
+            },
+            {
+              "word": "声明",
+              "meaning": ""
+            },
+            {
+              "word": "妖怪",
+              "meaning": ""
+            },
+            {
+              "word": "规矩",
+              "meaning": ""
+            },
+            {
+              "word": "劈面",
+              "meaning": ""
+            },
+            {
+              "word": "幸福",
+              "meaning": ""
+            },
+            {
+              "word": "向日葵",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "27",
+          "title": "巨人的花园",
+          "note": "待核对。来自统编版四年级下册（2019年12月第1版）书后词语表。",
+          "words": [
+            {
+              "word": "柔嫩",
+              "meaning": ""
+            },
+            {
+              "word": "丰硕",
+              "meaning": ""
+            },
+            {
+              "word": "允许",
+              "meaning": ""
+            },
+            {
+              "word": "禁止",
+              "meaning": ""
+            },
+            {
+              "word": "踪迹",
+              "meaning": ""
+            },
+            {
+              "word": "呼啸",
+              "meaning": ""
+            },
+            {
+              "word": "始终",
+              "meaning": ""
+            },
+            {
+              "word": "吼叫",
+              "meaning": ""
+            },
+            {
+              "word": "自私",
+              "meaning": ""
+            },
+            {
+              "word": "举动",
+              "meaning": ""
+            },
+            {
+              "word": "脸颊",
+              "meaning": ""
+            },
+            {
+              "word": "凶狠",
+              "meaning": ""
+            },
+            {
+              "word": "拆除",
+              "meaning": ""
+            }
+          ]
+        },
+        {
+          "code": "28",
+          "title": "海的女儿",
+          "note": "书后词语表和写字表都没有这一课",
+          "words": []
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "english",
+        "name": "英语",
+        "sort": 2
+      },
+      "edition": {
+        "code": "pep-grade3",
+        "name": "人教版PEP（三年级起点）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 3,
+        "term": "上",
+        "title": "三年级上册",
+        "sort": 31
+      },
+      "lessons": [
+        {
+          "code": "u1",
+          "title": "Unit 1 Hello!",
+          "note": "待核对。来自PEP（三年级起点）三年级上册单元词汇表（Copyright 2012，编者2012年5月，2012年审查通过）。",
+          "words": [
+            {
+              "word": "ruler",
+              "meaning": "尺子"
+            },
+            {
+              "word": "pencil",
+              "meaning": "铅笔"
+            },
+            {
+              "word": "eraser",
+              "meaning": "橡皮"
+            },
+            {
+              "word": "crayon",
+              "meaning": "蜡笔"
+            },
+            {
+              "word": "bag",
+              "meaning": "包"
+            },
+            {
+              "word": "pen",
+              "meaning": "钢笔"
+            },
+            {
+              "word": "pencil box",
+              "meaning": "铅笔盒"
+            },
+            {
+              "word": "book",
+              "meaning": "书"
+            },
+            {
+              "word": "no",
+              "meaning": "不"
+            },
+            {
+              "word": "your",
+              "meaning": "你（们）的"
+            }
+          ]
+        },
+        {
+          "code": "u2",
+          "title": "Unit 2 Colours",
+          "note": "待核对。来自PEP（三年级起点）三年级上册单元词汇表（Copyright 2012，编者2012年5月，2012年审查通过）。",
+          "words": [
+            {
+              "word": "red",
+              "meaning": "红色；红色的"
+            },
+            {
+              "word": "green",
+              "meaning": "绿色；绿色的"
+            },
+            {
+              "word": "yellow",
+              "meaning": "黄色；黄色的"
+            },
+            {
+              "word": "blue",
+              "meaning": "蓝色；蓝色的"
+            },
+            {
+              "word": "black",
+              "meaning": "黑色；黑色的"
+            },
+            {
+              "word": "brown",
+              "meaning": "棕色；棕色的"
+            },
+            {
+              "word": "white",
+              "meaning": "白色；白色的"
+            },
+            {
+              "word": "orange",
+              "meaning": "橙色；橙色的"
+            },
+            {
+              "word": "OK",
+              "meaning": "好；行"
+            },
+            {
+              "word": "mum",
+              "meaning": "妈妈（美式英语：mom）"
+            }
+          ]
+        },
+        {
+          "code": "u3",
+          "title": "Unit 3 Look at me!",
+          "note": "待核对。来自PEP（三年级起点）三年级上册单元词汇表（Copyright 2012，编者2012年5月，2012年审查通过）。",
+          "words": [
+            {
+              "word": "face",
+              "meaning": "脸"
+            },
+            {
+              "word": "ear",
+              "meaning": "耳朵"
+            },
+            {
+              "word": "eye",
+              "meaning": "眼睛"
+            },
+            {
+              "word": "nose",
+              "meaning": "鼻子"
+            },
+            {
+              "word": "mouth",
+              "meaning": "嘴"
+            },
+            {
+              "word": "arm",
+              "meaning": "胳膊"
+            },
+            {
+              "word": "hand",
+              "meaning": "手"
+            },
+            {
+              "word": "head",
+              "meaning": "头"
+            },
+            {
+              "word": "body",
+              "meaning": "身体"
+            },
+            {
+              "word": "leg",
+              "meaning": "腿"
+            },
+            {
+              "word": "foot",
+              "meaning": "脚"
+            },
+            {
+              "word": "school",
+              "meaning": "学校"
+            }
+          ]
+        },
+        {
+          "code": "u4",
+          "title": "Unit 4 We love animals",
+          "note": "待核对。来自PEP（三年级起点）三年级上册单元词汇表（Copyright 2012，编者2012年5月，2012年审查通过）。",
+          "words": [
+            {
+              "word": "duck",
+              "meaning": "鸭子"
+            },
+            {
+              "word": "pig",
+              "meaning": "猪"
+            },
+            {
+              "word": "cat",
+              "meaning": "猫"
+            },
+            {
+              "word": "bear",
+              "meaning": "熊"
+            },
+            {
+              "word": "dog",
+              "meaning": "狗"
+            },
+            {
+              "word": "elephant",
+              "meaning": "大象"
+            },
+            {
+              "word": "monkey",
+              "meaning": "猴子"
+            },
+            {
+              "word": "bird",
+              "meaning": "鸟"
+            },
+            {
+              "word": "tiger",
+              "meaning": "老虎"
+            },
+            {
+              "word": "panda",
+              "meaning": "大熊猫"
+            },
+            {
+              "word": "zoo",
+              "meaning": "动物园"
+            },
+            {
+              "word": "funny",
+              "meaning": "滑稽的；好笑的"
+            }
+          ]
+        },
+        {
+          "code": "u5",
+          "title": "Unit 5 Let's eat!",
+          "note": "待核对。来自PEP（三年级起点）三年级上册单元词汇表（Copyright 2012，编者2012年5月，2012年审查通过）。",
+          "words": [
+            {
+              "word": "bread",
+              "meaning": "面包"
+            },
+            {
+              "word": "juice",
+              "meaning": "果汁"
+            },
+            {
+              "word": "egg",
+              "meaning": "蛋"
+            },
+            {
+              "word": "milk",
+              "meaning": "牛奶"
+            },
+            {
+              "word": "water",
+              "meaning": "水"
+            },
+            {
+              "word": "cake",
+              "meaning": "蛋糕"
+            },
+            {
+              "word": "fish",
+              "meaning": "鱼肉；鱼"
+            },
+            {
+              "word": "rice",
+              "meaning": "米饭"
+            }
+          ]
+        },
+        {
+          "code": "u6",
+          "title": "Unit 6 Happy birthday!",
+          "note": "待核对。来自PEP（三年级起点）三年级上册单元词汇表（Copyright 2012，编者2012年5月，2012年审查通过）。",
+          "words": [
+            {
+              "word": "one",
+              "meaning": "一"
+            },
+            {
+              "word": "two",
+              "meaning": "二"
+            },
+            {
+              "word": "three",
+              "meaning": "三"
+            },
+            {
+              "word": "four",
+              "meaning": "四"
+            },
+            {
+              "word": "five",
+              "meaning": "五"
+            },
+            {
+              "word": "six",
+              "meaning": "六"
+            },
+            {
+              "word": "seven",
+              "meaning": "七"
+            },
+            {
+              "word": "eight",
+              "meaning": "八"
+            },
+            {
+              "word": "nine",
+              "meaning": "九"
+            },
+            {
+              "word": "ten",
+              "meaning": "十"
+            },
+            {
+              "word": "brother",
+              "meaning": "兄；弟"
+            },
+            {
+              "word": "plate",
+              "meaning": "盘子"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "english",
+        "name": "英语",
+        "sort": 2
+      },
+      "edition": {
+        "code": "pep-grade3",
+        "name": "人教版PEP（三年级起点）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 3,
+        "term": "下",
+        "title": "三年级下册",
+        "sort": 32
+      },
+      "lessons": [
+        {
+          "code": "u1",
+          "title": "Unit 1 Welcome back to school!",
+          "note": "待核对。来自PEP（三年级起点）三年级下册单元词汇表（Copyright 2012，2012年10月第1版，2012年审查通过）。",
+          "words": [
+            {
+              "word": "UK",
+              "meaning": "英国"
+            },
+            {
+              "word": "Canada",
+              "meaning": "加拿大"
+            },
+            {
+              "word": "USA",
+              "meaning": "美国"
+            },
+            {
+              "word": "China",
+              "meaning": "中国"
+            },
+            {
+              "word": "she",
+              "meaning": "她"
+            },
+            {
+              "word": "student",
+              "meaning": "学生"
+            },
+            {
+              "word": "pupil",
+              "meaning": "学生；（尤指）小学生"
+            },
+            {
+              "word": "he",
+              "meaning": "他"
+            },
+            {
+              "word": "teacher",
+              "meaning": "教师"
+            },
+            {
+              "word": "boy",
+              "meaning": "男孩"
+            },
+            {
+              "word": "and",
+              "meaning": "和；与"
+            },
+            {
+              "word": "girl",
+              "meaning": "女孩"
+            },
+            {
+              "word": "new",
+              "meaning": "新的"
+            },
+            {
+              "word": "friend",
+              "meaning": "朋友"
+            },
+            {
+              "word": "today",
+              "meaning": "今天"
+            }
+          ]
+        },
+        {
+          "code": "u2",
+          "title": "Unit 2 My family",
+          "note": "待核对。来自PEP（三年级起点）三年级下册单元词汇表（Copyright 2012，2012年10月第1版，2012年审查通过）。",
+          "words": [
+            {
+              "word": "father",
+              "meaning": "父亲；爸爸"
+            },
+            {
+              "word": "dad",
+              "meaning": "（口语）爸爸；爹爹"
+            },
+            {
+              "word": "man",
+              "meaning": "男人"
+            },
+            {
+              "word": "woman",
+              "meaning": "女人"
+            },
+            {
+              "word": "mother",
+              "meaning": "母亲；妈妈"
+            },
+            {
+              "word": "sister",
+              "meaning": "姐；妹"
+            },
+            {
+              "word": "brother",
+              "meaning": "兄；弟"
+            },
+            {
+              "word": "grandmother",
+              "meaning": "（外）祖母"
+            },
+            {
+              "word": "grandma",
+              "meaning": "（口语）（外）祖母"
+            },
+            {
+              "word": "grandfather",
+              "meaning": "（外）祖父"
+            },
+            {
+              "word": "grandpa",
+              "meaning": "（口语）（外）祖父"
+            },
+            {
+              "word": "family",
+              "meaning": "家；家庭"
+            }
+          ]
+        },
+        {
+          "code": "u3",
+          "title": "Unit 3 At the zoo",
+          "note": "待核对。来自PEP（三年级起点）三年级下册单元词汇表（Copyright 2012，2012年10月第1版，2012年审查通过）。",
+          "words": [
+            {
+              "word": "thin",
+              "meaning": "瘦的"
+            },
+            {
+              "word": "fat",
+              "meaning": "胖的；肥的"
+            },
+            {
+              "word": "tall",
+              "meaning": "高的"
+            },
+            {
+              "word": "short",
+              "meaning": "矮的；短的"
+            },
+            {
+              "word": "long",
+              "meaning": "长的"
+            },
+            {
+              "word": "small",
+              "meaning": "小的"
+            },
+            {
+              "word": "big",
+              "meaning": "大的"
+            },
+            {
+              "word": "giraffe",
+              "meaning": "长颈鹿"
+            },
+            {
+              "word": "so",
+              "meaning": "这么；那么"
+            },
+            {
+              "word": "children",
+              "meaning": "（child 的复数）儿童"
+            },
+            {
+              "word": "tail",
+              "meaning": "尾巴"
+            }
+          ]
+        },
+        {
+          "code": "u4",
+          "title": "Unit 4 Where is my car?",
+          "note": "待核对。来自PEP（三年级起点）三年级下册单元词汇表（Copyright 2012，2012年10月第1版，2012年审查通过）。",
+          "words": [
+            {
+              "word": "on",
+              "meaning": "在……上"
+            },
+            {
+              "word": "in",
+              "meaning": "在……里"
+            },
+            {
+              "word": "under",
+              "meaning": "在……下面"
+            },
+            {
+              "word": "chair",
+              "meaning": "椅子"
+            },
+            {
+              "word": "desk",
+              "meaning": "书桌"
+            },
+            {
+              "word": "cap",
+              "meaning": "帽子"
+            },
+            {
+              "word": "ball",
+              "meaning": "球"
+            },
+            {
+              "word": "car",
+              "meaning": "小汽车"
+            },
+            {
+              "word": "boat",
+              "meaning": "小船"
+            },
+            {
+              "word": "map",
+              "meaning": "地图"
+            },
+            {
+              "word": "toy",
+              "meaning": "玩具"
+            },
+            {
+              "word": "box",
+              "meaning": "盒；箱"
+            }
+          ]
+        },
+        {
+          "code": "u5",
+          "title": "Unit 5 Do you like pears?",
+          "note": "待核对。来自PEP（三年级起点）三年级下册单元词汇表（Copyright 2012，2012年10月第1版，2012年审查通过）。",
+          "words": [
+            {
+              "word": "pear",
+              "meaning": "梨"
+            },
+            {
+              "word": "apple",
+              "meaning": "苹果"
+            },
+            {
+              "word": "orange",
+              "meaning": "橙子"
+            },
+            {
+              "word": "banana",
+              "meaning": "香蕉"
+            },
+            {
+              "word": "watermelon",
+              "meaning": "西瓜"
+            },
+            {
+              "word": "strawberry",
+              "meaning": "草莓"
+            },
+            {
+              "word": "grape",
+              "meaning": "葡萄"
+            },
+            {
+              "word": "buy",
+              "meaning": "买"
+            },
+            {
+              "word": "fruit",
+              "meaning": "水果"
+            }
+          ]
+        },
+        {
+          "code": "u6",
+          "title": "Unit 6 How many?",
+          "note": "待核对。来自PEP（三年级起点）三年级下册单元词汇表（Copyright 2012，2012年10月第1版，2012年审查通过）。",
+          "words": [
+            {
+              "word": "eleven",
+              "meaning": "十一"
+            },
+            {
+              "word": "twelve",
+              "meaning": "十二"
+            },
+            {
+              "word": "thirteen",
+              "meaning": "十三"
+            },
+            {
+              "word": "fourteen",
+              "meaning": "十四"
+            },
+            {
+              "word": "fifteen",
+              "meaning": "十五"
+            },
+            {
+              "word": "sixteen",
+              "meaning": "十六"
+            },
+            {
+              "word": "seventeen",
+              "meaning": "十七"
+            },
+            {
+              "word": "eighteen",
+              "meaning": "十八"
+            },
+            {
+              "word": "nineteen",
+              "meaning": "十九"
+            },
+            {
+              "word": "twenty",
+              "meaning": "二十"
+            },
+            {
+              "word": "kite",
+              "meaning": "风筝"
+            },
+            {
+              "word": "beautiful",
+              "meaning": "美丽的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "english",
+        "name": "英语",
+        "sort": 2
+      },
+      "edition": {
+        "code": "pep-grade3",
+        "name": "人教版PEP（三年级起点）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 4,
+        "term": "上",
+        "title": "四年级上册",
+        "sort": 41
+      },
+      "lessons": [
+        {
+          "code": "u1",
+          "title": "Unit 1 My classroom",
+          "note": "待核对。来自PEP（三年级起点）四年级上册单元词汇表（Copyright 2012，编者2013年5月，2013年审查通过）。",
+          "words": [
+            {
+              "word": "classroom",
+              "meaning": "教室"
+            },
+            {
+              "word": "window",
+              "meaning": "窗户"
+            },
+            {
+              "word": "blackboard",
+              "meaning": "黑板"
+            },
+            {
+              "word": "light",
+              "meaning": "电灯"
+            },
+            {
+              "word": "picture",
+              "meaning": "图画"
+            },
+            {
+              "word": "door",
+              "meaning": "门"
+            },
+            {
+              "word": "teacher's desk",
+              "meaning": "讲台"
+            },
+            {
+              "word": "computer",
+              "meaning": "计算机"
+            },
+            {
+              "word": "fan",
+              "meaning": "风扇"
+            },
+            {
+              "word": "wall",
+              "meaning": "墙壁"
+            },
+            {
+              "word": "floor",
+              "meaning": "地板"
+            },
+            {
+              "word": "really",
+              "meaning": "（表示兴趣或惊讶）真的"
+            },
+            {
+              "word": "near",
+              "meaning": "距离近"
+            },
+            {
+              "word": "TV",
+              "meaning": "电视"
+            },
+            {
+              "word": "clean",
+              "meaning": "打扫"
+            },
+            {
+              "word": "help",
+              "meaning": "帮助"
+            }
+          ]
+        },
+        {
+          "code": "u2",
+          "title": "Unit 2 My schoolbag",
+          "note": "待核对。来自PEP（三年级起点）四年级上册单元词汇表（Copyright 2012，编者2013年5月，2013年审查通过）。",
+          "words": [
+            {
+              "word": "schoolbag",
+              "meaning": "书包"
+            },
+            {
+              "word": "maths book",
+              "meaning": "数学书"
+            },
+            {
+              "word": "English book",
+              "meaning": "英语书"
+            },
+            {
+              "word": "Chinese book",
+              "meaning": "语文书"
+            },
+            {
+              "word": "storybook",
+              "meaning": "故事书"
+            },
+            {
+              "word": "candy",
+              "meaning": "糖果"
+            },
+            {
+              "word": "notebook",
+              "meaning": "笔记本"
+            },
+            {
+              "word": "toy",
+              "meaning": "玩具"
+            },
+            {
+              "word": "key",
+              "meaning": "钥匙"
+            },
+            {
+              "word": "wow",
+              "meaning": "哇；呀"
+            },
+            {
+              "word": "lost",
+              "meaning": "丢失（lose的过去式形式）"
+            },
+            {
+              "word": "so much",
+              "meaning": "非常地"
+            },
+            {
+              "word": "cute",
+              "meaning": "可爱的"
+            }
+          ]
+        },
+        {
+          "code": "u3",
+          "title": "Unit 3 My friends",
+          "note": "待核对。来自PEP（三年级起点）四年级上册单元词汇表（Copyright 2012，编者2013年5月，2013年审查通过）。",
+          "words": [
+            {
+              "word": "strong",
+              "meaning": "强壮的"
+            },
+            {
+              "word": "friendly",
+              "meaning": "友好的"
+            },
+            {
+              "word": "quiet",
+              "meaning": "安静的"
+            },
+            {
+              "word": "hair",
+              "meaning": "头发"
+            },
+            {
+              "word": "shoe",
+              "meaning": "鞋"
+            },
+            {
+              "word": "glasses",
+              "meaning": "眼镜"
+            },
+            {
+              "word": "his",
+              "meaning": "他的"
+            },
+            {
+              "word": "or",
+              "meaning": "或者"
+            },
+            {
+              "word": "right",
+              "meaning": "正确的；对的"
+            },
+            {
+              "word": "hat",
+              "meaning": "（常指带檐的）帽子"
+            },
+            {
+              "word": "her",
+              "meaning": "她的"
+            }
+          ]
+        },
+        {
+          "code": "u4",
+          "title": "Unit 4 My home",
+          "note": "待核对。来自PEP（三年级起点）四年级上册单元词汇表（Copyright 2012，编者2013年5月，2013年审查通过）。",
+          "words": [
+            {
+              "word": "bedroom",
+              "meaning": "卧室"
+            },
+            {
+              "word": "living room",
+              "meaning": "客厅；起居室"
+            },
+            {
+              "word": "study",
+              "meaning": "书房"
+            },
+            {
+              "word": "kitchen",
+              "meaning": "厨房"
+            },
+            {
+              "word": "bathroom",
+              "meaning": "浴室；洗手间"
+            },
+            {
+              "word": "bed",
+              "meaning": "床"
+            },
+            {
+              "word": "phone",
+              "meaning": "电话"
+            },
+            {
+              "word": "table",
+              "meaning": "桌子"
+            },
+            {
+              "word": "sofa",
+              "meaning": "长沙发"
+            },
+            {
+              "word": "fridge",
+              "meaning": "冰箱"
+            },
+            {
+              "word": "find",
+              "meaning": "找到"
+            },
+            {
+              "word": "them",
+              "meaning": "他（她、它）们"
+            }
+          ]
+        },
+        {
+          "code": "u5",
+          "title": "Unit 5 Dinner's ready",
+          "note": "待核对。来自PEP（三年级起点）四年级上册单元词汇表（Copyright 2012，编者2013年5月，2013年审查通过）。",
+          "words": [
+            {
+              "word": "beef",
+              "meaning": "牛肉"
+            },
+            {
+              "word": "chicken",
+              "meaning": "鸡肉"
+            },
+            {
+              "word": "noodles",
+              "meaning": "面条"
+            },
+            {
+              "word": "soup",
+              "meaning": "汤"
+            },
+            {
+              "word": "vegetable",
+              "meaning": "蔬菜"
+            },
+            {
+              "word": "chopsticks",
+              "meaning": "筷子"
+            },
+            {
+              "word": "bowl",
+              "meaning": "碗"
+            },
+            {
+              "word": "fork",
+              "meaning": "餐叉"
+            },
+            {
+              "word": "knife",
+              "meaning": "刀"
+            },
+            {
+              "word": "spoon",
+              "meaning": "勺"
+            },
+            {
+              "word": "dinner",
+              "meaning": "（中午或晚上吃的）正餐"
+            },
+            {
+              "word": "ready",
+              "meaning": "准备好"
+            },
+            {
+              "word": "help yourself",
+              "meaning": "为（自己）取用"
+            },
+            {
+              "word": "pass",
+              "meaning": "给；递"
+            },
+            {
+              "word": "try",
+              "meaning": "试；尝试"
+            }
+          ]
+        },
+        {
+          "code": "u6",
+          "title": "Unit 6 Meet my family!",
+          "note": "待核对。来自PEP（三年级起点）四年级上册单元词汇表（Copyright 2012，编者2013年5月，2013年审查通过）。",
+          "words": [
+            {
+              "word": "parents",
+              "meaning": "父母"
+            },
+            {
+              "word": "cousin",
+              "meaning": "同辈表亲（或堂亲）"
+            },
+            {
+              "word": "uncle",
+              "meaning": "舅父；叔父；伯父；姑父；姨夫"
+            },
+            {
+              "word": "aunt",
+              "meaning": "姑母；姨母"
+            },
+            {
+              "word": "baby brother",
+              "meaning": "婴儿小弟弟"
+            },
+            {
+              "word": "doctor",
+              "meaning": "医生"
+            },
+            {
+              "word": "cook",
+              "meaning": "厨师"
+            },
+            {
+              "word": "driver",
+              "meaning": "司机"
+            },
+            {
+              "word": "farmer",
+              "meaning": "农民"
+            },
+            {
+              "word": "nurse",
+              "meaning": "护士"
+            },
+            {
+              "word": "people",
+              "meaning": "人们"
+            },
+            {
+              "word": "but",
+              "meaning": "但是"
+            },
+            {
+              "word": "little",
+              "meaning": "小的"
+            },
+            {
+              "word": "puppy",
+              "meaning": "小狗"
+            },
+            {
+              "word": "football player",
+              "meaning": "足球运动员"
+            },
+            {
+              "word": "job",
+              "meaning": "工作"
+            },
+            {
+              "word": "basketball",
+              "meaning": "篮球"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject": {
+        "code": "english",
+        "name": "英语",
+        "sort": 2
+      },
+      "edition": {
+        "code": "pep-grade3",
+        "name": "人教版PEP（三年级起点）",
+        "sort": 1
+      },
+      "volume": {
+        "grade": 4,
+        "term": "下",
+        "title": "四年级下册",
+        "sort": 42
+      },
+      "lessons": [
+        {
+          "code": "u1",
+          "title": "Unit 1 My school",
+          "note": "待核对。来自PEP（三年级起点）四年级下册单元词汇表（Copyright 2013，2013年10月第1版，2013年审查通过）。",
+          "words": [
+            {
+              "word": "first floor",
+              "meaning": "一楼"
+            },
+            {
+              "word": "second floor",
+              "meaning": "二楼"
+            },
+            {
+              "word": "teachers' office",
+              "meaning": "教师办公室"
+            },
+            {
+              "word": "library",
+              "meaning": "图书馆"
+            },
+            {
+              "word": "playground",
+              "meaning": "操场"
+            },
+            {
+              "word": "computer room",
+              "meaning": "计算机房"
+            },
+            {
+              "word": "art room",
+              "meaning": "美术教室"
+            },
+            {
+              "word": "music room",
+              "meaning": "音乐教室"
+            },
+            {
+              "word": "next to",
+              "meaning": "紧邻；在……近旁"
+            },
+            {
+              "word": "homework",
+              "meaning": "作业"
+            },
+            {
+              "word": "class",
+              "meaning": "班；班级"
+            },
+            {
+              "word": "forty",
+              "meaning": "四十"
+            },
+            {
+              "word": "way",
+              "meaning": "方向"
+            }
+          ]
+        },
+        {
+          "code": "u2",
+          "title": "Unit 2 What time is it?",
+          "note": "待核对。来自PEP（三年级起点）四年级下册单元词汇表（Copyright 2013，2013年10月第1版，2013年审查通过）。",
+          "words": [
+            {
+              "word": "breakfast",
+              "meaning": "早餐；早饭"
+            },
+            {
+              "word": "English class",
+              "meaning": "英语课"
+            },
+            {
+              "word": "lunch",
+              "meaning": "午餐；午饭"
+            },
+            {
+              "word": "music class",
+              "meaning": "音乐课"
+            },
+            {
+              "word": "PE class",
+              "meaning": "体育课"
+            },
+            {
+              "word": "dinner",
+              "meaning": "（中午或晚上吃的）正餐"
+            },
+            {
+              "word": "get up",
+              "meaning": "起床"
+            },
+            {
+              "word": "go to school",
+              "meaning": "去上学"
+            },
+            {
+              "word": "go home",
+              "meaning": "回家"
+            },
+            {
+              "word": "go to bed",
+              "meaning": "上床睡觉"
+            },
+            {
+              "word": "over",
+              "meaning": "结束"
+            },
+            {
+              "word": "now",
+              "meaning": "现在；目前"
+            },
+            {
+              "word": "o'clock",
+              "meaning": "（表示整点）……点钟"
+            },
+            {
+              "word": "kid",
+              "meaning": "小孩"
+            },
+            {
+              "word": "thirty",
+              "meaning": "三十"
+            },
+            {
+              "word": "hurry up",
+              "meaning": "快点"
+            },
+            {
+              "word": "come on",
+              "meaning": "快；加油"
+            },
+            {
+              "word": "just a minute",
+              "meaning": "稍等一会儿"
+            }
+          ]
+        },
+        {
+          "code": "u3",
+          "title": "Unit 3 Weather",
+          "note": "待核对。来自PEP（三年级起点）四年级下册单元词汇表（Copyright 2013，2013年10月第1版，2013年审查通过）。",
+          "words": [
+            {
+              "word": "cold",
+              "meaning": "寒冷的；冷的"
+            },
+            {
+              "word": "cool",
+              "meaning": "凉的；凉爽的"
+            },
+            {
+              "word": "warm",
+              "meaning": "温暖的；暖和的"
+            },
+            {
+              "word": "hot",
+              "meaning": "热的；烫的"
+            },
+            {
+              "word": "sunny",
+              "meaning": "阳光充足的"
+            },
+            {
+              "word": "windy",
+              "meaning": "多风的；风大的"
+            },
+            {
+              "word": "cloudy",
+              "meaning": "阴天的；多云的"
+            },
+            {
+              "word": "snowy",
+              "meaning": "下雪（多）的"
+            },
+            {
+              "word": "rainy",
+              "meaning": "阴雨的；多雨的"
+            },
+            {
+              "word": "outside",
+              "meaning": "在户外"
+            },
+            {
+              "word": "be careful",
+              "meaning": "小心"
+            },
+            {
+              "word": "weather",
+              "meaning": "天气"
+            },
+            {
+              "word": "New York",
+              "meaning": "纽约"
+            },
+            {
+              "word": "how about …",
+              "meaning": "……怎么样？……情况如何？"
+            },
+            {
+              "word": "degree",
+              "meaning": "度；度数"
+            },
+            {
+              "word": "world",
+              "meaning": "世界"
+            },
+            {
+              "word": "London",
+              "meaning": "伦敦"
+            },
+            {
+              "word": "Moscow",
+              "meaning": "莫斯科"
+            },
+            {
+              "word": "Singapore",
+              "meaning": "新加坡（市）"
+            },
+            {
+              "word": "Sydney",
+              "meaning": "悉尼"
+            },
+            {
+              "word": "fly",
+              "meaning": "放（风筝等）"
+            },
+            {
+              "word": "love",
+              "meaning": "（写信结尾的热情问候语）爱你的"
+            }
+          ]
+        },
+        {
+          "code": "u4",
+          "title": "Unit 4 At the farm",
+          "note": "待核对。来自PEP（三年级起点）四年级下册单元词汇表（Copyright 2013，2013年10月第1版，2013年审查通过）。",
+          "words": [
+            {
+              "word": "tomato",
+              "meaning": "西红柿"
+            },
+            {
+              "word": "potato",
+              "meaning": "马铃薯；土豆"
+            },
+            {
+              "word": "green beans",
+              "meaning": "豆角；四季豆"
+            },
+            {
+              "word": "carrot",
+              "meaning": "胡萝卜"
+            },
+            {
+              "word": "horse",
+              "meaning": "马"
+            },
+            {
+              "word": "cow",
+              "meaning": "母牛；奶牛"
+            },
+            {
+              "word": "sheep",
+              "meaning": "羊；绵羊"
+            },
+            {
+              "word": "hen",
+              "meaning": "母鸡"
+            },
+            {
+              "word": "these",
+              "meaning": "（this 的复数形式）这些"
+            },
+            {
+              "word": "yum",
+              "meaning": "（表示味道或气味非常好）"
+            },
+            {
+              "word": "animal",
+              "meaning": "兽；动物"
+            },
+            {
+              "word": "those",
+              "meaning": "（that 的复数形式）那些"
+            },
+            {
+              "word": "garden",
+              "meaning": "花园；菜园"
+            },
+            {
+              "word": "farm",
+              "meaning": "农场"
+            },
+            {
+              "word": "goat",
+              "meaning": "山羊"
+            },
+            {
+              "word": "eat",
+              "meaning": "吃"
+            }
+          ]
+        },
+        {
+          "code": "u5",
+          "title": "Unit 5 My clothes",
+          "note": "待核对。来自PEP（三年级起点）四年级下册单元词汇表（Copyright 2013，2013年10月第1版，2013年审查通过）。",
+          "words": [
+            {
+              "word": "clothes",
+              "meaning": "衣服；服装"
+            },
+            {
+              "word": "pants",
+              "meaning": "裤子"
+            },
+            {
+              "word": "hat",
+              "meaning": "（常指带檐的）帽子"
+            },
+            {
+              "word": "dress",
+              "meaning": "连衣裙"
+            },
+            {
+              "word": "skirt",
+              "meaning": "女裙"
+            },
+            {
+              "word": "coat",
+              "meaning": "外衣；大衣"
+            },
+            {
+              "word": "sweater",
+              "meaning": "毛衣"
+            },
+            {
+              "word": "sock",
+              "meaning": "短袜"
+            },
+            {
+              "word": "shorts",
+              "meaning": "短裤"
+            },
+            {
+              "word": "jacket",
+              "meaning": "夹克衫"
+            },
+            {
+              "word": "shirt",
+              "meaning": "（尤指男士）衬衫"
+            },
+            {
+              "word": "yours",
+              "meaning": "你的；你们的"
+            },
+            {
+              "word": "whose",
+              "meaning": "谁的"
+            },
+            {
+              "word": "mine",
+              "meaning": "我的"
+            },
+            {
+              "word": "pack",
+              "meaning": "收拾（行李）"
+            },
+            {
+              "word": "wait",
+              "meaning": "等待"
+            }
+          ]
+        },
+        {
+          "code": "u6",
+          "title": "Unit 6 Shopping",
+          "note": "待核对。来自PEP（三年级起点）四年级下册单元词汇表（Copyright 2013，2013年10月第1版，2013年审查通过）。",
+          "words": [
+            {
+              "word": "glove",
+              "meaning": "（分手指的）手套"
+            },
+            {
+              "word": "scarf",
+              "meaning": "围巾；披巾"
+            },
+            {
+              "word": "umbrella",
+              "meaning": "伞；雨伞"
+            },
+            {
+              "word": "sunglasses",
+              "meaning": "太阳镜"
+            },
+            {
+              "word": "pretty",
+              "meaning": "美观的；精致的"
+            },
+            {
+              "word": "expensive",
+              "meaning": "昂贵的；花钱多的"
+            },
+            {
+              "word": "cheap",
+              "meaning": "花钱少的；便宜的"
+            },
+            {
+              "word": "nice",
+              "meaning": "好的"
+            },
+            {
+              "word": "try on",
+              "meaning": "试穿"
+            },
+            {
+              "word": "size",
+              "meaning": "尺码；号"
+            },
+            {
+              "word": "of course",
+              "meaning": "当然"
+            },
+            {
+              "word": "too",
+              "meaning": "太；过于"
+            },
+            {
+              "word": "just",
+              "meaning": "正好；恰好"
+            },
+            {
+              "word": "how much",
+              "meaning": "多少钱"
+            },
+            {
+              "word": "eighty",
+              "meaning": "八十"
+            },
+            {
+              "word": "dollar",
+              "meaning": "元（美国、加拿大等国的货币单位）"
+            },
+            {
+              "word": "sale",
+              "meaning": "特价销售；大减价"
+            },
+            {
+              "word": "more",
+              "meaning": "更多的"
+            },
+            {
+              "word": "us",
+              "meaning": "我们"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
