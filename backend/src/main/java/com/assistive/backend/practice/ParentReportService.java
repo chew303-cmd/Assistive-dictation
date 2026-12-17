@@ -426,7 +426,7 @@ public class ParentReportService {
     }
 
     private static String labelOf(Answer answer) {
-        if (answer.lessonId() != null && answer.textbookLabel() != null && !answer.textbookLabel().isBlank()) {
+        if (answer.textbookLabel() != null && !answer.textbookLabel().isBlank()) {
             return answer.textbookLabel();
         }
         if (answer.lessonId() != null) {
@@ -516,7 +516,8 @@ public class ParentReportService {
         if (rs.wasNull()) {
             score = 0;
         }
-        return new GradePoint(Long.toString(rs.getLong("task_id")), Long.toString(rs.getLong("lesson_id")),
+        Long lessonId = nullableLong(rs, "lesson_id");
+        return new GradePoint(Long.toString(rs.getLong("task_id")), lessonId == null ? "" : Long.toString(lessonId),
                 code == null ? "" : code, subjectLabel(code == null ? "" : code),
                 rs.getString("lesson_title") == null ? "" : rs.getString("lesson_title"),
                 rs.getString("textbook_label") == null ? "" : rs.getString("textbook_label"),

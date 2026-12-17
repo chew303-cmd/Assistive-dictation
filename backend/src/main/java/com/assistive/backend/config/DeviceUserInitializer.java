@@ -58,6 +58,8 @@ public class DeviceUserInitializer implements ApplicationRunner {
         ensureColumn("ALTER TABLE grading_sheet ADD COLUMN score DECIMAL(5,1) NULL");
         ensureColumn("ALTER TABLE grading_sheet ADD COLUMN comment VARCHAR(200) NULL");
         ensureColumn("ALTER TABLE grading_sheet ADD COLUMN graded_at DATETIME(3) NULL");
+        ensureColumn("ALTER TABLE lesson_task MODIFY lesson_id BIGINT NULL");
+        ensureColumn("ALTER TABLE grading_sheet MODIFY lesson_id BIGINT NULL");
         if (device.getToken() == null || device.getToken().isBlank()) {
             return;
         }

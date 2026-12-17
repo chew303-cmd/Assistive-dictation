@@ -496,6 +496,172 @@ class LessonTaskTests {
         assertEquals("DEVICE", science.path("source").asText());
     }
 
+    @Test
+    void selectedWordsAndCrossLessonRetriesUseTheSameDevicePath() throws Exception {
+        HttpResult empty = post("/api/lesson-tasks",
+                "{\"lessonId\":" + grasslandId() + ",\"words\":[]}", auth());
+        assertEquals(400, empty.status(), empty.body().toString());
+        assertTrue(empty.body().path("message").asText().contains("至少选择一个词"));
+
+        HttpResult blanks = post("/api/lesson-tasks",
+                "{\"lessonId\":" + grasslandId() + ",\"words\":[\"\",\"  \"]}", auth());
+        assertEquals(400, blanks.status(), blanks.body().toString());
+
+        StringBuilder many = new StringBuilder("{\"subjectCode\":\"yuwen\",\"words\":[");
+        for (int i = 0; i < 51; i++) {
+            if (i > 0) {
+                many.append(',');
+            }
+            many.append("\"词").append(i).append('"');
+        }
+        many.append("]}");
+        HttpResult tooMany = post("/api/lesson-tasks", many.toString(), auth());
+        assertEquals(400, tooMany.status(), tooMany.body().toString());
+        assertTrue(tooMany.body().path("message").asText().contains("50"));
+
+        put("/api/account/device", "{\"deviceId\":\"" + DEVICE + "\"}", auth());
+        HttpResult unknown = post("/api/lesson-tasks",
+                "{\"lessonId\":" + grasslandId() + ",\"words\":[\"不存在的词\"]}", auth());
+        assertEquals(400, unknown.status(), unknown.body().toString());
+        assertTrue(unknown.body().path("message").asText().contains("不在这一课"));
+
+        HttpResult mismatch = post("/api/lesson-tasks",
+                "{\"lessonId\":" + grasslandId() + ",\"subjectCode\":\"english\",\"words\":[\"绿毯\"]}", auth());
+        assertEquals(400, mismatch.status(), mismatch.body().toString());
+        assertTrue(mismatch.body().path("message").asText().contains("科目"));
+
+        HttpResult badSubject = post("/api/lesson-tasks",
+                "{\"subjectCode\":\"math\",\"words\":[\"绿毯\",\"线条\"]}", auth());
+        assertEquals(400, badSubject.status(), badSubject.body().toString());
+        assertTrue(badSubject.body().path("message").asText().contains("语文或英语"));
+
+        HttpResult subset = post("/api/lesson-tasks",
+                "{\"lessonId\":" + grasslandId() + ",\"words\":[\"线条\",\"绿毯\",\"线条\"]}", auth());
+        assertEquals(200, subset.status(), subset.body().toString());
+        JsonNode picked = subset.body().path("data");
+        assertEquals(2, picked.path("wordCount").asInt());
+        assertEquals("线条", picked.path("words").get(0).path("word").asText());
+        assertEquals("绿毯", picked.path("words").get(1).path("word").asText());
+        assertEquals("READ_ONLY", picked.path("mode").asText());
+        assertEquals(String.valueOf(grasslandId()), picked.path("lessonId").asText());
+        String taskId = picked.path("taskId").asText();
+
+        long otherId = ensureUser("lesson-retry-other", "另一个孩子", "13800001021", "lesson-retry-other@example.com");
+        String otherJwt = token("lesson-retry-other");
+        try {
+            clearUser(otherId);
+            put("/api/account/device", "{\"deviceId\":\"lesson-retry-other-device\"}", Map.of("Authorization", "Bearer " + otherJwt));
+            HttpResult hidden = get("/api/lesson-tasks/" + taskId, Map.of("Authorization", "Bearer " + otherJwt));
+            assertEquals(404, hidden.status(), hidden.body().toString());
+            HttpResult otherCurrent = get("/api/lesson-tasks/current", Map.of("Authorization", "Bearer " + otherJwt));
+            assertTrue(otherCurrent.body().path("data").isNull() || otherCurrent.body().path("data").isMissingNode());
+            HttpResult foreignDevice = get("/api/device/lesson-tasks/next?deviceId=lesson-retry-other-device", device());
+            assertTrue(foreignDevice.body().path("data").isNull() || foreignDevice.body().path("data").isMissingNode());
+            HttpResult ownDevice = get("/api/device/lesson-tasks/next?deviceId=" + DEVICE, device());
+            assertEquals(taskId, ownDevice.body().path("data").path("taskId").asText());
+            assertEquals(2, ownDevice.body().path("data").path("words").size());
+        } finally {
+            if (otherJwt != null) {
+                send("DELETE", "/api/account/device", "", Map.of("Authorization", "Bearer " + otherJwt));
+            }
+            clearUser(otherId);
+        }
+
+        HttpResult blocked = post("/api/lesson-tasks", "{\"lessonId\":" + grasslandId() + "}", auth());
+        assertEquals(409, blocked.status(), blocked.body().toString());
+        HttpResult finished = post("/api/lesson-tasks/" + taskId + "/command", "{\"action\":\"finish\"}", auth());
+        assertEquals("FINISHED", finished.body().path("data").path("status").asText());
+
+        HttpResult across = post("/api/lesson-tasks",
+                "{\"subjectCode\":\"english\",\"title\":\"英语错词重练\",\"words\":[\"Science\",\"science\",\"museum\"]}",
+                auth());
+        assertEquals(200, across.status(), across.body().toString());
+        JsonNode retry = across.body().path("data");
+        assertTrue(retry.path("lessonId").isNull() || retry.path("lessonId").isMissingNode());
+        assertEquals(2, retry.path("wordCount").asInt());
+        assertEquals("science", retry.path("words").get(0).path("word").asText());
+        assertFalse(retry.path("words").get(0).path("meaning").asText().isBlank());
+        assertEquals("museum", retry.path("words").get(1).path("word").asText());
+        assertEquals("VOICE", retry.path("mode").asText());
+        assertTrue(retry.path("textbookLabel").asText().contains("错词重练"));
+        String retryId = retry.path("taskId").asText();
+        post("/api/device/lesson-tasks/" + retryId + "/claim", "{\"deviceId\":\"" + DEVICE + "\"}", device());
+        post("/api/device/lesson-tasks/" + retryId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"word_played\",\"index\":0}", device());
+        HttpResult right = post("/api/device/lesson-tasks/" + retryId + "/answers",
+                "{\"deviceId\":\"" + DEVICE + "\",\"answer\":\"science\",\"asrText\":\"science\"}", device());
+        assertEquals(200, right.status(), right.body().toString());
+        assertTrue(right.body().path("data").path("item").path("correct").asBoolean());
+        assertEquals("DEVICE", right.body().path("data").path("item").path("source").asText());
+
+        HttpResult attempts = get("/api/practice/attempts", auth());
+        JsonNode science = findSpelling(attempts.body().path("data"), "science");
+        assertEquals("DEVICE", science.path("source").asText());
+        assertTrue(science.path("correct").asBoolean());
+        HttpResult report = get("/api/practice/parent-report?range=all", auth());
+        assertEquals(200, report.status(), report.body().toString());
+        assertEquals(1, report.body().path("data").path("answered").asInt(), report.body().toString());
+        boolean listed = false;
+        for (JsonNode lesson : report.body().path("data").path("lessons")) {
+            if ("英语错词重练".equals(lesson.path("title").asText())) {
+                listed = true;
+                assertEquals(1, lesson.path("correct").asInt());
+            }
+        }
+        assertTrue(listed, report.body().path("data").path("lessons").toString());
+
+        post("/api/device/lesson-tasks/" + retryId + "/progress",
+                "{\"deviceId\":\"" + DEVICE + "\",\"event\":\"finished\",\"index\":0}", device());
+        HttpResult whole = post("/api/lesson-tasks", "{\"lessonId\":" + grasslandId() + "}", auth());
+        assertEquals(200, whole.status(), whole.body().toString());
+        HttpResult lesson = get("/api/textbooks/lessons/" + grasslandId(), auth());
+        assertEquals(lesson.body().path("data").path("words").size(), whole.body().path("data").path("wordCount").asInt());
+        assertEquals("绿毯", whole.body().path("data").path("words").get(0).path("word").asText());
+    }
+
+    private long ensureUser(String username, String nickname, String phone, String email) throws Exception {
+        Long id = jdbc.sql("SELECT id FROM sys_user WHERE username = :name")
+                .param("name", username).query(Long.class).optional().orElse(null);
+        if (id == null) {
+            String body = "{\"username\":\"" + username + "\",\"password\":\"test-device-pass\",\"nickname\":\""
+                    + nickname + "\",\"phone\":\"" + phone + "\",\"email\":\"" + email + "\"}";
+            HttpResult registered = send("POST", "/auth/register", body, Map.of());
+            assertEquals(200, registered.status(), registered.body().toString());
+            id = jdbc.sql("SELECT id FROM sys_user WHERE username = :name")
+                    .param("name", username).query(Long.class).single();
+        }
+        return id;
+    }
+
+    private String token(String username) throws Exception {
+        HttpResult login = send("POST", "/auth/login",
+                "{\"username\":\"" + username + "\",\"password\":\"test-device-pass\"}", Map.of());
+        assertEquals(200, login.status(), login.body().toString());
+        return login.body().path("data").path("token").asText();
+    }
+
+    private void clearUser(long userId) {
+        jdbc.sql("""
+                DELETE p FROM grading_photo p INNER JOIN grading_sheet s ON s.id = p.sheet_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
+        jdbc.sql("""
+                DELETE w FROM grading_word w INNER JOIN grading_sheet s ON s.id = w.sheet_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
+        jdbc.sql("DELETE FROM grading_sheet WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM lesson_task WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_event WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("DELETE FROM device_binding WHERE user_id = :userId").param("userId", userId).update();
+        jdbc.sql("""
+                DELETE i FROM practice_item i INNER JOIN practice_session s ON s.id = i.session_id
+                WHERE s.user_id = :userId
+                """).param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_session WHERE user_id = :userId AND source_session_id IS NOT NULL")
+                .param("userId", userId).update();
+        jdbc.sql("DELETE FROM practice_session WHERE user_id = :userId").param("userId", userId).update();
+    }
+
     private long grasslandId() throws Exception {
         return lessonId(findCode(get("/api/textbooks/tree", auth()).body().path("data"), "yuwen"), "草原");
     }

@@ -26,8 +26,9 @@ public class LessonTaskController {
 
     @PostMapping("/api/lesson-tasks")
     public Result<TaskView> start(@AuthenticationPrincipal Long userId, @RequestBody StartRequest request) {
-        long lessonId = request == null || request.lessonId() == null ? 0 : request.lessonId();
-        return Result.success(tasks.start(userId, lessonId, request == null ? null : request.mode()));
+        StartRequest body = request == null ? new StartRequest(null, null, null, null, null) : request;
+        return Result.success(tasks.start(userId, body.lessonId(), body.mode(), body.words(), body.title(),
+                body.subjectCode()));
     }
 
     @GetMapping("/api/lesson-tasks/current")
@@ -76,7 +77,7 @@ public class LessonTaskController {
                 ProcessInput.device(body.repeatCount(), body.pauseMs(), body.responseMs())));
     }
 
-    public record StartRequest(Long lessonId, String mode) {
+    public record StartRequest(Long lessonId, String mode, List<String> words, String title, String subjectCode) {
     }
 
     public record CommandRequest(String action) {
